@@ -119,7 +119,6 @@ public final class BrilliantTabBarController: UITabBarController, UITabBarContro
     }
 
     public func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
-        SoundEngine.shared.play(.tabControlButton)
         HapticClient.shared.play(.tabControlButton)
         UserDefaultsClient.shared.lastTabBarItem = selectedIndex
         onSelectIndex(selectedIndex)

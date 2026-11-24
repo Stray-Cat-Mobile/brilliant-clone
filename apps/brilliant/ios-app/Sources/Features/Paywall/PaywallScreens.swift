@@ -263,7 +263,7 @@ public struct TrialPaywallScreen: View {
                 HStack(spacing: 8) {
                     ForEach(Array(categories.enumerated()), id: \.offset) { idx, cat in
                         Button(cat.label) {
-                            SoundEngine.shared.play(.tabControlButton)
+                            SoundEngine.shared.play(.lightweightChoice)
                             selectedCategoryIndex = idx
                         }
                         .buttonStyle(PillButtonStyle(isSelected: selectedCategoryIndex == idx, accentColor: BrilliantColors.inkPrimary))

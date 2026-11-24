@@ -238,8 +238,8 @@ public struct LessonContainerSheet: View {
                     )
 
                     Button {
-                        SoundEngine.shared.play(.tabControlToggle)
                         useWebViewMode.toggle()
+                        SoundEngine.shared.play(useWebViewMode ? .toggleOn : .toggleOff)
                     } label: {
                         Image(systemName: useWebViewMode ? "cpu" : "globe")
                             .font(.system(size: 16, weight: .semibold))

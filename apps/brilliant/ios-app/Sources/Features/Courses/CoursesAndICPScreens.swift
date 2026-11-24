@@ -116,7 +116,7 @@ public struct CourseDirectoryScreen: View {
             HStack(spacing: 8) {
                 ForEach(filters, id: \.self) { category in
                     Button(category) {
-                        SoundEngine.shared.play(.tabControlButton)
+                        SoundEngine.shared.play(.lightweightChoice)
                         HapticClient.shared.play(.tabControlButton)
                         selectedFilter = category
                     }
