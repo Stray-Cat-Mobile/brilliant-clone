@@ -1,0 +1,41 @@
+Group 20372505 (brilliant_premium_discount_0):
+  - brilliant_premium_discount_0_annual | $59.99 | period=P1Y | intro=None
+  - brilliant_premium_discount_0_monthly | $11.99 | period=P1M | intro=None
+Group 20372868 (brilliant_premium_discount_0_b):
+  - brilliant_premium_discount_0_b_annual | $59.99 | period=P1Y | intro=None
+  - brilliant_premium_discount_0_b_monthly | $11.99 | period=P1M | intro=None
+Group 20372506 (brilliant_premium_discount_20):
+  - brilliant_premium_discount_20_annual | $47.99 | period=P1Y | intro=None
+Group 20372869 (brilliant_premium_discount_20_b):
+  - brilliant_premium_discount_20_b_annual | $47.99 | period=P1Y | intro=None
+Group 20372507 (brilliant_premium_discount_25):
+  - brilliant_premium_discount_25_annual | $44.99 | period=P1Y | intro=None
+Group 20372870 (brilliant_premium_discount_25_b):
+  - brilliant_premium_discount_25_b_annual | $44.99 | period=P1Y | intro=None
+Group 20372508 (brilliant_premium_discount_35):
+  - brilliant_premium_discount_35_annual | $38.99 | period=P1Y | intro=None
+Group 20372871 (brilliant_premium_discount_35_b):
+  - brilliant_premium_discount_35_b_annual | $38.99 | period=P1Y | intro=None
+Group 20387644 (brilliant_premium_discount_50):
+  - brilliant_premium_discount_50_annual | $47.99 | period=P1Y | intro=None
+Group 20387646 (brilliant_premium_discount_50_b):
+  - brilliant_premium_discount_50_b_annual | $47.99 | period=P1Y | intro=None
+Group 20387647 (brilliant_premium_discount_65):
+  - brilliant_premium_discount_65_annual | $32.99 | period=P1Y | intro=None
+Group 20387648 (brilliant_premium_discount_65_b):
+  - brilliant_premium_discount_65_b_annual | $32.99 | period=P1Y | intro=None
+Group 20412933 (brilliant_premium_trial_0_annual):
+  - brilliant_premium_trial_0_annual | $94.99 | period=P1Y | intro={'internalID': '93D6A8ED', 'numberOfPeriods': 1, 'paymentMode': 'free', 'subscriptionPeriod': 'P1W'}
+Group 20413144 (brilliant_premium_trial_0_b_annual):
+  - brilliant_premium_trial_0_b_annual | $95.99 | period=P1Y | intro={'internalID': 'A0D98D85', 'numberOfPeriods': 1, 'paymentMode': 'free', 'subscriptionPeriod': 'P1W'}
+Group 18707963 (brilliant_production):
+  - brilliant_production_monthly | $9.99 | period=P1M | intro=None
+  - brilliant_production_annual | $59.99 | period=P1Y | intro=None
+Group 21444592 (premium_revenue_cat):
+  - rc_trial_20_annual | $127.99 | period=P1Y | intro={'internalID': '3BF49F84', 'numberOfPeriods': 1, 'paymentMode': 'free', 'subscriptionPeriod': 'P1W'}
+  - rc_trial_30_annual | $111.99 | period=P1Y | intro={'internalID': '514583AF', 'numberOfPeriods': 1, 'paymentMode': 'free', 'subscriptionPeriod': 'P1W'}
+  - rc_trial_0_annual | $159.99 | period=P1Y | intro={'internalID': 'FE691C0F', 'numberOfPeriods': 1, 'paymentMode': 'free', 'subscriptionPeriod': 'P1W'}
+  - rc_standard_20_annual | $127.99 | period=P1Y | intro=None
+  - rc_standard_30_annual | $111.99 | period=P1Y | intro=None
+  - rc_standard_0_annual | $159.99 | period=P1Y | intro=None
+  - rc_standard_0_monthly | $24.99 | period=P1M | intro=None

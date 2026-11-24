@@ -1,0 +1,160 @@
+0x10044146c [cstr] 'serverManager'
+0x100441478 [cstr] 'Brilliant/ServerManager.swift'
+0x100441484 [cstr] '/Users/vagrant/git/Brilliant/Dependencies/ServerManager.swift'
+0x100441524 [insn] fmov	x0, d0
+0x100441530 [insn] fmov	x0, d0
+0x10044153c [insn] fmov	x0, d0
+0x100441568 [cstr] 'serverManager'
+0x100441578 [cstr] 'Brilliant/ServerManager.swift'
+0x100441584 [cstr] '/Users/vagrant/git/Brilliant/Dependencies/ServerManager.swift'
+0x100441604 [cstr] 'ComposableArchitecture/ObservationStateRegistrar.swift'
+0x100441614 [cstr] '/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Observation/ObservationStateRegistrar.swift'
+0x1004416b4 [cstr] 'ComposableArchitecture/ObservationStateRegistrar.swift'
+0x1004416c4 [cstr] '/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Observation/ObservationStateRegistrar.swift'
+0x1004417fc [cstr] 'ComposableArchitecture/ObservationStateRegistrar.swift'
+0x10044180c [cstr] '/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Observation/ObservationStateRegistrar.swift'
+0x1004418a8 [cstr] 'ComposableArchitecture/ObservationStateRegistrar.swift'
+0x1004418b8 [cstr] '/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Observation/ObservationStateRegistrar.swift'
+0x100441a6c [cstr] 'ComposableArchitecture/ObservationStateRegistrar.swift'
+0x100441a7c [cstr] '/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Observation/ObservationStateRegistrar.swift'
+0x100441b28 [cstr] 'ComposableArchitecture/ObservationStateRegistrar.swift'
+0x100441b38 [cstr] '/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Observation/ObservationStateRegistrar.swift'
+0x100441c18 [cstr] 'ComposableArchitecture/ObservationStateRegistrar.swift'
+0x100441c28 [cstr] '/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Observation/ObservationStateRegistrar.swift'
+0x100441cd4 [cstr] 'ComposableArchitecture/ObservationStateRegistrar.swift'
+0x100441ce4 [cstr] '/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Observation/ObservationStateRegistrar.swift'
+0x100441fb8 [insn] fmov	x9, d0
+0x1004420a4 [insn] fmov	x9, d0
+0x100442134 [insn] fmov	x9, d0
+0x1004421c4 [insn] fmov	x9, d0
+0x100442318 [symbol stub for: _memcpy]
+0x1004423f8 [symbol stub for: _$sScPMa]
+0x10044243c [symbol stub for: _memcpy]
+0x100442480 [cstr] '/Users/vagrant/git/Brilliant/UI/NUX/UI/ServerPicker.swift'
+0x100442494 [cstr] 'Brilliant/ServerPicker.swift'
+0x1004425c4 [insn] fmov	d0, #1.00000000
+0x1004426ec [cstr] 'RecentServerAddress'
+0x100442850 [symbol stub for: _swift_storeEnumTagMultiPayload]
+0x100442884 [symbol stub for: _$sScPMa]
+0x1004428c8 [symbol stub for: _memcpy]
+0x100442918 [cstr] '/Users/vagrant/git/Brilliant/UI/NUX/UI/ServerPicker.swift'
+0x10044292c [cstr] 'Brilliant/ServerPicker.swift'
+0x100442a08 [cstr] 'ComposableArchitecture/ObservationStateRegistrar.swift'
+0x100442a10 [cstr] '/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Observation/ObservationStateRegistrar.swift'
+0x100442a70 [symbol stub for: _$sScPMa]
+0x100442ab4 [symbol stub for: _memcpy]
+0x100442b18 [cstr] '/Users/vagrant/git/Brilliant/UI/NUX/UI/ServerPicker.swift'
+0x100442b2c [cstr] 'Brilliant/ServerPicker.swift'
+0x100442c64 [symbol stub for: _$sScPMa]
+0x100442ca8 [symbol stub for: _memcpy]
+0x100442ce0 [cstr] '/Users/vagrant/git/Brilliant/UI/NUX/UI/ServerPicker.swift'
+0x100442cf4 [cstr] 'Brilliant/ServerPicker.swift'
+0x100442e18 [cstr] 'RecentServerAddress'
+0x100442e88 [cstr] 'Could not fetch experiments.'
+0x100442ebc [symbol stub for: _swift_storeEnumTagMultiPayload]
+0x100442f58 [symbol stub for: _$sScMMa]
+0x100442f68 [symbol stub for: _$sScM6sharedScMvgZ]
+0x100442f74 [symbol stub for: _$sScM6sharedScMvgZ]
+0x100442f90 [symbol stub for: _$sScA15unownedExecutorScevgTj]
+0x100442fd4 [symbol stub for: _$s7SwiftUI11TransactionV9animationAcA9AnimationVSg_tcfC]
+0x100443010 [cstr] 'Brilliant/ServerPicker.swift'
+0x10044301c [cstr] '/Users/vagrant/git/Brilliant/UI/NUX/UI/ServerPicker.swift'
+0x1004431e4 [symbol stub for: _$sScMMa]
+0x1004431f4 [symbol stub for: _$sScM6sharedScMvgZ]
+0x100443210 [symbol stub for: _$sScA15unownedExecutorScevgTj]
+0x10044326c [symbol stub for: _$sScM6sharedScMvgZ]
+0x100443280 [symbol stub for: _$sScA15unownedExecutorScevgTj]
+0x100443298 [cstr] 'ComposableArchitecture/Effect.swift'
+0x1004432b4 [symbol stub for: _$sScTss5NeverORszABRs_rlE11isCancelledSbvgZ]
+0x100443334 [symbol stub for: _$sScMMa]
+0x100443344 [symbol stub for: _$sScM6sharedScMvgZ]
+0x100443360 [symbol stub for: _$sScA15unownedExecutorScevgTj]
+0x1004433bc [symbol stub for: _$sScM6sharedScMvgZ]
+0x1004433d0 [symbol stub for: _$sScA15unownedExecutorScevgTj]
+0x1004433e8 [cstr] 'ComposableArchitecture/Effect.swift'
+0x100443404 [symbol stub for: _$sScTss5NeverORszABRs_rlE11isCancelledSbvgZ]
+0x100443468 [symbol stub for: _swift_errorRelease]
+0x1004434b4 [symbol stub for: _memcpy]
+0x100443508 [symbol stub for: _memcpy]
+0x100443530 [symbol stub for: _memcpy]
+0x100443558 [symbol stub for: _memcpy]
+0x100443618 [symbol stub for: _$s7SwiftUI19HorizontalAlignmentV6centerACvgZ]
+0x100443648 [symbol stub for: _$s7SwiftUI4EdgeO3SetV3topAEvgZ]
+0x1004436dc [symbol stub for: _$s7SwiftUI14PlainListStyleVMa]
+0x100443970 [symbol stub for: _$s7SwiftUI17VerticalAlignmentV6centerACvgZ]
+0x1004439a4 [symbol stub for: _$s7SwiftUI9AlignmentV7leadingACvgZ]
+0x1004439f8 [symbol stub for: _$s7SwiftUI4EdgeO3SetV7leadingAEvgZ]
+0x100443a54 [symbol stub for: _$s7SwiftUI17VerticalAlignmentV6centerACvgZ]
+0x100443a80 [symbol stub for: _$s7SwiftUI4EdgeO3SetV3allAEvgZ]
+0x100443b20 [symbol stub for: _$s7SwiftUI4ListVAAs5NeverORszrlE7contentACyAEq_Gq_yXE_tcfC]
+0x100443b2c [symbol stub for: _$s7SwiftUI14PlainListStyleVACycfC]
+0x100443b78 [symbol stub for: _$s7SwiftUI4ViewPAAE9listStyleyQrqd__AA04ListE0Rd__lF]
+0x100443de4 [symbol stub for: _$s7SwiftUI18LocalizedStringKeyV13stringLiteralACSS_tcfC]
+0x100443e0c [symbol stub for: _$s7SwiftUI4TextV_9tableName6bundle7commentAcA18LocalizedStringKeyV_SSSgSo8NSBundleCSgs06StaticI0VSgtcfC]
+0x100443e64 [symbol stub for: _$s7SwiftUI4EdgeO3SetV8trailingAEvgZ]
+0x100443ea8 [symbol stub for: _$sScMMa]
+0x100443eb4 [symbol stub for: _$sScM6sharedScMvgZ]
+0x100443ed0 [symbol stub for: _$sScA15unownedExecutorScevgTj]
+0x100443ee8 [cstr] 'ComposableArchitecture/Binding+Observation.swift'
+0x100443f54 [cstr] 'ComposableArchitecture/ObservationStateRegistrar.swift'
+0x100443f64 [cstr] '/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Observation/ObservationStateRegistrar.swift'
+0x100443fc4 [symbol stub for: _$s7SwiftUI12ProgressViewVA2A05EmptyD0VRs_rlEACyA2EGycAERszrlufC]
+0x100444034 [symbol stub for: _$sScM6sharedScMvgZ]
+0x100444048 [symbol stub for: _$sScA15unownedExecutorScevgTj]
+0x100444060 [cstr] 'ComposableArchitecture/Binding+Observation.swift'
+0x1004440cc [cstr] 'ComposableArchitecture/ObservationStateRegistrar.swift'
+0x1004440dc [cstr] '/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Observation/ObservationStateRegistrar.swift'
+0x100444150 [symbol stub for: _$s7SwiftUI4TextVyACxcSyRzlufC]
+0x1004441b8 [symbol stub for: _$s7SwiftUI4EdgeO3SetV8trailingAEvgZ]
+0x1004445c4 [symbol stub for: _$s7SwiftUI18LocalizedStringKeyV13stringLiteralACSS_tcfC]
+0x100444668 [symbol stub for: _$s7SwiftUI18LocalizedStringKeyV13stringLiteralACSS_tcfC]
+0x100444690 [symbol stub for: _$s7SwiftUI4TextV_9tableName6bundle7commentAcA18LocalizedStringKeyV_SSSgSo8NSBundleCSgs06StaticI0VSgtcfC]
+0x1004446c4 [symbol stub for: _$s7SwiftUI9TextFieldVA2A0C0VRszrlE_4text6promptACyAEGAA18LocalizedStringKeyV_AA7BindingVySSGAESgtcfC]
+0x10044473c [symbol stub for: _$s7SwiftUI4ViewPAAE14textFieldStyleyQrqd__AA04TexteF0Rd__lF]
+0x10044477c [symbol stub for: _$s7SwiftUI18LocalizedStringKeyV13stringLiteralACSS_tcfC]
+0x1004447e0 [symbol stub for: _$s7SwiftUI6ButtonVA2A4TextVRszrlE_6actionACyAEGAA18LocalizedStringKeyV_yyctcfC]
+0x1004448e4 [symbol stub for: _$sScMMa]
+0x1004448f0 [symbol stub for: _$sScM6sharedScMvgZ]
+0x100444908 [symbol stub for: _$sScA15unownedExecutorScevgTj]
+0x100444920 [cstr] 'ComposableArchitecture/Binding+Observation.swift'
+0x100444a64 [symbol stub for: _$sScMMa]
+0x100444a70 [symbol stub for: _$sScM6sharedScMvgZ]
+0x100444a88 [symbol stub for: _$sScA15unownedExecutorScevgTj]
+0x100444aa0 [cstr] 'ComposableArchitecture/Store.swift'
+0x100444b94 [symbol stub for: _$s7SwiftUI7SectionVA2A9EmptyViewVRszAA0E0R_AERs0_rlE7contentACyAEq_AEGq_yXE_tcfC]
+0x100444c40 [symbol stub for: _$sScMMa]
+0x100444c4c [symbol stub for: _$sScM6sharedScMvgZ]
+0x100444c64 [symbol stub for: _$sScA15unownedExecutorScevgTj]
+0x100444c7c [cstr] 'ComposableArchitecture/Binding+Observation.swift'
+0x100444ce8 [cstr] 'ComposableArchitecture/ObservationStateRegistrar.swift'
+0x100444cf8 [cstr] '/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Observation/ObservationStateRegistrar.swift'
+0x100444df4 [symbol stub for: _$s7SwiftUI7ForEachVAA7Element_2IDQZRs_AA4ViewR0_s12IdentifiableADRpzrlE_7contentACyxq_q0_Gx_q0_AIctcfC]
+0x100444eb0 [symbol stub for: _$s7SwiftUI5StateV12wrappedValueACyxGx_tcfC]
+0x100444f2c [symbol stub for: _$s7SwiftUI19HorizontalAlignmentV7leadingACvgZ]
+0x100444fd0 [symbol stub for: _$s7SwiftUI9AlignmentV7leadingACvgZ]
+0x100445028 [symbol stub for: _memcpy]
+0x10044509c [symbol stub for: _$s7SwiftUI4ViewPAAE12onTapGesture5count7performQrSi_yyctF]
+0x1004450b4 [symbol stub for: _memcpy]
+0x100445138 [symbol stub for: _$s7SwiftUI4TextVyACxcSyRzlufC]
+0x10044518c [symbol stub for: _$s7SwiftUI4TextVyACxcSyRzlufC]
+0x1004453c4 [symbol stub for: _$sScMMa]
+0x1004453e0 [symbol stub for: _$sScM6sharedScMvgZ]
+0x1004453f8 [symbol stub for: _$sScA15unownedExecutorScevgTj]
+0x100445410 [cstr] 'ComposableArchitecture/Store.swift'
+0x1004454fc [symbol stub for: _$sScMMa]
+0x100445508 [symbol stub for: _$sScM6sharedScMvgZ]
+0x100445520 [symbol stub for: _$sScA15unownedExecutorScevgTj]
+0x100445538 [cstr] 'ComposableArchitecture/Store.swift'
+0x100445618 [symbol stub for: _$s7SwiftUI5StateV12wrappedValueACyxGx_tcfC]
+0x100445720 [symbol stub for: _$ss27_stringCompareWithSmolCheck__9expectingSbs11_StringGutsV_ADs01_G16ComparisonResultOtF]
+0x100445764 [symbol stub for: _$ss27_stringCompareWithSmolCheck__9expectingSbs11_StringGutsV_ADs01_G16ComparisonResultOtF]
+0x100445a38 [symbol stub for: _$ss18_CocoaArrayWrapperV8endIndexSivg]
+0x100445a84 [symbol stub for: _$ss18_CocoaArrayWrapperV8endIndexSivg]
+0x100445aec [symbol stub for: _$ss18_CocoaArrayWrapperV8endIndexSivg]
+0x100445b54 [symbol stub for: _$ss18_CocoaArrayWrapperV8endIndexSivg]
+0x100445bbc [symbol stub for: _$ss18_CocoaArrayWrapperV8endIndexSivg]
+0x100445c24 [symbol stub for: _$ss18_CocoaArrayWrapperV8endIndexSivg]
+0x10044613c [cstr] 'Brilliant/ServerPicker.swift'
+0x100446148 [cstr] '/Users/vagrant/git/Brilliant/UI/NUX/UI/ServerPicker.swift'
+0x1004462a0 [cstr] '/Users/vagrant/git/Brilliant/UI/NUX/UI/ServerPicker.swift'
+0x10044656c [insn] fmov	x0, d0

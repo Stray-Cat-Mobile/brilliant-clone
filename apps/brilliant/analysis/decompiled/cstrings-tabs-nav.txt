@@ -1,0 +1,521 @@
+0x101557ad0: home_course_card_clicked
+0x101557af0: home_course_card_viewed
+0x101557b90: clicked_what_are_leagues
+0x101557f20: clicked_blocked_premium_content
+0x101557fa0: clicked_course_version_upgrade_modal_learn_more
+0x1015580b0: clicked_nudge_to_settings_alert
+0x1015584d0: account_settings_screen
+0x1015584f0: notifications_settings_screen
+0x101558510: subscription_settings_screen
+0x101558530: staff_settings_screen
+0x101558720: leagues_updates_enabled
+0x101558760: leagues_alerts_enabled
+0x101558780: Alerts (sent when Leagues are closing, or you're at risk of demotion)
+0x1015589b0: leagues-dropdown_v1_071124
+0x1015589d0: leagues-placement-long_v1_071124
+0x101558a00: leagues-placement-medium_v1_071124
+0x101558a30: leagues-placement-short_v1_071124
+0x101558a60: leagues-placement-single_v1_071124
+0x101558a90: leagues-placement-top3_v1_071124
+0x101558ac0: leagues-unlocked-complete_v1_071124
+0x101558af0: leagues-unlocked-partone_v1_071124
+0x101558b20: leagues-unlocked-parttwo_v1_071124
+0x101558be0: welcome-to-leagues-earn-xp-to-get-ahead_v1_071124
+0x101558c20: welcome-to-leagues-level-up-each-week_v1_071124
+0x101558c50: welcome_to_leagues_v1_071124
+0x101558fd0: /api/v1/profile_card/streak-animation
+0x101559000: /api/v1/profile_card/viewed-streak-charge/
+0x101559030: /api/v4/leagues/current/
+0x101559050: /api/v4/leagues/welcome_to_leagues_dismissed/
+0x101559080: /api/v4/leagues/viewed_endstate/
+0x10155954f: enable_leagues
+0x1015595c0: People with a 3-day streak are **12x** more likely to complete a course.
+0x10155a2f0: chapterCompletePremiumNudge
+0x10155a33e: leaguesDropdown
+0x10155a350: leaguesPlacementLong
+0x10155a370: leaguesPlacementMedium
+0x10155a390: leaguesPlacementShort
+0x10155a3b0: leaguesPlacementSingle
+0x10155a3d0: leaguesPlacementTop3
+0x10155a3f0: leaguesUnlockedComplete
+0x10155a410: leaguesUnlockedPartOne
+0x10155a430: leaguesUnlockedPartTwo
+0x10155a450: welcomeToLeagues
+0x10155a470: welcomeToLeaguesEarnXpToGetAhead
+0x10155a4a0: welcomeToLeaguesLevelUpEachWeek
+0x10155a870: has_unlocked_leagues
+0x10155a890: welcome_to_leagues_dismissed
+0x10155a920: xp_needed_to_join_leagues
+0x10155b740: “Brilliant! The premium subscription is absolutely worth it. I'm solving puzzles every free moment! A must-have for people looking for mental challenges.”
+
+– R.T.
+0x10155b821: premium_tab
+0x10155b8c0: gw_premium_branding_03_2025
+0x10155b8e0: gw_jump_ahead_premium_04_2025
+0x10155bca0: highlight_leagues_tab
+0x10155c2e0: Must take zero or more splits
+0x10155d140: Save 20% on Premium
+0x10155d6d0: Brilliant/MoreTabClient.swift
+0x10155d6f0: /Users/vagrant/git/Brilliant/Dependencies/MoreTabClient.swift
+0x10155d72e: moreTabClient
+0x10155d740: Unimplemented: 'MoreTabClient.refreshUser'
+0x10155d770: Unimplemented: 'MoreTabClient.deleteAccount'
+0x10155d7c0: Unimplemented: 'MoreTabClient.deactivateAccount'
+0x10155d820: Unimplemented: 'MoreTabClient.updateAge'
+0x10155d850: Unimplemented: 'MoreTabClient.refreshSoundsEnabled'
+0x10155d8d0: Unimplemented: 'MoreTabClient.updateSoundsEnabled'
+0x10155d930: Unimplemented: 'MoreTabClient.updateName'
+0x10155d960: Unimplemented: 'MoreTabClient.fetchUser'
+0x10155d990: Unimplemented: 'MoreTabClient.logout'
+0x10155eb80: v16@?0@"UNNotificationSettings"8
+0x10155ee10: clicked_lesson_from_home_top
+0x10155f0d0: suggestedCourseSlug
+0x10155f470: resetLessonUserState(courseSlug:chapterSlug:lessonSlug:)
+0x10155f4b0: enrollInElective(courseSlug:)
+0x10155f600: confirmCourseVersionUpgrade(courseSlug:)
+0x10155fa00: leagues_aug_26_24
+0x10155ff60: browseAllCourses
+0x101560160: account/settings/deactivate
+0x101561260: /Users/vagrant/git/Brilliant/UI/Courses/CourseDirectory/CourseDirectoryHostingController.swift
+0x101561410: /Users/vagrant/git/Brilliant/UI/Courses/CourseDirectory/CourseDirectoryNetworkClient.swift
+0x1015615b0: inProgressCourses
+0x1015615d0: completedCourses
+0x101561620: /Users/vagrant/git/Brilliant/UI/Courses/CourseDirectory/CourseDirectoryScreen.swift
+0x101561730: /Users/vagrant/git/Brilliant/UI/Courses/CourseDirectory/LLPDirectoryView.swift
+0x101561950: /Users/vagrant/git/Brilliant/UI/Courses/CourseDirectory/CourseCardButtonStyle.swift
+0x101561a50: /Users/vagrant/git/Brilliant/UI/Courses/CourseDirectory/LLPDirectoryCourseButton.swift
+0x101561b20: /Users/vagrant/git/Brilliant/UI/Courses/GameICP/CourseInfoSectionView.swift
+0x101561b90: Mobile-friendly courses
+0x101561bb0: Browse all courses
+0x101561d00: welcomeToLeaguesDismissed
+0x101561f00: We’ve added more to this course—so you can expand your knowledge.
+0x101561f50: Learn more about course updates
+0x101561fa0: /Users/vagrant/git/Brilliant/UI/Courses/GameICP/GameICPToolTipView.swift
+0x101562010: /Users/vagrant/git/Brilliant/UI/Courses/GameICP/ICPNavBarView.swift
+0x1015622f0: /Users/vagrant/git/Brilliant/UI/Courses/GameICP/GameICPGameBoardViewModel.swift
+0x1015624f0: launchedFromHome
+0x1015625b0: /Users/vagrant/git/Brilliant/UI/Courses/GameICP/GameICPHostingController.swift
+0x101562620: /Users/vagrant/git/Brilliant/UI/Courses/GameICP/GameICPScreen.swift
+0x1015629f0: /Users/vagrant/git/Brilliant/UI/Courses/GameICP/GameICPGameBoardView.swift
+0x101562a90: This is a Premium-only lesson
+0x101562ab0: Jump ahead with Premium
+0x101562c70: /Users/vagrant/git/Brilliant/UI/Courses/GameICP/GameICPViewModel.swift
+0x101562cc0: Screen.IndividualCourseScreen
+0x1015631e0: /Users/vagrant/git/Brilliant/UI/Courses/Individual Course Page/ICPCollectionView/ICPTooltipView.swift
+0x101563e84: premiumNode
+0x101564100: node_premium_iri
+0x1015641e0: node_premium_iri_padlock
+0x101564200: • Premium Only
+0x101564240: The rest of this course requires Premium
+0x1015642f0: /Users/vagrant/git/Brilliant/UI/Courses/Individual Course Page/ICPClient.swift
+0x101564380: /Users/vagrant/git/Brilliant/UI/Courses/Individual Course Page/ICPFeature.swift
+0x1015643d0: Brilliant/HomeClient.swift
+0x1015643f0: /Users/vagrant/git/Brilliant/UI/Home/HomeClient.swift
+0x101564426: homeClient
+0x1015644d0: /Users/vagrant/git/Brilliant/UI/Courses/Individual Course Page/ICPRestartSheet.swift
+0x101564530: Brilliant/HomeStreakDetailSheet.swift
+0x101564560: /Users/vagrant/git/Brilliant/UI/Home/HomeStreakDetailSheet.swift
+0x1015646c0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/Models/ContentAccess.swift
+0x1015648b0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstateAppStoreReviewHelper.swift
+0x1015649b4: userIsPremium
+0x101564ad0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstateChapterCompleteScreen.swift
+0x101564cf0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstatePaywallWrapperView.swift
+0x101564d60: premium_nudge_comparison
+0x101564db0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/ComparisonGridView.swift
+0x101564e50: premium_nudge_content_limit
+0x101564e70: Brilliant/EndstatePremiumNudgeMeteringScreen.swift
+0x101564eb0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstatePremiumNudgeMeteringScreen.swift
+0x101564fa0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelEndstateAppReviewScreen.swift
+0x101565310: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelEndstateStreakViewModel.swift
+0x101565450: People who reach a 3-day streak are **12x** more likely to complete a course.
+0x1015655a6: _showLeaguesNUX
+0x101565630: Brilliant/LessonEndstateLeaguesNuxView.swift
+0x101565660: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/Leagues/LessonEndstateLeaguesNuxView.swift
+0x1015656e0: leagues_unlocked
+0x101565700: leagues_leaderboard
+0x101565720: What are Leagues?
+0x101565770: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelLeagueLeaderboardView.swift
+0x1015657f0: Leagues unlocked!
+0x101565ba0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/LessonEndstateAnimatedGameFeelXPViewModel.swift
+0x101565c80: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/VideoAdView.swift
+0x101565cf0: premium_nudge_video_ad
+0x101565d10: Welcome to Leagues
+0x101565df0: At the end of the week, top participants level up to a more challenging league.
+0x101565e80: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/ShareFeature/ShareFeature.swift
+0x101565f50: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/ShareFeature/ShareFeatureClient.swift
+0x1015663e0: Join me at brilliant.org to get smarter with interactive games in math, science, coding & more.
+0x101566600: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/DailyHabitScreen.swift
+0x101566790: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/EndstatePushOptInScreen.swift
+0x101566920: what_are_leagues_screen_three
+0x101566940: what_are_leagues_screen_two
+0x101566960: what_are_leagues_screen_one
+0x101566980: premium_nudge_mature_paywall
+0x101566ac0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/LessonEndstateStreakChargeScreen.swift
+0x101566ce0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/LessonCompleteGameFeelView.swift
+0x101566d80: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelLeagueEndstateScreen.swift
+0x101566e30: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelEndstateStreakScreen.swift
+0x101566eb0: Brilliant/EndstatePremiumNudgeComparisonScreen.swift
+0x101566ef0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstatePremiumNudgeComparisonScreen.swift
+0x101566ff0: _lastPremiumNudgeTypeShown
+0x101567020: courseSlug
+0x101567040: leaguesOptOutOrLockedDetails
+0x101567160: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/LessonEndStateViewModel.swift
+0x1015671d0: lastPremiumNudgeTypeShown
+0x101567250: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/StreakGoalScreen.swift
+0x101567600: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/LessonContainerViewController.swift
+0x101567690: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonLoading/NUXLessonLoadingView.swift
+0x1015677d0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonLoading/LessonLoadingView.swift
+0x101567940: This lesson is only available to premium users.
+0x101567c70: Brilliant/HomeFeatureV2.swift
+0x101567c90: /Users/vagrant/git/Brilliant/UI/Home/Gameboard Preview/HomeFeatureV2.swift
+0x101567d40: launch_from_home
+0x101567dc0: total_courses_in_carousel
+0x101567e20: _TtC9Brilliant23HomeHostingControllerV2
+0x101567e50: Brilliant/HomeHostingControllerV2.swift
+0x101567e80: Brilliant.HomeHostingControllerV2
+0x101567ee0: Brilliant/HomeV2GameboardCard.swift
+0x101567f10: /Users/vagrant/git/Brilliant/UI/Home/Gameboard Preview/HomeV2GameboardCard.swift
+0x101567f70: Unlock with Premium
+0x101567fb0: Brilliant/HomeFeatureV3.swift
+0x101567fd0: /Users/vagrant/git/Brilliant/UI/Home/HomeV3/HomeFeatureV3.swift
+0x101568070: _TtC9Brilliant23HomeHostingControllerV3
+0x1015680a0: Brilliant/HomeHostingControllerV3.swift
+0x1015680d0: Brilliant.HomeHostingControllerV3
+0x101568120: This course is only available with Premium
+0x101568200: HomeStreakSheetShareIcon
+0x101568220: home_streak_detail_sheet
+0x101568260: Brilliant/HomeWelcomeFeature.swift
+0x101568290: /Users/vagrant/git/Brilliant/UI/Home/HomeWelcomeFeature.swift
+0x101568400: /Users/vagrant/git/Brilliant/UI/More/TCA/FeatureFlagsScreen.swift
+0x101568450: Brilliant/PremiumAccountScreen.swift
+0x101568480: /Users/vagrant/git/Brilliant/UI/More/TCA/PremiumAccountScreen.swift
+0x1015684d0: Brilliant/StaffSettingsScreen.swift
+0x101568500: /Users/vagrant/git/Brilliant/UI/More/TCA/StaffSettingsScreen.swift
+0x101568790: More players on their way...
+0x1015687b0: Unlock leagues and let the games begin!
+0x101568920: /Users/vagrant/git/Brilliant/UI/Leagues/Leaderboard Tab/LeaderboardIntroView.swift
+0x1015689b0: /Users/vagrant/git/Brilliant/UI/Leagues/Leaderboard Tab/LeaderboardTabView.swift
+0x101568a40: /Users/vagrant/git/Brilliant/UI/Leagues/Leaderboard Tab/LeaderboardWeekEndstateView.swift
+0x101568fc0: /Users/vagrant/git/Brilliant/UI/More/TCA/Notifications/NotificationsScreen.swift
+0x101569040: Turn on notifications in settings.
+0x101569070: Turn on notifications in Settings for timely reminders
+0x101569120: Brilliant/AccountSettingsScreen.swift
+0x101569150: /Users/vagrant/git/Brilliant/UI/More/TCA/AccountSettingsScreen.swift
+0x101569210: /Users/vagrant/git/Brilliant/UI/More/TCA/ChangePasswordScreen.swift
+0x101569280: /Users/vagrant/git/Brilliant/UI/More/TCA/ChangeNameView.swift
+0x1015692e0: /Users/vagrant/git/Brilliant/UI/More/TCA/ChangeAgeView.swift
+0x101569350: /Users/vagrant/git/Brilliant/UI/More/TCA/EmailAddressesScreen.swift
+0x1015693d0: /Users/vagrant/git/Brilliant/UI/More/TCA/LoginMethodsScreen.swift
+0x101569450: /Users/vagrant/git/Brilliant/UI/More/TCA/DeactivateAccountScreen.swift
+0x1015694d0: /Users/vagrant/git/Brilliant/UI/More/TCA/ExportDataScreen.swift
+0x101569540: /Users/vagrant/git/Brilliant/UI/More/TCA/EmailAddressClient.swift
+0x101569c80: You have an active Premium subscription. If you deactivate your account, we will automatically cancel your subscription.
+0x101569d00: You have an active Premium subscription. If you delete your account, we will automatically cancel your subscription.
+0x10156a010: /Users/vagrant/git/Brilliant/UI/More/TCA/LegalScreen.swift
+0x10156a170: Please configure your email in your device Settings or reach out to support@brilliant.org directly.
+0x10156a260: Brilliant/MoreTabView.swift
+0x10156a280: /Users/vagrant/git/Brilliant/UI/More/TCA/MoreTabView.swift
+0x10156a3b0: settings_premium
+0x10156a3d0: settings_haptics
+0x10156a3f0: settings_speaker
+0x10156a530: Premium benefits
+0x10156a570: premium_account_llms
+0x10156a590: premium_account_thinking_in_code
+0x10156a5e0: As a Premium member, you have access to an expanding library of 
+0x10156a630: + interactive math, science, and tech courses. Brilliant is always growing and improving — we release new courses and chapters monthly.
+0x10156a730: Cancel Premium Subscription
+0x10156aa20: _TtC9Brilliant24MoreTabHostingController
+0x10156aa50: Brilliant/MoreTabHostingController.swift
+0x10156aa80: Brilliant.MoreTabHostingController
+0x10156ae00: displayed_signup_home
+0x10156b480: Unsupported topic for recommended courses: 
+0x10156b7a0: Millions of people use Brilliant to reach their learning goals. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156b840: Millions of people use Brilliant to hone their problem-solving skills. You’ll feel right at home in our community of critical thinkers and knowledge seekers.
+0x10156b8e0: Millions of people use Brilliant to brush up on the basics. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156b980: Millions of people use Brilliant to stay on top of cutting-edge topics. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156ba20: Millions of people use Brilliant to supercharge their skill sets. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156bac0: Millions of students use Brilliant to reach their goals. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156bb50: Millions of students use Brilliant to hone their problem-solving skills. You’ll feel right at home in our community of critical thinkers and knowledge seekers.
+0x10156bc00: Millions of students use Brilliant to strengthen their understanding of core concepts. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156bcb0: Millions of students use Brilliant to feed their curiosity and explore cutting-edge concepts. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156bd70: Millions of students use Brilliant to master concepts and build real knowledge. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156be20: Millions of professionals use Brilliant to reach their goals. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156bec0: Millions of professionals use Brilliant to hone their problem-solving skills. You’ll feel right at home in our community of critical thinkers and knowledge seekers.
+0x10156bf70: Millions of professionals use Brilliant to refresh their understanding of core concepts. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156c020: Millions of professionals use Brilliant to stay on top of cutting-edge topics. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156c0d0: Millions of professionals use Brilliant to supercharge their skill sets. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156c170: Parents around the world use Brilliant to help their children succeed academically. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156c250: Parents around the world use Brilliant to give their children an edge. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156c320: Parents around the world use Brilliant to help their children hone their problem-solving skills. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156c410: Parents around the world use Brilliant to help their children reinforce their understanding of core concepts. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156c510: Parents around the world use Brilliant to help their children explore cutting-edge topics. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156c5f0: Parents around the world use Brilliant to help their children build knowledge and become better thinkers. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156c6e0: Millions of lifelong learners use Brilliant to reach their goals. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156c780: Millions of lifelong learners use Brilliant to hone their problem-solving skills. You’ll feel right at home in our community of critical thinkers and knowledge seekers.
+0x10156c830: Millions of lifelong learners use Brilliant to refresh their understanding of core concepts. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156c8f0: Millions of lifelong learners use Brilliant to stay on top of cutting-edge topics. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156c9a0: Millions of lifelong learners use Brilliant to supercharge their skill sets. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156ca50: Teachers around the world use Brilliant to help their students succeed. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156cb20: Teachers around the world use Brilliant to give their students an edge. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156cbf0: Teachers around the world use Brilliant to help their students hone their problem-solving skills. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156cce0: Teachers around the world use Brilliant to help their students brush up on the basics. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156cdc0: Teachers around the world use Brilliant to help their students explore cutting-edge topics. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156ceb0: Teachers around the world use Brilliant to help their students build knowledge and become better thinkers. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156d6d0: "Through its engaging and well-structured courses, Brilliant has taught me mathematical concepts that I previously struggled to understand. I now feel confident approaching both technical job interviews and real world problem-solving situations."
+
+— Jacob S.
+0x10156d7e0: "Brilliant is absolutely a good choice if you want to learn or re-learn anything objective (math, science, etc.). The lessons are more like puzzles.... If school math looked like this, nobody would think ‘math is hard.’"
+
+— Joel M.
+0x10156df60: More power to you (500 watts, in fact).
+0x10156e4f0: Brilliant’s interactive lessons start at your level and help you advance. Interactive learning has been shown to be 6x more effective than watching lecture videos.
+0x10156e5a0: Learn 6x more effectively
+0x10156e5c0: Brilliant’s interactive lessons start at your child’s level and help them advance. Interactive learning has been shown to be 6x more effective than watching lecture videos.
+0x10156e680: Brilliant’s interactive lessons start at each student’s level and help them advance. Interactive learning has been shown to be 6x more effective than watching lecture videos.
+0x10156e960: _TtC9Brilliant18PaywallCoursesList
+0x10156e9c4: coursesHidden
+0x10156ea50: PaywallCoursesElectives
+0x10156ea70: PaywallCoursesAdvancedMath
+0x10156ea90: PaywallCoursesScience
+0x10156eab0: PaywallCoursesCS
+0x10156ead0: PaywallCoursesDataScience
+0x10156eaf0: PaywallCoursesFoundationalMath
+0x10156ec10: rainbowPremiumBrandingEnabled
+0x10156ee80: greenBackgroundPremiumPlan
+0x10156efd0: coursesScrollView
+0x10156efe2: coursesSection
+0x10156f070: coursesVideoFrameShadow
+0x10156f090: coursesVideoFrameWrapper
+0x10156f0a9: coursesDivider
+0x10156f0c0: coursesVideoFrameHeaderDots
+0x10156f0e0: coursesVideoFrameHeaderCapsule
+0x10156f100: coursesVideoFrameHeaderTitle
+0x10156f1a0: courseSectionLabel
+0x10156f200: coursesVideoPlayersViews
+0x10156f2a6: coursesView
+0x10156f2bf: coursesTimer
+0x10156f2f0: coursesTimerActive
+0x10156f4e0: T@"UIView",N,W,VgreenBackgroundPremiumPlan
+0x10156f750: T@"UIScrollView",N,W,VcoursesScrollView
+0x10156f780: T@"UIView",N,W,VcoursesSection
+0x10156f850: T@"UIView",N,W,VcoursesVideoFrameShadow
+0x10156f880: T@"UIView",N,W,VcoursesVideoFrameWrapper
+0x10156f8b0: T@"UIView",N,W,VcoursesDivider
+0x10156f8d0: T@"UIStackView",N,W,VcoursesVideoFrameHeaderDots
+0x10156f910: T@"UIView",N,W,VcoursesVideoFrameHeaderCapsule
+0x10156f940: T@"UILabel",N,W,VcoursesVideoFrameHeaderTitle
+0x10156fa30: T@"UILabel",N,W,VcourseSectionLabel
+0x10156fb20: + interactive courses with real-time feedback and simple explanations to make learning efficient.
+0x10156fbe0: Get hands-on with cutting-edge applications, like building a simple neural network, hacking a password, and much more.
+0x10156fdf0:  (1 year). Your Brilliant Premium subscription will automatically renew at the same price within 24 hours before the end of your current subscription period. You can cancel anytime in your App Store settings. View our terms of use and privacy policy for more details.
+0x10156ff00: + courses are crafted by award-winning teachers, researchers, and professionals from:
+0x10156ff60: + courses in math, programming, data analysis, computer science, and more
+0x1015707a0:  additional courses
+0x1015707c0: Level up with Premium
+0x101571030: How your Premium
+free trial works
+0x101571280: All of our 100+ courses are crafted by award-winning teachers, researchers, and professionals from:
+0x101571330: Unlock it all with Premium
+0x101571540: Get unlimited access to all our interactive courses, and more
+0x1015715a0: Unlock it all with
+Premium
+0x101571620: Step-by-step paths that help you develop skills in stem, from the basics and moving toward more advanced levels
+0x101571740: In math, science, programming, data analysis, and more
+0x1015717a0: Unlimited access to 100+ interactive courses with real-time feedback and simple explanations to make learning efficient.
+0x1015718c0: You've successfully created your profile and learning goals
+0x101571920: Today: Get Premium access
+0x101571940: Full access to 70+ interactive courses, and more
+0x101575ba0: Unimplemented: 'UrlRouter.openSettings'
+0x101575bd0: Opening settings...
+0x101575bf0: ^/premium/success/?
+0x101575c30: ^/premium/group-plans/?
+0x101575c50: ^/(premium|subscribe)/?
+0x101575c90: ^/profile/all-notification-preferences/?
+0x101575cc0: ^/give-premium/?
+0x101575e40: ^/(account|profile)/?
+0x101576890: v32@0:8@"UIApplication"16@"UIUserNotificationSettings"24
+0x101579b70: See the docs for more information: https://www.revenuecat.com/docs/paywalls#variables
+0x10157f840: Apple In-App Purchase Key is invalid or not present. You must configure an In-App Purchase Key.
+Please see https://rev.cat/in-app-purchase-key-configuration for more info.
+0x10157fc70: Request failed signature verification. See https://rev.cat/trusted-entitlements for more info.
+0x10157fd90: The information associated with this PromotionalOffer is not valid.
+See https://rev.cat/ios-subscription-offers for more info.
+0x10157fe10: Requests to RevenueCat are being blocked. See: https://rev.cat/dnsBlocking for more info.
+0x1015800a0: There was a problem with the operation. Looks like we doesn't support that yet.
+Check the underlying error for more details.
+0x101580120: There is an issue with your configuration. Check the underlying error for more details.
+0x1015801c0: One or more of the attributes sent could not be saved.
+0x1015803a0: There was a credentials issue. Check the underlying error for more details.
+0x1015804c0: One or more of the arguments provided are invalid.
+0x101582b20: Error while parsing in-app purchase. One or more attributes are missing or in the wrong format.
+0x101582b80: Error while parsing the receipt. One or more attributes are missing.
+0x101582f00: Failed to sync diagnostics more than max retries. Clearing entire diagnostics file.
+0x101582f90: The appUserID passed to logIn is a constant string known at compile time. This is likely a programmer error. This ID is used to identify the current user. See https://docs.revenuecat.com/docs/user-ids for more information.
+0x101584610: The specified API Key is not recognized.
+Ensure that you are using the public app-specific API key,  which should look like 'appl_1a2b3c4d5e6f7h'.
+See https://rev.cat/auth for more details.
+0x1015846d0: Looks like you're using a legacy API key.
+This is still supported, but it's recommended to migrate to using platform-specific API key, which should look like 'appl_1a2b3c4d5e6f7h'.
+See https://rev.cat/auth for more details.
+0x1015847d0: Using a simulator. Ensure you have a StoreKit Config file set up before trying to fetch products or make purchases.
+See https://errors.rev.cat/testing-in-simulator for more details.
+0x1015848b0: There is no singleton instance. Make sure you configure Purchases before trying to get the default instance. More info here: https://errors.rev.cat/configuring-sdk
+0x101585860: see: https://rev.cat/dnsBlocking for more info.
+0x101585c10: 
+More information: https://rev.cat/displaying-products
+0x101585e10: https://rev.cat/how-to-configure-offerings. 
+More information: https://rev.cat/why-are-offerings-empty
+0x101585fd0: There's a problem with your configuration. None of the products registered in the RevenueCat dashboard could be fetched from App Store Connect (or the StoreKit Configuration file if one is being used). 
+More information: https://rev.cat/why-are-offerings-empty
+0x101586480: 
+More info here: https://errors.rev.cat/configuring-products
+0x101587f80: Could not purchase SKProduct. There is a problem with your configuration in App Store Connect. More info here: https://errors.rev.cat/configuring-products
+0x101588d90: More information: https://rev.cat/skproductsrequest-hangs
+0x1015891a0: RCDangerousSettings
+0x101589220: internalSettings
+0x1015897d0: dangerousSettings
+0x10158e620: init(apiKey:appUserID:userDefaults:applicationSupportDirectory:observerMode:platformInfo:responseVerificationMode:storeKitVersion:storeKitTimeout:networkTimeout:dangerousSettings:showStoreMessagesAutomatically:diagnosticsEnabled:)
+0x101591eec: PREMIUM_LOCKED
+0x101591f8d: PREMIUM
+0x1015931d0: fragment CourseBrief on Course { __typename id title slug imageUrl percentComplete introText retiringOn desktopOnly premiumOnly upgraded }
+0x101594200: fragment HomeV2CourseDisplayCourse on Course { __typename id imageUrl slug title percentComplete learningPathContext { __typename learningPath { __typename colorScheme { __typename s500 } shortTitle title currentLevel slug } learningPathLevel { __typename number } } }
+0x1015944a0: fragment LeaguePlayer on LeaguesPlayer { __typename activeCohortXp avatarColor avatarUrl name prevRank rank uuid }
+0x101594990: hasBrilliantPremium
+0x101594f70: mutation ConfirmCourseVersionUpgrade($courseSlug: String!) { courseMutation { __typename confirmCourseVersionUpgrade(input: { courseSlug: $courseSlug }) { __typename ... on APIErrorNoActiveUser { __typename message } ... on APIErrorObjectNotFound { __typename message } } } }
+0x1015956d0: mutation EnrollInCourse($courseSlug: String!) { courseMutation { __typename enrollInCourse(input: { courseSlug: $courseSlug }) { __typename ... on APIErrorNoActiveUser { message } ... on APIErrorObjectNotFound { message } } } }
+0x101595f20: _TtC16BrilliantGraphQL21SoundSettingsMutation
+0x101595ff0: mutation StartPersonalDataExport { accountMutation { __typename triggerStartPersonalDataExport { __typename ... on TriggerStartPersonalDataExportPayload { __typename activeUser { __typename accountSettings { __typename personalDataExport { __typename ...DataExport } } } } } } }
+0x101596b70: query ActiveUser { session { __typename activeUser { __typename ...SettingsUser } } }
+0x101596bd0: query AllCourses { courses { __typename id } }
+0x101596c00: _TtC16BrilliantGraphQL15AllCoursesQuery
+0x101597050: query EmailAddresses { session { __typename activeUser { __typename email firstName accountSettings { __typename emailAddresses { __typename email primary verified } } } } }
+0x101597130: GamifiedLoggedInHome
+0x101597150: query GamifiedLoggedInHome { suggestedContent { __typename recommendedCourses { __typename currentChapterNumber chapterSlug color { __typename s500 } contentName contentSlug contentType courseName courseSlug duration imageUrl isPremium recommendationReason isInProgress } } }
+0x101597290: recommendedCourses
+0x1015972f0: _TtC16BrilliantGraphQL25GamifiedLoggedInHomeQuery
+0x101597330: HomeSuggestedContent
+0x1015974e0: _TtC16BrilliantGraphQL25HomeSuggestedContentQuery
+0x101597520: HomeV2CourseDisplay
+0x101597540: inProgressCoursesLimit
+0x101597560: _TtC16BrilliantGraphQL24HomeV2CourseDisplayQuery
+0x101597760: HomeV2RecommendedCourses
+0x101597780: _TtC16BrilliantGraphQL29HomeV2RecommendedCoursesQuery
+0x101598850: xpToUnlockLeagues
+0x101599420: query MoreTab { session { __typename enableSoundEffects } }
+0x101599460: _TtC16BrilliantGraphQL12MoreTabQuery
+0x1015995b0: query NotificationPreferences { session { __typename activeUser { __typename accountSettings { __typename notificationPreferences { __typename title preferences { __typename emailEnabled name pushEnabled title } } } } } }
+0x1015997a0: query PersonalDataExport { session { __typename activeUser { __typename accountSettings { __typename personalDataExport { __typename ...DataExport } } } } }
+0x101599900: query StreakStats { session { __typename activeUser { __typename activity { __typename ...HomeStreakStats } } } }
+0x1015999e0: query SuggestedNuxContent { suggestedContent { __typename learningPaths { __typename ...LearningPathInfo } electiveCourses { __typename ...CourseBrief recommendedContent { __typename ... on ContentNodeLesson { chapterSlug lesson { __typename slug } } } } } }
+0x101599de0: LeaguesPreviousCohortResults
+0x101599e00: LeaguesSuggestedContent
+0x101599e20: LeaguesUpdateLastViewedRankPayload
+0x10159a280: LeaguesLockedLeaguesInactiveLeaguesActive
+0x10159af5a: analytics.settings.v2.plist
+0x10159af76: No settings for %@. Skipping.
+0x1015a83c3: /v1/app-link-settings
+0x1015a94da: %@: Dashboard Link Settings page '%@' compared to client side '%@'
+0x1015a9585: To fix your Dashboard settings head over to https://branch.app.link/link-settings-page
+0x1015abbd3: qr_code_settings
+0x1015af190: prefersHomeIndicatorAutoHidden
+0x1015b87d0: UNAuthorizationOptions.providesAppNotificationSettings
+0x1015bb190:  tried to resume its continuation more than once.
+0x1015bd94e: premiumOnly
+0x1015bda80: leagues
+0x1015bdb9c: featuredCourses
+0x1015bdbda: popularCourses
+0x1015be160: _TtC25BrilliantGraphQLTestMocks15AccountSettings
+0x1015be1a0: accountSettings
+0x1015bea64: isPremium
+0x1015beab0: courses
+0x1015beac0: _TtC25BrilliantGraphQLTestMocks14CourseSubgroup
+0x1015bf140: _TtC25BrilliantGraphQLTestMocks13LeaguesActive
+0x1015bf170: _TtC25BrilliantGraphQLTestMocks15LeaguesInactive
+0x1015bf1b0: _TtC25BrilliantGraphQLTestMocks13LeaguesLocked
+0x1015bf200: _TtC25BrilliantGraphQLTestMocks13LeaguesPlayer
+0x1015bf240: _TtC25BrilliantGraphQLTestMocks28LeaguesPreviousCohortResults
+0x1015bf280: _TtC25BrilliantGraphQLTestMocks23LeaguesSuggestedContent
+0x1015bf2d0: _TtC25BrilliantGraphQLTestMocks34LeaguesUpdateLastViewedRankPayload
+0x1015bf330: _TtC25BrilliantGraphQLTestMocks11LeaguesWeek
+0x1015bf874: newCourses
+0x1015bfb50: electiveCourses
+0x1015c371e: ^%@-(.+)-(?:email|profile|https:\/\/).*$
+0x1015c3812: Settings.bundle
+0x1015c3a03: SettingsAppName
+0x1015c3a13: Settings
+0x1015c3a4e: profileData
+0x1015c3c1f: profile
+0x1015c3c27: https://www.googleapis.com/auth/userinfo.profile
+0x1015c3f86: GIDSignIn: fetch basic profile info
+0x1015c4bc6: Issued at time is more than %d seconds before or after the current time
+0x1015c9329: home_city
+0x1015ca981: setHomeCity
+0x1015cb5a0: unsubscribing from SDK authentication errors is not needed anymore
+0x1015cb620: logging the feed displayed event is not needed anymore
+0x1015cb680: logging the content cards displayed event is not needed anymore
+0x1015cb6e0: not needed anymore. Braze automatically retrieves the push notification authorization settings after the user interacts with the permission prompt.
+0x1015cd262: homeCity
+0x1015d1f40: braze.push.action.more
+0x1015d2980: avatarImageURL is not supported by Braze anymore
+0x1015d29c0: facebookUser is not supported by Braze anymore
+0x1015d2a00: twitterUser is not supported by Braze anymore
+0x1015d55fd: profiles
+0x1015d5606: profiles.sample_rand
+0x1015d568e: Won't profile next launch due to specified options configuration: options.enableAppLaunchProfiling: %d; options.enableTracing: %d
+0x1015d573a: Sampling out the launch trace profile.
+0x1015d5761: Will start trace profile next launch.
+0x1015d5787: Received a nil configured launch profile sample rate, will not start trace profiler for launch.
+0x1015d57e7: Received a nil configured launch trace sample rate, will not start trace profiler for launch.
+0x1015d5845: Starting app launch trace profile at %llu.
+0x1015d637b: /Users/runner/work/sentry-cocoa/sentry-cocoa/Sources/Sentry/SentrySamplingProfiler.cpp
+0x1015d6612: io.sentry.SamplingProfiler
+0x1015d662d: pthread_setname_np("io.sentry.SamplingProfiler")
+0x1015d6e65: profile_chunk
+0x1015d7664: /Users/runner/work/sentry-cocoa/sentry-cocoa/Sources/Sentry/Profiling/SentryProfilerSerialization.mm
+0x1015d76c9: Not enough samples in profile
+0x1015d76e7: Not enough samples in profile during the transaction
+0x1015d774d: profile_id
+0x1015d7796: profiler_id
+0x1015d77eb: Failed to encode profile to JSON.
+0x1015d7f65: profilesSampleRate
+0x1015d7f78: profilesSampler
+0x1015d92fd: /Users/runner/work/sentry-cocoa/sentry-cocoa/Sources/Sentry/SentryProfileTimeseries.mm
+0x1015d9ac5: /Users/runner/work/sentry-cocoa/sentry-cocoa/Sources/Sentry/Profiling/SentryTraceProfiler.mm
+0x1015d9b22: A trace profiler is already running.
+0x1015d9b47: Trace profiler was unable to be initialized, will not proceed.
+0x1015d9b86: No trace profiler is currently running.
+0x1015d9bae: Current profiler is not running.
+0x1015d9bcf: Stopping profiler %@ due to timeout.
+0x1015da128: Started profiler for trace %@ with internal id %@
+0x1015da413: A transaction with a profile should have a start timestamp already. We will assign the current time but this will be incorrect.
+0x1015da8fd: io.sentry.notification.continuous-profile-started
+0x1015da92f: /Users/runner/work/sentry-cocoa/sentry-cocoa/Sources/Sentry/Profiling/SentryContinuousProfiler.mm
+0x1015da991: A continuous profiler is already running.
+0x1015da9bb: Continuous profiler was unable to be initialized.
+0x1015da9ed: No continuous profiler is currently running.
+0x1015daa1a: There was already a timer in flight, but this codepath shouldn't be taken if there is no profiler running.
+0x1015daa85: Current profiler is not running. Sending whatever data it has left and disabling the timer from running again.
+0x1015dc411: Timers must be scheduled from the main thread, or they may never fire. See the attribute on the declaration in NSTimer.h. See https://stackoverflow.com/questions/8304702/how-do-i-create-a-nstimer-on-a-background-thread for more info.
+0x1015dd0cc: /Users/runner/work/sentry-cocoa/sentry-cocoa/Sources/Sentry/Profiling/SentryProfiledTracerConcurrency.mm
+0x1015dd135: Tracking relationship between profiler id %@ and tracer id %@
+0x1015dd1fa: Expected a profiler to be associated with tracer id %@.
+0x1015dd232: Grabbing copy of frames tracker screen frames data to attach to profiler: %@.
+0x1015dd280: /Users/runner/work/sentry-cocoa/sentry-cocoa/Sources/Sentry/SentryProfiler.mm
+0x1015dd2ce: Stopping launch profile in SentrySDK.start because there will be no automatic trace to attach it to.
+0x1015dd333: Initialized new SentryProfiler %@
+0x1015dd355: Stopping profiler %@ due to app moving to background.
+0x1015dd38b: Profiler is not currently running.
+0x1015dd3ae: Stopped profiler %@.
+0x1015dd3ee: There is already a private profiler instance present, will not start a new one.
+0x1015dd43e: Starting profiler.
+0x1015ddf16: io.sentry.metric-profiler
+0x1015ddf30: /Users/runner/work/sentry-cocoa/sentry-cocoa/Sources/Sentry/SentryMetricProfiler.mm
+0x1015df5cb: v16@?0@"SentryProfilerMutableState"8
+0x1015e0bb7: When not using MACH_RCV_LARGE with MACH_RCV_OVERWRITE, one or more scatter list descriptors specified an overwrite region smaller than the corresponding incoming region. The message was de-queued and destroyed.
+0x1015e0c8a: When using MACH_RCV_OVERWRITE, one or more scatter list descriptors did not have the type matching the corresponding incoming message descriptor or had an invalid copy (disposition) field.
+0x1015e150b: profileLaunch
+0x1015e1519: Encountered error trying to retrieve app launch profile config: %@
+0x1015e155c: Failed to write launch profile config file: %@.
+0x1015e2036: sessionReplaySettings
+0x1015e8270: autoAppStartProfile
+0x1015e8420: auto.app.start.profile

@@ -1,0 +1,18 @@
+{
+  "images": [
+    {
+      "filename": "metering_nudge_option_rainbow_key.png",
+      "idiom": "universal",
+      "scale": "1x"
+    },
+    {
+      "filename": "metering_nudge_option_rainbow_key@3x.png",
+      "idiom": "universal",
+      "scale": "3x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

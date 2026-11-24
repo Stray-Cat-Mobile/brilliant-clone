@@ -1,0 +1,310 @@
+/Users/vagrant/git/Brilliant/Analytics/BAnalytics-liveValue.swift -> 0x10000db9c, 0x10000e6fc
+/Users/vagrant/git/Brilliant/Analytics/BAnalytics.swift -> 0x100004b04, 0x1000093a0, 0x10000aac4, 0x10000ac40, 0x100360874, 0x100360910
+/Users/vagrant/git/Brilliant/AppDelegate+Notifications.swift -> 0x1005518e8
+/Users/vagrant/git/Brilliant/AppDelegate.swift -> 0x100545b58, 0x100546950, 0x1005471b4, 0x1005473b0, 0x100547f40, 0x1005487b0, 0x10054941c, 0x10054bf10, 0x10054d324, 0x10054e1c4, 0x10054ee04, 0x10054fda0 (+2)
+/Users/vagrant/git/Brilliant/Dependencies/AuthenticationClient.swift -> 0x100013f18, 0x1000146d0, 0x100014e88, 0x10001564c, 0x100015e14, 0x1000165e0, 0x1000171b4, 0x10001ae4c, 0x1003a57e4, 0x1003a5890
+/Users/vagrant/git/Brilliant/Dependencies/BannerClient.swift -> 0x10001c8a8, 0x10001cf00, 0x10001dab0, 0x10001df48, 0x10001e534, 0x10001eeb4, 0x100038f94, 0x100039038
+/Users/vagrant/git/Brilliant/Dependencies/ContentMeteringBannerClient.swift -> 0x1000210f8, 0x100021934, 0x100021ebc, 0x10002208c, 0x100022834, 0x1000d921c, 0x1000d92b8
+/Users/vagrant/git/Brilliant/Dependencies/ContentMeteringClient.swift -> 0x100023d58, 0x100024800, 0x10017206c, 0x100172108
+/Users/vagrant/git/Brilliant/Dependencies/ExportDataClient.swift -> 0x1000255e0, 0x10031c384, 0x10031c420
+/Users/vagrant/git/Brilliant/Dependencies/HapticClient.swift -> 0x100029360, 0x100029948, 0x100029f30, 0x10002a6b4, 0x100160a4c, 0x100160af0
+/Users/vagrant/git/Brilliant/Dependencies/IsBetaBuild.swift -> 0x10000de5c, 0x10000def8, 0x10002a870
+/Users/vagrant/git/Brilliant/Dependencies/MoreTabClient.swift -> 0x10002aa84, 0x10002b1a0, 0x10002b900, 0x10002c060, 0x10002c7bc, 0x10002cdc4, 0x10002d524, 0x10002dc94, 0x10002e3e8, 0x10002ed08, 0x10002f94c, 0x100030ac4 (+3)
+/Users/vagrant/git/Brilliant/Dependencies/NotificationPreferencesClient.swift -> 0x100031a54, 0x1000321bc, 0x1000329cc, 0x100033c88, 0x10050b634, 0x10050b6d8
+/Users/vagrant/git/Brilliant/Dependencies/PaywallClient.swift -> 0x10003420c, 0x1000349cc, 0x1000350ac, 0x10003587c, 0x100035ffc, 0x100036780, 0x10003715c, 0x100037ad4, 0x10003854c, 0x10003894c, 0x100038c2c, 0x100039620 (+14)
+/Users/vagrant/git/Brilliant/Dependencies/RevenueCatClient.swift -> 0x100037ca4, 0x100037d50, 0x10003c330, 0x10003c3e0, 0x10003ca40, 0x10003d200, 0x10003d9c0, 0x10003e178
+/Users/vagrant/git/Brilliant/Dependencies/ScreenshotClient.swift -> 0x10003f220, 0x10003ff00, 0x10054df38, 0x10054dfd4
+/Users/vagrant/git/Brilliant/Dependencies/SentrySpanClient.swift -> 0x100040134, 0x10012d9c0, 0x10012da64
+/Users/vagrant/git/Brilliant/Dependencies/ServerManager.swift -> 0x100041084, 0x100042318, 0x10004302c, 0x1000435a8, 0x100441428, 0x1004414cc
+/Users/vagrant/git/Brilliant/Dependencies/Sleep.swift -> 0x100037010, 0x1000370ac, 0x100043e18
+/Users/vagrant/git/Brilliant/Dependencies/SoundClient.swift -> 0x10004400c, 0x1000445f4, 0x100044e3c, 0x100171f18, 0x100171fb4
+/Users/vagrant/git/Brilliant/Dependencies/TabBarControllerClient.swift -> 0x100044fbc, 0x100045d98, 0x100268984, 0x100268a20
+/Users/vagrant/git/Brilliant/Dependencies/UserDefaultsClient.swift -> 0x1000464bc, 0x10004658c, 0x100046c00, 0x100047370, 0x1000479e4, 0x100048154, 0x1000487c4, 0x100048f48, 0x1000496d4, 0x100049e44, 0x10004a4ec, 0x10004ac70 (+2)
+/Users/vagrant/git/Brilliant/Dependencies/UserNotificationsClient.swift -> 0x10004e994, 0x100050168, 0x10043b540, 0x10043b5e4
+/Users/vagrant/git/Brilliant/Networking/BrilliantApi.swift -> 0x10005f9d0
+/Users/vagrant/git/Brilliant/Networking/CookieClient.swift -> 0x10000fa98, 0x10000fb44, 0x100065c6c
+/Users/vagrant/git/Brilliant/Networking/HttpHeaders.swift -> 0x10007fda4
+/Users/vagrant/git/Brilliant/Networking/Networking.swift -> 0x100023154, 0x100023510, 0x100027ef8, 0x1000282b4, 0x100090b94, 0x100091450
+/Users/vagrant/git/Brilliant/Networking/Push Notifications/PushNoteToken.swift -> 0x10005235c
+/Users/vagrant/git/Brilliant/UI/Core/EventDebugView.swift -> 0x10000f964, 0x10000fa00, 0x1000b7050, 0x1000b7770, 0x1000b7dd8, 0x1000b86fc
+/Users/vagrant/git/Brilliant/UI/Core/NavigationCache.swift -> 0x1000bd848
+/Users/vagrant/git/Brilliant/UI/Core/TabBarController.swift -> 0x1000c4068, 0x1000c4344, 0x1000c4884, 0x1000c4ddc, 0x1000c5ee0
+/Users/vagrant/git/Brilliant/UI/Core/Web/WebViewController.swift -> 0x1000b1b0c, 0x1000b2150, 0x1000b2940, 0x1000b40e0, 0x1000b513c, 0x1000b5520, 0x1000b5654, 0x1000b62b4
+/Users/vagrant/git/Brilliant/UI/Core/Web/WebViewNecromancer.swift -> 0x1000b3db4, 0x1000b45a0
+/Users/vagrant/git/Brilliant/UI/Courses/CourseDirectory/CourseCardButtonStyle.swift -> 0x1000dd7d4
+/Users/vagrant/git/Brilliant/UI/Courses/CourseDirectory/CourseDirectoryHostingController.swift -> 0x1000c9cac
+/Users/vagrant/git/Brilliant/UI/Courses/CourseDirectory/CourseDirectoryNetworkClient.swift -> 0x1000cad94, 0x1000cb4fc, 0x1000cc458, 0x1000d5bf0, 0x1000d5c94
+/Users/vagrant/git/Brilliant/UI/Courses/CourseDirectory/CourseDirectoryScreen.swift -> 0x1000d5d7c, 0x1000d667c, 0x1000d6e64, 0x1000d88a0, 0x1000dad0c
+/Users/vagrant/git/Brilliant/UI/Courses/CourseDirectory/LLPDirectoryCourseButton.swift -> 0x1000e3fc4
+/Users/vagrant/git/Brilliant/UI/Courses/CourseDirectory/LLPDirectoryView.swift -> 0x1000d667c
+/Users/vagrant/git/Brilliant/UI/Courses/GameICP/CourseInfoSectionView.swift -> 0x1000edd54, 0x100133df8
+/Users/vagrant/git/Brilliant/UI/Courses/GameICP/GameICPGameBoardView.swift -> 0x100124a14
+/Users/vagrant/git/Brilliant/UI/Courses/GameICP/GameICPGameBoardViewModel.swift -> 0x10010a9c0, 0x100118ec4, 0x10011a4a0
+/Users/vagrant/git/Brilliant/UI/Courses/GameICP/GameICPHostingController.swift -> 0x10011b4ac, 0x10011d778
+/Users/vagrant/git/Brilliant/UI/Courses/GameICP/GameICPScreen.swift -> 0x10011b4ac
+/Users/vagrant/git/Brilliant/UI/Courses/GameICP/GameICPToolTipView.swift -> 0x100105344
+/Users/vagrant/git/Brilliant/UI/Courses/GameICP/GameICPViewModel.swift -> 0x10013104c
+/Users/vagrant/git/Brilliant/UI/Courses/GameICP/ICPNavBarView.swift -> 0x1000ff240
+/Users/vagrant/git/Brilliant/UI/Courses/Individual Course Page/ICPClient.swift -> 0x100156640, 0x1001566e8, 0x100156a5c, 0x1001721a0, 0x100172244
+/Users/vagrant/git/Brilliant/UI/Courses/Individual Course Page/ICPCollectionView/ICPTooltipView.swift -> 0x100139560
+/Users/vagrant/git/Brilliant/UI/Courses/Individual Course Page/ICPFeature.swift -> 0x10016845c, 0x100173cd4
+/Users/vagrant/git/Brilliant/UI/Courses/Individual Course Page/ICPRestartSheet.swift -> 0x10017c0cc
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/LessonContainerViewController.swift -> 0x100217618, 0x100218c20, 0x10021a364, 0x10021a560, 0x10021c184, 0x10021c488, 0x10021f40c, 0x10021fd1c, 0x1002200b4, 0x1002204c8, 0x10022079c, 0x100220a64 (+2)
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/Models/ContentAccess.swift -> 0x10017f97c
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/DailyHabitScreen.swift -> 0x1001f1f40
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/EndstatePushOptInScreen.swift -> 0x1001f4528, 0x1001f8714
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/ComparisonGridView.swift -> 0x100197630, 0x10048080c
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstateAppStoreReviewHelper.swift -> 0x10018bd28
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstateChapterCompleteScreen.swift -> 0x10018c5a8
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstatePaywallWrapperView.swift -> 0x1001901d0, 0x1001cf078
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstatePremiumNudgeComparisonScreen.swift -> 0x1001fe948
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstatePremiumNudgeMeteringScreen.swift -> 0x10019d1fc, 0x1001a2b48
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelEndstateAppReviewScreen.swift -> 0x1001a8f90
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelEndstateStreakScreen.swift -> 0x1001fe948
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelEndstateStreakViewModel.swift -> 0x1001b2de0
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelLeagueEndstateScreen.swift -> 0x1001fe948
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelLeagueLeaderboardView.swift -> 0x1001b5134
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/LessonCompleteGameFeelView.swift -> 0x1001fe948
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/LessonEndstateAnimatedGameFeelXPViewModel.swift -> 0x1001c7df8
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/VideoAdView.swift -> 0x1001cf078, 0x1001cf2d8, 0x1001d1248, 0x1001d47c8
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/Leagues/LessonEndstateLeaguesNuxView.swift -> 0x1001b429c
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/LessonEndStateViewModel.swift -> 0x100206828, 0x100207e4c, 0x1002081a4, 0x100209570
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/LessonEndstateStreakChargeScreen.swift -> 0x1001fc5d8, 0x1001fe948
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/ShareFeature/ShareFeature.swift -> 0x1001d95f4, 0x1001e0740
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/ShareFeature/ShareFeatureClient.swift -> 0x1001dd1b8, 0x1001dd7a0, 0x1001ddd88, 0x1001de370, 0x1001de958, 0x1001def40, 0x1001df528, 0x1001dfb10, 0x1001e0204, 0x1001e08dc, 0x1001e2858, 0x1001e290c
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/StreakGoalScreen.swift -> 0x10020e09c
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonLoading/LessonLoadingView.swift -> 0x10021746c
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonLoading/NUXLessonLoadingView.swift -> 0x100218c20
+/Users/vagrant/git/Brilliant/UI/Haptics/Haptics.swift -> 0x1002258d4, 0x100226200, 0x1002281b4
+/Users/vagrant/git/Brilliant/UI/Haptics/HapticsEngine.swift -> 0x100228c98, 0x100228f44, 0x1002290f0
+/Users/vagrant/git/Brilliant/UI/Home/Gameboard Preview/HomeFeatureV2.swift -> 0x10022d958, 0x10022e8a4, 0x10023bc4c
+/Users/vagrant/git/Brilliant/UI/Home/Gameboard Preview/HomeV2GameboardCard.swift -> 0x100256ad8, 0x1002570b8
+/Users/vagrant/git/Brilliant/UI/Home/HomeClient.swift -> 0x100171d54, 0x100171e00, 0x10028dc4c
+/Users/vagrant/git/Brilliant/UI/Home/HomeStreakDetailSheet.swift -> 0x10017c87c, 0x100250734, 0x10027fae8, 0x100293688
+/Users/vagrant/git/Brilliant/UI/Home/HomeV3/HomeFeatureV3.swift -> 0x100262c44, 0x100263364, 0x10026b7bc
+/Users/vagrant/git/Brilliant/UI/Home/HomeWelcomeFeature.swift -> 0x10029dbb4, 0x10029e358
+/Users/vagrant/git/Brilliant/UI/LLP/LLPClient.swift -> 0x1002eb904, 0x1002eb9a8, 0x100303d6c, 0x100304468
+/Users/vagrant/git/Brilliant/UI/LLP/NUX/LLPNuxDetailsNewCardView.swift -> 0x1002e973c
+/Users/vagrant/git/Brilliant/UI/LLP/NUX/LLPNuxDetailsScreen.swift -> 0x1002e4c68, 0x1002e68a4, 0x1002e6b30, 0x1002ec8ac
+/Users/vagrant/git/Brilliant/UI/LLP/NUX/LLPNuxRecommendationsScreen.swift -> 0x100296064, 0x1002f728c, 0x1002f7450, 0x1002f7fa4, 0x1002f85b4, 0x1002f9930, 0x1002fe770
+/Users/vagrant/git/Brilliant/UI/Leagues/Leaderboard Tab/LeaderboardIntroView.swift -> 0x1002d35ec
+/Users/vagrant/git/Brilliant/UI/Leagues/Leaderboard Tab/LeaderboardTabView.swift -> 0x1002d407c
+/Users/vagrant/git/Brilliant/UI/Leagues/Leaderboard Tab/LeaderboardWeekEndstateView.swift -> 0x1002d4a14
+/Users/vagrant/git/Brilliant/UI/More/TCA/AccountSettingsScreen.swift -> 0x100316b34, 0x100317fa4, 0x100319080, 0x100319d34, 0x100369074
+/Users/vagrant/git/Brilliant/UI/More/TCA/ChangeAgeView.swift -> 0x100316b34, 0x100323fbc, 0x100324cf0
+/Users/vagrant/git/Brilliant/UI/More/TCA/ChangeNameView.swift -> 0x100316b34, 0x10032c820, 0x10032d3f4
+/Users/vagrant/git/Brilliant/UI/More/TCA/ChangePasswordScreen.swift -> 0x100316b34, 0x10031c11c, 0x10031c1b8, 0x100333998, 0x1003341f8, 0x100335838, 0x1003361c8
+/Users/vagrant/git/Brilliant/UI/More/TCA/DeactivateAccountScreen.swift -> 0x100316b34, 0x10033c580, 0x10033cfac
+/Users/vagrant/git/Brilliant/UI/More/TCA/EmailAddressClient.swift -> 0x10031c250, 0x10031c2ec, 0x100345c9c, 0x1003467d0
+/Users/vagrant/git/Brilliant/UI/More/TCA/EmailAddressesScreen.swift -> 0x100316b34, 0x1003475bc, 0x100347e4c
+/Users/vagrant/git/Brilliant/UI/More/TCA/ExportDataScreen.swift -> 0x100316b34, 0x10034cd7c, 0x10034dff8
+/Users/vagrant/git/Brilliant/UI/More/TCA/FeatureFlagsScreen.swift -> 0x10029c400, 0x1003544b0, 0x100354734
+/Users/vagrant/git/Brilliant/UI/More/TCA/LegalScreen.swift -> 0x100355df4, 0x100356374, 0x100369074
+/Users/vagrant/git/Brilliant/UI/More/TCA/LoginMethodsScreen.swift -> 0x100316b34, 0x10035933c, 0x10035959c, 0x10035962c
+/Users/vagrant/git/Brilliant/UI/More/TCA/MoreTabView.swift -> 0x1003673b0, 0x100369074, 0x100369b48, 0x10036b654, 0x100373ecc
+/Users/vagrant/git/Brilliant/UI/More/TCA/Notifications/NotificationsScreen.swift -> 0x100308f34, 0x100309dd4, 0x1003118f0
+/Users/vagrant/git/Brilliant/UI/More/TCA/PremiumAccountScreen.swift -> 0x100297a70, 0x1003791c0, 0x10037b488, 0x10037b690, 0x10037c450, 0x10037c4e0, 0x1003862c0
+/Users/vagrant/git/Brilliant/UI/More/TCA/StaffSettingsScreen.swift -> 0x100298ae4, 0x100390c54, 0x100390e68, 0x100391c68, 0x100392a08, 0x100392d1c, 0x100396514
+/Users/vagrant/git/Brilliant/UI/NUX/Dependencies/NUXClient.swift -> 0x100398394, 0x100399768, 0x100399d68, 0x10039a404, 0x1003a59a8, 0x1003a5a5c, 0x100415aac
+/Users/vagrant/git/Brilliant/UI/NUX/UI/LoggedOut.swift -> 0x10040aeec, 0x10040d8b0, 0x10040dd28, 0x10040f3bc, 0x100412eac
+/Users/vagrant/git/Brilliant/UI/NUX/UI/NuxHostingController.swift -> 0x100415768, 0x100416e4c, 0x1004170dc, 0x100419f98, 0x10041accc
+/Users/vagrant/git/Brilliant/UI/NUX/UI/NuxScreen.swift -> 0x10040fa2c
+/Users/vagrant/git/Brilliant/UI/NUX/UI/NuxScreenFeature.swift -> 0x100425aac, 0x1004267a4, 0x10042824c, 0x10042aa40, 0x10042abc4, 0x10042c378, 0x10042f25c, 0x100431c3c, 0x10043d854
+/Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/NuxFirstSlideView.swift -> 0x10041d0dc
+/Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/NuxIntroView.swift -> 0x10041d0dc
+/Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/NuxQuestionView.swift -> 0x10041d0dc, 0x100422c34
+/Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/NuxTransitionView.swift -> 0x10041d0dc
+/Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/PushNotificationScreen.swift -> 0x1003eb438, 0x1003f003c
+/Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/Signup and Login/LoginScreen.swift -> 0x10039e8f4, 0x1003a77d0
+/Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/Signup and Login/SignUpEmailScreen.swift -> 0x1003afd08, 0x1003b2638, 0x1003b70b0
+/Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/Signup and Login/SignUpScreen.swift -> 0x1003bb2a0, 0x1003bb730, 0x1003bd450, 0x1003bdec4, 0x1003c0394
+/Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/Signup and Login/SignUpSocialScreen.swift -> 0x1003c7858, 0x1003d1590
+/Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/TryLolView.swift -> 0x1003f2f38, 0x1003f5a0c
+/Users/vagrant/git/Brilliant/UI/NUX/UI/ServerPicker.swift -> 0x10029942c, 0x10044234c, 0x1004427ac, 0x100442fbc, 0x1004460f4
+/Users/vagrant/git/Brilliant/UI/Paywall/PaywallNative/PaywallMatureRedesign/AnnualButton.swift -> 0x10044a950
+/Users/vagrant/git/Brilliant/UI/Paywall/PaywallNative/PaywallMatureRedesign/PaywallViewControllerMatureNew.swift -> 0x10044fcd8, 0x10045a6d0
+/Users/vagrant/git/Brilliant/UI/Paywall/PaywallNative/PaywallMatureWrapper.swift -> 0x10045c0ec
+/Users/vagrant/git/Brilliant/UI/Paywall/PaywallNative/TrialPaywallWrapper.swift -> 0x10045cad8
+/Users/vagrant/git/Brilliant/UI/Paywall/RevenueCat/Trial Paywall/TrialPaywallLearningPathView.swift -> 0x1004755e0
+/Users/vagrant/git/Brilliant/UI/Paywall/RevenueCat/Trial Paywall/TrialPaywallLevelUpView.swift -> 0x1004755e0
+/Users/vagrant/git/Brilliant/UI/Paywall/RevenueCat/Trial Paywall/TrialPaywallScreen.swift -> 0x100471188, 0x100473b70, 0x1004758ec, 0x100478188, 0x10049ee9c
+/Users/vagrant/git/Brilliant/UI/Paywall/RevenueCat/Trial Paywall/TrialPaywallScreen2.swift -> 0x1004aded8
+/Users/vagrant/git/Brilliant/UI/Promo/SaleBanner.swift -> 0x10022ddd4, 0x100262d14, 0x1004c8e8c, 0x1004c95e8
+/Users/vagrant/git/Brilliant/UI/SharedViews/ContentMeteringBannerView.swift -> 0x1000d667c, 0x10010b8a4, 0x10022ddd4, 0x100296ac4, 0x1004cbaf8, 0x1004cc21c
+/Users/vagrant/git/Brilliant/UI/SharedViews/ContentMeteringButton.swift -> 0x10010dea4, 0x10016818c, 0x10022ddd4, 0x100262d14, 0x10029bacc, 0x1004d1108
+/Users/vagrant/git/Brilliant/UI/SharedViews/ExperimentsOverrideView.swift -> 0x1004dcd80
+/Users/vagrant/git/Brilliant/UI/SharedViews/ForceUpgradeView.swift -> 0x1002c7a58, 0x100547020
+/Users/vagrant/git/Brilliant/UI/Sounds/SoundEngine.swift -> 0x1004e4038, 0x1004e4588, 0x1004e4c34
+/Users/vagrant/git/Brilliant/UI/Sounds/TmpSoundsHapticsDebugVC.swift -> 0x1004e7490, 0x1004e76c8
+/Users/vagrant/git/Brilliant/Utils/AmplitudeUtil.swift -> 0x1000c95f8, 0x1000c96a4, 0x10050fabc, 0x100510594, 0x1005107a4, 0x100510e3c, 0x100511bc4, 0x100512544, 0x100512c58
+/Users/vagrant/git/Brilliant/Utils/AppleAdsAttributionUtil.swift -> 0x100513c8c, 0x1005141e4, 0x100514e9c
+/Users/vagrant/git/Brilliant/Utils/BranchAdsAttributionUtil.swift -> 0x1005176d8, 0x100517cc0, 0x100518208
+/Users/vagrant/git/Brilliant/Utils/BrilliantButtonUIKit.swift -> 0x10051a150, 0x10051a308
+/Users/vagrant/git/Brilliant/Utils/ButtonStyles.swift -> 0x10012b928, 0x10012bdcc, 0x100152c00, 0x100282480, 0x10047c868, 0x1004b3210, 0x1004d3a04
+/Users/vagrant/git/Brilliant/Utils/Extensions/CodableExtensions.swift -> 0x100008bec
+/Users/vagrant/git/Brilliant/Utils/Extensions/JSONSerializationExtensions.swift -> 0x100007228, 0x100007870
+/Users/vagrant/git/Brilliant/Utils/InappMessages/IAM/InAppMessageView.swift -> 0x100500868
+/Users/vagrant/git/Brilliant/Utils/InappMessages/InappMessagesManager.swift -> 0x10050ace4, 0x10050b488
+/Users/vagrant/git/Brilliant/Utils/InappMessages/LoginPushOptIn/LoginPushOptInHostingController.swift -> 0x1005042d8, 0x100505444
+/Users/vagrant/git/Brilliant/Utils/InappMessages/LoginPushOptIn/LoginPushOptInView.swift -> 0x1005042d8
+/Users/vagrant/git/Brilliant/Utils/PropertyWrappers.swift -> 0x10001002c, 0x100010314, 0x10001af18, 0x10001b280, 0x10001b530
+/Users/vagrant/git/Brilliant/Utils/Session.swift -> 0x10052cd6c, 0x10052d3d0, 0x10052ddf4
+/Users/vagrant/git/Brilliant/Utils/TCA/ReducerExtensions.swift -> 0x1000ca7e4, 0x10050cf94
+/Users/vagrant/git/Brilliant/Utils/TCA/SharedStateManager.swift -> 0x10050d860
+/Users/vagrant/git/Brilliant/Utils/UrlRouter.swift -> 0x1003ef024, 0x1003ef0c0, 0x100531e7c, 0x1005320c0, 0x100532e44, 0x100534b24, 0x100534e7c, 0x1005350ac, 0x1005352dc, 0x100536b64, 0x10053889c, 0x1005392a4
+Brilliant/AccountSettingsScreen.swift -> 0x100316b34, 0x100317fa4, 0x100319080, 0x100319d34, 0x100369074
+Brilliant/AmplitudeUtil.swift -> 0x1000c95f8, 0x1000c96a4, 0x10050fabc, 0x100510594, 0x100510e3c, 0x100511bc4, 0x100512544, 0x100512c58
+Brilliant/AnnualButton.swift -> 0x10044a950
+Brilliant/AppDelegate+Notifications.swift -> 0x1005518e8
+Brilliant/AppDelegate.swift -> 0x1005473b0, 0x1005487b0, 0x10054d324, 0x10054ee04
+Brilliant/AuthenticationClient.swift -> 0x100013f18, 0x1000146d0, 0x100014e88, 0x10001564c, 0x100015e14, 0x1000165e0, 0x10001ae4c, 0x1003a57e4, 0x1003a5890
+Brilliant/BAnalytics-liveValue.swift -> 0x10000db9c, 0x10000e6fc
+Brilliant/BAnalytics.swift -> 0x1000093a0, 0x10000aac4, 0x100360874, 0x100360910
+Brilliant/BannerClient.swift -> 0x10001c8a8, 0x10001cf00, 0x10001dab0, 0x10001df48, 0x10001e534, 0x10001eeb4, 0x100038f94, 0x100039038
+Brilliant/BrazeUtil.swift -> 0x1000171b4, 0x100017e70, 0x100018c0c, 0x10005235c, 0x1003b0d18, 0x1003c8ac0, 0x1003f2f38, 0x1004170dc, 0x10052d3d0
+Brilliant/BrilliantApi.swift -> 0x1000606d4, 0x100061010, 0x1000613d8, 0x100061924, 0x100061ca4, 0x100062238, 0x10006249c, 0x100062744, 0x100062a0c, 0x100063120
+Brilliant/BrilliantButtonUIKit.swift -> 0x10051a150, 0x10051a308
+Brilliant/ButtonStyles.swift -> 0x10012b928, 0x10012bdcc, 0x100152c00, 0x100282480, 0x10047c868, 0x1004b3210, 0x1004d3a04
+Brilliant/ChangeAgeView.swift -> 0x100316b34, 0x100323fbc, 0x100324cf0
+Brilliant/ChangeNameView.swift -> 0x100316b34, 0x10032c820, 0x10032d3f4
+Brilliant/ChangePasswordScreen.swift -> 0x100316b34, 0x10031c11c, 0x10031c1b8, 0x100333998, 0x1003341f8, 0x100335838, 0x1003361c8
+Brilliant/ComparisonGridView.swift -> 0x100197630, 0x10048080c
+Brilliant/ContentAccess.swift -> 0x10017f97c
+Brilliant/ContentMeteringBannerClient.swift -> 0x1000210f8, 0x100021934, 0x100021ebc, 0x10002208c, 0x100022834, 0x1000d921c, 0x1000d92b8
+Brilliant/ContentMeteringBannerView.swift -> 0x1000d667c, 0x10010b8a4, 0x10022ddd4, 0x100296ac4, 0x1004cbaf8, 0x1004cc21c
+Brilliant/ContentMeteringButton.swift -> 0x10010dea4, 0x10016818c, 0x10022ddd4, 0x100262d14, 0x10029bacc, 0x1004d1108
+Brilliant/ContentMeteringClient.swift -> 0x100023d58, 0x100024800, 0x10017206c, 0x100172108
+Brilliant/CookieClient.swift -> 0x10000fa98, 0x10000fb44, 0x100065c6c
+Brilliant/CourseCardButtonStyle.swift -> 0x1000dd7d4
+Brilliant/CourseDirectoryHostingController.swift -> 0x1000c9cac, 0x1000c9f74
+Brilliant/CourseDirectoryNetworkClient.swift -> 0x1000cad94, 0x1000cb4fc, 0x1000cc458, 0x1000d5bf0, 0x1000d5c94
+Brilliant/CourseDirectoryScreen.swift -> 0x1000d5d7c, 0x1000d667c, 0x1000d6e64, 0x1000d88a0, 0x1000dad0c
+Brilliant/CourseInfoSectionView.swift -> 0x1000edd54, 0x100133df8
+Brilliant/DailyHabitScreen.swift -> 0x1001f1f40
+Brilliant/DeactivateAccountScreen.swift -> 0x100316b34, 0x10033c580, 0x10033cfac
+Brilliant/EmailAddressClient.swift -> 0x10031c250, 0x10031c2ec, 0x100345c9c, 0x1003467d0
+Brilliant/EmailAddressesScreen.swift -> 0x100316b34, 0x1003475bc, 0x100347e4c
+Brilliant/EndstateAppStoreReviewHelper.swift -> 0x10018bd28
+Brilliant/EndstateChapterCompleteScreen.swift -> 0x10018c5a8
+Brilliant/EndstatePaywallWrapperView.swift -> 0x1001901d0, 0x1001cf078
+Brilliant/EndstatePremiumNudgeComparisonScreen.swift -> 0x1001fe948
+Brilliant/EndstatePremiumNudgeMeteringScreen.swift -> 0x10019d1fc, 0x1001a2b48
+Brilliant/EndstatePushOptInScreen.swift -> 0x1001f4528, 0x1001f8714
+Brilliant/EventDebugView.swift -> 0x10000f964, 0x10000fa00, 0x1000b7050, 0x1000b7770, 0x1000b7dd8, 0x1000b86fc
+Brilliant/ExperimentsOverrideView.swift -> 0x1004dcd80
+Brilliant/ExportDataClient.swift -> 0x1000255e0, 0x10031c384, 0x10031c420
+Brilliant/ExportDataScreen.swift -> 0x100316b34, 0x10034cd7c, 0x10034dff8
+Brilliant/FeatureFlagsScreen.swift -> 0x10029c400, 0x1003544b0, 0x100354734
+Brilliant/ForceUpgradeView.swift -> 0x1002c7a58, 0x100547020
+Brilliant/GameICPGameBoardView.swift -> 0x100124a14
+Brilliant/GameICPGameBoardViewModel.swift -> 0x10010a9c0, 0x100118ec4, 0x10011a4a0
+Brilliant/GameICPHostingController.swift -> 0x10011b4ac, 0x10011d778
+Brilliant/GameICPScreen.swift -> 0x10011b4ac
+Brilliant/GameICPToolTipView.swift -> 0x100105344
+Brilliant/GameICPViewModel.swift -> 0x10013104c
+Brilliant/GamefeelEndstateAppReviewScreen.swift -> 0x1001a8f90
+Brilliant/GamefeelEndstateStreakScreen.swift -> 0x1001fe948
+Brilliant/GamefeelEndstateStreakViewModel.swift -> 0x1001b1c38, 0x1001b2de0
+Brilliant/GamefeelLeagueEndstateScreen.swift -> 0x1001fe948
+Brilliant/GamefeelLeagueLeaderboardView.swift -> 0x1001b5134
+Brilliant/HapticClient.swift -> 0x100029360, 0x100029948, 0x100029f30, 0x10002a6b4, 0x100160a4c, 0x100160af0
+Brilliant/Haptics.swift -> 0x1002258d4, 0x100226200, 0x1002281b4
+Brilliant/HomeClient.swift -> 0x100171d54, 0x100171e00, 0x10028dc4c
+Brilliant/HomeFeatureV2.swift -> 0x10022d958, 0x10022e8a4, 0x10023bc4c
+Brilliant/HomeFeatureV3.swift -> 0x100262c44, 0x100263364, 0x10026b7bc
+Brilliant/HomeHostingControllerV2.swift -> 0x100249ab4
+Brilliant/HomeHostingControllerV3.swift -> 0x1002786a4
+Brilliant/HomeStreakDetailSheet.swift -> 0x10017c87c, 0x100250734, 0x10027fae8, 0x100293688
+Brilliant/HomeV2GameboardCard.swift -> 0x100256ad8, 0x1002570b8
+Brilliant/HomeWelcomeFeature.swift -> 0x10029dbb4, 0x10029e358
+Brilliant/HttpHeaders.swift -> 0x10007fda4
+Brilliant/ICPClient.swift -> 0x100156640, 0x1001566e8, 0x100156a5c, 0x1001721a0, 0x100172244
+Brilliant/ICPContentRowView.swift -> 0x1001480a0
+Brilliant/ICPFeature.swift -> 0x10016845c, 0x100173cd4
+Brilliant/ICPNavBarView.swift -> 0x1000ff240
+Brilliant/ICPRestartSheet.swift -> 0x10017c0cc
+Brilliant/ICPTooltipView.swift -> 0x100139560
+Brilliant/InAppMessageView.swift -> 0x100500868
+Brilliant/InappMessagesHostingController.swift -> 0x100500c80
+Brilliant/InappMessagesManager.swift -> 0x10050b488
+Brilliant/IsBetaBuild.swift -> 0x10000de5c, 0x10000def8, 0x10002a870
+Brilliant/LLPClient.swift -> 0x1002eb904, 0x1002eb9a8, 0x100303d6c, 0x100304468
+Brilliant/LLPDirectoryCourseButton.swift -> 0x1000e3fc4
+Brilliant/LLPDirectoryView.swift -> 0x1000d667c
+Brilliant/LLPNuxDetailsNewCardView.swift -> 0x1002e973c
+Brilliant/LLPNuxDetailsScreen.swift -> 0x1002e4c68, 0x1002e68a4, 0x1002e6b30, 0x1002ec8ac
+Brilliant/LLPNuxRecommendationsScreen.swift -> 0x100296064, 0x1002f728c, 0x1002f7450, 0x1002f7fa4, 0x1002f85b4, 0x1002f9930, 0x1002fe770
+Brilliant/LeaderboardHostingController.swift -> 0x1002c9b28
+Brilliant/LeaderboardIntroView.swift -> 0x1002d35ec
+Brilliant/LeaderboardTabView.swift -> 0x1002d407c
+Brilliant/LeaderboardWeekEndstateView.swift -> 0x1002d4a14
+Brilliant/LegalScreen.swift -> 0x100355df4, 0x100356374, 0x100369074
+Brilliant/LessonCompleteGameFeelView.swift -> 0x1001fe948
+Brilliant/LessonContainerViewController.swift -> 0x100217618, 0x10021c184, 0x10021fd1c, 0x1002200b4
+Brilliant/LessonEndStateViewModel.swift -> 0x100206828, 0x100207e4c, 0x1002081a4, 0x100209570
+Brilliant/LessonEndstateAnimatedGameFeelXPViewModel.swift -> 0x1001c7df8
+Brilliant/LessonEndstateLeaguesNuxView.swift -> 0x1001b429c
+Brilliant/LessonEndstateStreakChargeScreen.swift -> 0x1001fc5d8, 0x1001fe948
+Brilliant/LessonLoadingView.swift -> 0x10021746c
+Brilliant/LoggedOut.swift -> 0x10040aeec, 0x10040d8b0, 0x10040dd28, 0x10040f3bc, 0x100412eac
+Brilliant/LoginMethodsScreen.swift -> 0x100316b34, 0x10035933c, 0x10035959c, 0x10035962c
+Brilliant/LoginPushOptInHostingController.swift -> 0x1005042d8, 0x100505444
+Brilliant/LoginPushOptInView.swift -> 0x1005042d8
+Brilliant/LoginScreen.swift -> 0x10039e8f4, 0x1003a77d0
+Brilliant/MoreTabClient.swift -> 0x10002aa84, 0x10002b1a0, 0x10002b900, 0x10002c060, 0x10002c7bc, 0x10002cdc4, 0x10002d524, 0x10002dc94, 0x10002e3e8, 0x10002ed08, 0x10002f94c, 0x100030ac4 (+3)
+Brilliant/MoreTabHostingController.swift -> 0x100398168
+Brilliant/MoreTabView.swift -> 0x1003673b0, 0x100369074, 0x100369b48, 0x10036b654, 0x100373ecc
+Brilliant/NUXClient.swift -> 0x100398394, 0x100399768, 0x100399d68, 0x10039a404, 0x1003a59a8, 0x1003a5a5c, 0x100415aac
+Brilliant/NUXLessonLoadingView.swift -> 0x100218c20
+Brilliant/NotificationPreferencesClient.swift -> 0x100031a54, 0x1000321bc, 0x1000329cc, 0x100033c88, 0x10050b634, 0x10050b6d8
+Brilliant/NotificationsScreen.swift -> 0x100308f34, 0x100309dd4, 0x1003118f0
+Brilliant/NuxFirstSlideView.swift -> 0x10041d0dc
+Brilliant/NuxHostingController.swift -> 0x100415768, 0x10041accc
+Brilliant/NuxIntroView.swift -> 0x10041d0dc
+Brilliant/NuxQuestionView.swift -> 0x10041d0dc, 0x100422c34
+Brilliant/NuxScreen.swift -> 0x10040fa2c
+Brilliant/NuxScreenFeature.swift -> 0x100425aac, 0x1004267a4, 0x10042824c, 0x10042aa40, 0x10042abc4, 0x10042c378, 0x10042f25c, 0x100431c3c, 0x10043d854
+Brilliant/NuxTransitionView.swift -> 0x10041d0dc
+Brilliant/PaywallClient.swift -> 0x10003420c, 0x1000349cc, 0x1000350ac, 0x10003587c, 0x100035ffc, 0x100036780, 0x10003715c, 0x100037ad4, 0x100038398, 0x10003854c, 0x100038c2c, 0x10003a7b8 (+6)
+Brilliant/PaywallMatureWrapper.swift -> 0x10045c0ec, 0x10045c8a4
+Brilliant/PaywallViewControllerMatureNew.swift -> 0x10044fcd8, 0x10045a6d0
+Brilliant/PremiumAccountScreen.swift -> 0x100297a70, 0x1003791c0, 0x10037b488, 0x10037b690, 0x10037c450, 0x10037c4e0, 0x1003862c0
+Brilliant/PushNotificationScreen.swift -> 0x1003eb438, 0x1003f003c
+Brilliant/ReducerExtensions.swift -> 0x1000ca7e4, 0x10050cf94
+Brilliant/RevenueCatClient.swift -> 0x100037ca4, 0x100037d50, 0x10003c330, 0x10003c3e0, 0x10003ca40, 0x10003d200, 0x10003d9c0, 0x10003e178
+Brilliant/SaleBanner.swift -> 0x10022ddd4, 0x100262d14, 0x1004c8e8c, 0x1004c95e8
+Brilliant/ScreenshotClient.swift -> 0x10003f220, 0x10003ff00, 0x10054df38, 0x10054dfd4
+Brilliant/SentrySpanClient.swift -> 0x100040134, 0x10012d9c0, 0x10012da64
+Brilliant/ServerManager.swift -> 0x100041084, 0x100042318, 0x10004302c, 0x1000435a8, 0x100441428, 0x1004414cc
+Brilliant/ServerPicker.swift -> 0x10029942c, 0x10044234c, 0x1004427ac, 0x100442fbc, 0x1004460f4
+Brilliant/ServerPickerViewController.swift -> 0x1004ef88c
+Brilliant/Session.swift -> 0x10052ddf4
+Brilliant/ShareFeature.swift -> 0x1001d95f4, 0x1001e0740
+Brilliant/ShareFeatureClient.swift -> 0x1001dd1b8, 0x1001dd7a0, 0x1001ddd88, 0x1001de370, 0x1001de958, 0x1001def40, 0x1001df528, 0x1001dfb10, 0x1001e0204, 0x1001e08dc, 0x1001e2858, 0x1001e290c
+Brilliant/ShareHostingController.swift -> 0x1001e23b0
+Brilliant/SharedStateManager.swift -> 0x10050d860
+Brilliant/SignUpEmailScreen.swift -> 0x1003afd08, 0x1003b2638, 0x1003b70b0
+Brilliant/SignUpScreen.swift -> 0x1003bb2a0, 0x1003bb730, 0x1003bd450, 0x1003bdec4, 0x1003c0394
+Brilliant/SignUpSocialScreen.swift -> 0x1003c7858, 0x1003d1590
+Brilliant/Sleep.swift -> 0x100037010, 0x1000370ac, 0x100043e18
+Brilliant/SoundClient.swift -> 0x10004400c, 0x1000445f4, 0x100044e3c, 0x100171f18, 0x100171fb4
+Brilliant/SoundEngine.swift -> 0x1004e4588
+Brilliant/StaffSettingsScreen.swift -> 0x100298ae4, 0x100390c54, 0x100390e68, 0x100392a08, 0x100392d1c, 0x100396514
+Brilliant/StoryboardIdentifiable.swift -> 0x100415618
+Brilliant/StreakGoalScreen.swift -> 0x10020e09c
+Brilliant/TabBarController.swift -> 0x1000c4344, 0x1000c4884, 0x1000c4ddc, 0x1000c5ee0
+Brilliant/TabBarControllerClient.swift -> 0x100044fbc, 0x100045d98, 0x100268984, 0x100268a20
+Brilliant/TmpSoundsHapticsDebugVC.swift -> 0x1004e7490, 0x1004e76c8
+Brilliant/TrialPaywallHostingController.swift -> 0x10045dfb8
+Brilliant/TrialPaywallHostingController2.swift -> 0x10045e914
+Brilliant/TrialPaywallLearningPathView.swift -> 0x1004755e0
+Brilliant/TrialPaywallLevelUpView.swift -> 0x1004755e0
+Brilliant/TrialPaywallScreen.swift -> 0x100471188, 0x100473b70, 0x1004758ec, 0x100478188, 0x10049ee9c
+Brilliant/TrialPaywallScreen2.swift -> 0x1004aded8
+Brilliant/TrialPaywallWrapper.swift -> 0x10045cad8, 0x10045d338
+Brilliant/TryLolView.swift -> 0x1003f2f38, 0x1003f5a0c
+Brilliant/UrlRouter.swift -> 0x1003ef024, 0x1003ef0c0, 0x1005320c0, 0x100534b24, 0x1005352dc, 0x100536b64, 0x1005392a4
+Brilliant/UserDefaultsClient.swift -> 0x1000464bc, 0x10004658c, 0x100046c00, 0x100047370, 0x1000479e4, 0x100048154, 0x1000487c4, 0x100048f48, 0x1000496d4, 0x100049e44, 0x10004a4ec, 0x10004ac70 (+2)
+Brilliant/UserNotificationsClient.swift -> 0x10004e994, 0x100050168, 0x10043b540, 0x10043b5e4
+Brilliant/VideoAdView.swift -> 0x1001cf078, 0x1001cf2d8, 0x1001d1248, 0x1001d47c8
+Brilliant/WebViewController.swift -> 0x1000b1b0c

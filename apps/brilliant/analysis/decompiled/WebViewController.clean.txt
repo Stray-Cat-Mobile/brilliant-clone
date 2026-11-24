@@ -1,0 +1,273 @@
+0x1000b1a0c [symbol stub for: _$s7SwiftUI14GeometryReaderVMa]
+0x1000b1a30 [symbol stub for: _$s7SwiftUI19_BackgroundModifierVMa]
+0x1000b1a44 [symbol stub for: _$s7SwiftUI15ModifiedContentVMa]
+0x1000b1a60 [symbol stub for: _$s7SwiftUI25_PreferenceActionModifierVMa]
+0x1000b1a74 [symbol stub for: _$s7SwiftUI15ModifiedContentVMa]
+0x1000b1b48 [cstr] 'Brilliant/WebViewController.swift'
+0x1000b1b54 [cstr] '/Users/vagrant/git/Brilliant/UI/Core/Web/WebViewController.swift'
+0x1000b1b7c [symbol stub for: _objc_allocWithZone]
+0x1000b1bf4 [symbol stub for: _$sSS10FoundationE19_bridgeToObjectiveCSo8NSStringCyF]
+0x1000b1c60 [symbol stub for: _objc_allocWithZone]
+0x1000b1ca8 [symbol stub for: _$sSS10FoundationE19_bridgeToObjectiveCSo8NSStringCyF]
+0x1000b1d4c [symbol stub for: _swift_errorRelease]
+0x1000b1e20 [symbol stub for: _objc_allocWithZone]
+0x1000b1e2c [insn] fmov	d0, xzr
+0x1000b1e30 [insn] fmov	d1, xzr
+0x1000b1e34 [insn] fmov	d2, xzr
+0x1000b1e38 [insn] fmov	d3, xzr
+0x1000b1f98 [symbol stub for: _objc_opt_self]
+0x1000b2058 [symbol stub for: _objc_opt_self]
+0x1000b21ec [symbol stub for: _$sSo13os_log_type_ta0A0E4infoABvgZ]
+0x1000b2208 [cstr] 'received low memory warning, dumping web view content'
+0x1000b2218 [cstr] '/Users/vagrant/git/Brilliant/UI/Core/Web/WebViewController.swift'
+0x1000b2248 [cstr] 'document.open();document.close()'
+0x1000b225c [symbol stub for: _$sSS10FoundationE19_bridgeToObjectiveCSo8NSStringCyF]
+0x1000b23d4 [cstr] 'chevron.backward'
+0x1000b23e8 [symbol stub for: _$sSS10FoundationE19_bridgeToObjectiveCSo8NSStringCyF]
+0x1000b23f8 [symbol stub for: _objc_opt_self]
+0x1000b242c [symbol stub for: _objc_allocWithZone]
+0x1000b24b8 [symbol stub for: _$sSS10FoundationE19_bridgeToObjectiveCSo8NSStringCyF]
+0x1000b2524 [symbol stub for: _$ss27_bridgeAnythingToObjectiveCyyXlxlF]
+0x1000b255c [symbol stub for: _objc_allocWithZone]
+0x1000b259c [symbol stub for: _swift_initStackObject]
+0x1000b25f0 [cstr] 'CoFoBrilliant-Regular'
+0x1000b261c [cstr] 'CoFoBrilliant-Bold'
+0x1000b262c [cstr] 'CoFoBrilliant-Medium'
+0x1000b263c [cstr] 'CoFoRobert-Medium'
+0x1000b264c [cstr] 'CoFoRobert-MediumItalic'
+0x1000b265c [symbol stub for: _$sSS10FoundationE19_bridgeToObjectiveCSo8NSStringCyF]
+0x1000b2674 [symbol stub for: _objc_opt_self]
+0x1000b2684 [insn] fmov	d0, d8
+0x1000b26b4 [symbol stub for: _swift_setDeallocating]
+0x1000b26d0 [symbol stub for: _swift_arrayDestroy]
+0x1000b2728 [symbol stub for: _$sSD10FoundationE19_bridgeToObjectiveCSo12NSDictionaryCyF]
+0x1000b2778 [symbol stub for: _$sSD10FoundationE19_bridgeToObjectiveCSo12NSDictionaryCyF]
+0x1000b2848 [symbol stub for: _objc_opt_self]
+0x1000b2970 [symbol stub for: _$s10Foundation10URLRequestVMa]
+0x1000b29e4 [symbol stub for: _$s10Foundation3URLVMa]
+0x1000b2a34 [symbol stub for: _$sSo13os_log_type_ta0A0E4infoABvgZ]
+0x1000b2a4c [symbol stub for: _$ss11_StringGutsV4growyySiF]
+0x1000b2a84 [symbol stub for: _$sSS6appendyySSF]
+0x1000b2a90 [cstr] '/Users/vagrant/git/Brilliant/UI/Core/Web/WebViewController.swift'
+0x1000b2af0 [symbol stub for: _$s10Foundation3URLV6stringACSgSSh_tcfC]
+0x1000b2b50 [insn] fmov	d0, x8
+0x1000b2b64 [symbol stub for: _$s10Foundation10URLRequestV3url11cachePolicy15timeoutIntervalAcA3URLV_So017NSURLRequestCacheE0VSdtcfC]
+0x1000b2bb0 [symbol stub for: _$sSy10FoundationE8containsySbqd__SyRd__lF]
+0x1000b2bc0 [symbol stub for: _objc_opt_self]
+0x1000b2bfc [symbol stub for: _$sSS6appendyySSF]
+0x1000b2c38 [symbol stub for: _$s10Foundation10URLRequestV8setValue_18forHTTPHeaderFieldySSSg_SStF]
+0x1000b2c68 [symbol stub for: _$s10Foundation10URLRequestV19_bridgeToObjectiveCSo12NSURLRequestCyF]
+0x1000b2f20 [cstr] "document.querySelector('body').innerHTML"
+0x1000b2f34 [symbol stub for: _$sSS10FoundationE19_bridgeToObjectiveCSo8NSStringCyF]
+0x1000b2f9c [symbol stub for: __Block_copy]
+0x1000b2fc8 [symbol stub for: __Block_release]
+0x1000b3134 [symbol stub for: _$s10Foundation3URLVMa]
+0x1000b31a8 [symbol stub for: _$s10Foundation13URLComponentsVMa]
+0x1000b31fc [symbol stub for: _$s10Foundation4DateVMa]
+0x1000b3238 [symbol stub for: _objc_opt_self]
+0x1000b3254 [symbol stub for: _$s10Foundation3URLV14absoluteStringSSvg]
+0x1000b32a0 [symbol stub for: _$sSy10FoundationE10components11separatedBySaySSGqd___tSyRd__lF]
+0x1000b32e0 [symbol stub for: _objc_allocWithZone]
+0x1000b3338 [symbol stub for: _$sSa10FoundationE19_bridgeToObjectiveCSo7NSArrayCyF]
+0x1000b3364 [cstr] 'Question about the Brilliant app'
+0x1000b3378 [symbol stub for: _$sSS10FoundationE19_bridgeToObjectiveCSo8NSStringCyF]
+0x1000b33ac [symbol stub for: _$ss11_StringGutsV4growyySiF]
+0x1000b33c8 [cstr] '<html><body><p>Hi Brilliant!<br><br></p><p><br><br>\n-------------------------------------------<br>\nTimestamp: '
+0x1000b33d8 [symbol stub for: _$sSS6appendyySSF]
+0x1000b33fc [symbol stub for: _$s10Foundation4DateVACycfC]
+0x1000b3404 [symbol stub for: _$s10Foundation4DateV19_bridgeToObjectiveCSo6NSDateCyF]
+0x1000b3444 [symbol stub for: _$sSS10FoundationE36_unconditionallyBridgeFromObjectiveCySSSo8NSStringCSgFZ]
+0x1000b3460 [symbol stub for: _$sSS6appendyySSF]
+0x1000b3490 [symbol stub for: _$sSS6appendyySSF]
+0x1000b349c [symbol stub for: _objc_opt_self]
+0x1000b34dc [symbol stub for: _$sSS10FoundationE36_unconditionallyBridgeFromObjectiveCySSSo8NSStringCSgFZ]
+0x1000b34f8 [symbol stub for: _$sSS6appendyySSF]
+0x1000b3514 [cstr] '<br>\niOS Version: '
+0x1000b3524 [symbol stub for: _$sSS6appendyySSF]
+0x1000b3560 [symbol stub for: _$sSS10FoundationE36_unconditionallyBridgeFromObjectiveCySSSo8NSStringCSgFZ]
+0x1000b357c [symbol stub for: _$sSS6appendyySSF]
+0x1000b35ac [symbol stub for: _$sSS6appendyySSF]
+0x1000b35b8 [symbol stub for: _objc_opt_self]
+0x1000b35f4 [symbol stub for: _$sSS6appendyySSF]
+0x1000b3608 [cstr] '<br>\nBuild Number: '
+0x1000b3618 [symbol stub for: _$sSS6appendyySSF]
+0x1000b3650 [symbol stub for: _$sSS6appendyySSF]
+0x1000b3680 [symbol stub for: _$sSS6appendyySSF]
+0x1000b3754 [symbol stub for: _$s10Foundation13URLComponentsVACycfC]
+0x1000b376c [symbol stub for: _$s10Foundation13URLComponentsV6schemeSSSgvs]
+0x1000b377c [symbol stub for: _$s10Foundation13URLComponentsV3url23resolvingAgainstBaseURLACSgAA0G0Vh_SbtcfC]
+0x1000b37b4 [symbol stub for: _$s10Foundation13URLComponentsV4pathSSvg]
+0x1000b37dc [symbol stub for: _$s10Foundation13URLComponentsV4pathSSvs]
+0x1000b37f4 [symbol stub for: _$s10Foundation12URLQueryItemVMa]
+0x1000b3834 [cstr] 'Question about the Brilliant app'
+0x1000b3860 [symbol stub for: _$s10Foundation12URLQueryItemV4name5valueACSSh_SSSghtcfC]
+0x1000b3894 [symbol stub for: _$s10Foundation12URLQueryItemV4name5valueACSSh_SSSghtcfC]
+0x1000b38a0 [symbol stub for: _$s10Foundation13URLComponentsV10queryItemsSayAA12URLQueryItemVGSgvs]
+0x1000b38a8 [symbol stub for: _$s10Foundation13URLComponentsV3urlAA3URLVSgvg]
+0x1000b390c [symbol stub for: _objc_opt_self]
+0x1000b392c [symbol stub for: _$s10Foundation3URLV19_bridgeToObjectiveCSo5NSURLCyF]
+0x1000b3988 [symbol stub for: _$sSD10FoundationE19_bridgeToObjectiveCSo12NSDictionaryCyF]
+0x1000b3a1c [symbol stub for: _$sSS6appendyySSF]
+0x1000b3a30 [cstr] '<br>\n-------------------------------------------<br></p></body></html>'
+0x1000b3a40 [symbol stub for: _$sSS6appendyySSF]
+0x1000b3a4c [symbol stub for: _$sSS10FoundationE19_bridgeToObjectiveCSo8NSStringCyF]
+0x1000b3b10 [symbol stub for: __Block_copy]
+0x1000b3b18 [symbol stub for: __Block_copy]
+0x1000b3b48 [symbol stub for: __Block_release]
+0x1000b3b50 [symbol stub for: __Block_release]
+0x1000b3c0c [symbol stub for: _$s10Foundation10URLRequestVMa]
+0x1000b3cb8 [symbol stub for: _$s10Foundation10URLRequestV36_unconditionallyBridgeFromObjectiveCyACSo12NSURLRequestCSgFZ]
+0x1000b3cc0 [symbol stub for: _$s10Foundation10URLRequestV19_bridgeToObjectiveCSo12NSURLRequestCyF]
+0x1000b3d34 [symbol stub for: _objc_autoreleaseReturnValue]
+0x1000b3dd8 [symbol stub for: _$sSo13os_log_type_ta0A0E4infoABvgZ]
+0x1000b3dec [cstr] 'webViewWebContentProcessDidTerminate, attempting to revive'
+0x1000b3dfc [cstr] '/Users/vagrant/git/Brilliant/UI/Core/Web/WebViewNecromancer.swift'
+0x1000b3f28 [symbol stub for: _$sSS10FoundationE19_bridgeToObjectiveCSo8NSStringCyF]
+0x1000b3fa4 [symbol stub for: _$sSS10FoundationE36_unconditionallyBridgeFromObjectiveCySSSo8NSStringCSgFZ]
+0x1000b40d0 [symbol stub for: _objc_opt_self]
+0x1000b411c [cstr] 'browseAllCourses'
+0x1000b4154 [symbol stub for: _$ss27_stringCompareWithSmolCheck__9expectingSbs11_StringGutsV_ADs01_G16ComparisonResultOtF]
+0x1000b41b8 [symbol stub for: __Block_copy]
+0x1000b41dc [symbol stub for: __Block_release]
+0x1000b4200 [symbol stub for: _swift_initStackObject]
+0x1000b428c [symbol stub for: _swift_setDeallocating]
+0x1000b42a8 [symbol stub for: _swift_arrayDestroy]
+0x1000b42b8 [cstr] 'lesson_event_unknown'
+0x1000b42c8 [cstr] '/Users/vagrant/git/Brilliant/UI/Core/Web/WebViewController.swift'
+0x1000b43cc [symbol stub for: _$s10Foundation13URLComponentsVMa]
+0x1000b4404 [symbol stub for: _$s10Foundation3URLVMa]
+0x1000b444c [symbol stub for: _swift_initStaticObject]
+0x1000b4464 [symbol stub for: _$s10Foundation13URLComponentsV3urlAA3URLVSgvg]
+0x1000b44c8 [symbol stub for: _swift_arrayDestroy]
+0x1000b45e4 [symbol stub for: _$sSo13os_log_type_ta0A0E4infoABvgZ]
+0x1000b45f8 [cstr] 'checkForDeadWebView: webView is dead'
+0x1000b4608 [cstr] '/Users/vagrant/git/Brilliant/UI/Core/Web/WebViewNecromancer.swift'
+0x1000b4774 [symbol stub for: _objc_allocWithZone]
+0x1000b47c4 [symbol stub for: _$sSS10FoundationE19_bridgeToObjectiveCSo8NSStringCyF]
+0x1000b4824 [symbol stub for: _objc_allocWithZone]
+0x1000b4864 [symbol stub for: _swift_initStackObject]
+0x1000b48c0 [cstr] 'CoFoBrilliant-Regular'
+0x1000b48ec [cstr] 'CoFoBrilliant-Bold'
+0x1000b48fc [cstr] 'CoFoBrilliant-Medium'
+0x1000b4908 [cstr] 'CoFoRobert-Medium'
+0x1000b4928 [cstr] 'CoFoRobert-MediumItalic'
+0x1000b4938 [symbol stub for: _$sSS10FoundationE19_bridgeToObjectiveCSo8NSStringCyF]
+0x1000b4950 [symbol stub for: _objc_opt_self]
+0x1000b4960 [insn] fmov	d0, d8
+0x1000b499c [symbol stub for: _swift_setDeallocating]
+0x1000b49b8 [symbol stub for: _swift_arrayDestroy]
+0x1000b49fc [symbol stub for: _$sSD10FoundationE19_bridgeToObjectiveCSo12NSDictionaryCyF]
+0x1000b4a9c [symbol stub for: _objc_opt_self]
+0x1000b4aa0 [symbol stub for: _swift_getObjCClassMetadata]
+0x1000b4afc [symbol stub for: _$s10Foundation12URLQueryItemVMa]
+0x1000b4bf0 [symbol stub for: _$s10Foundation13URLComponentsVMa]
+0x1000b4c34 [symbol stub for: _swift_initStackObject]
+0x1000b4c74 [symbol stub for: _swift_setDeallocating]
+0x1000b4c94 [symbol stub for: _swift_arrayDestroy]
+0x1000b4d5c [cstr] 'analytics_identity_override'
+0x1000b4d78 [symbol stub for: _$s10Foundation12URLQueryItemV4name5valueACSSh_SSSghtcfC]
+0x1000b4ea8 [symbol stub for: _$s10Foundation13URLComponentsV10queryItemsSayAA12URLQueryItemVGSgvg]
+0x1000b4ee4 [symbol stub for: _$s10Foundation12URLQueryItemV4nameSSvg]
+0x1000b4ef4 [symbol stub for: _$s10Foundation12URLQueryItemV4nameSSvg]
+0x1000b4f20 [symbol stub for: _$ss27_stringCompareWithSmolCheck__9expectingSbs11_StringGutsV_ADs01_G16ComparisonResultOtF]
+0x1000b4fb0 [symbol stub for: _$s10Foundation12URLQueryItemV5valueSSSgvg]
+0x1000b4fe0 [symbol stub for: _swift_isUniquelyReferenced_nonNull_native]
+0x1000b502c [symbol stub for: _$s10Foundation13URLComponentsV10queryItemsSayAA12URLQueryItemVGSgvs]
+0x1000b50bc [symbol stub for: _$s10Foundation13URLComponentsV8fragmentSSSgvs]
+0x1000b50c0 [symbol stub for: _$s10Foundation13URLComponentsV6stringSSSgvg]
+0x1000b51a0 [symbol stub for: _$s10Foundation3URLVMa]
+0x1000b51d4 [symbol stub for: _$sSo13os_log_type_ta0A0E5errorABvgZ]
+0x1000b51ec [symbol stub for: _$ss11_StringGutsV4growyySiF]
+0x1000b5214 [symbol stub for: _$sSS10FoundationE36_unconditionallyBridgeFromObjectiveCySSSo8NSStringCSgFZ]
+0x1000b5230 [symbol stub for: _$sSS6appendyySSF]
+0x1000b5240 [cstr] ' webview load didFail error: '
+0x1000b525c [symbol stub for: _$sSS6appendyySSF]
+0x1000b528c [symbol stub for: _$ss15_print_unlockedyyx_q_zts16TextOutputStreamR_r0_lF]
+0x1000b529c [cstr] '/Users/vagrant/git/Brilliant/UI/Core/Web/WebViewController.swift'
+0x1000b52c4 [symbol stub for: _$s10Foundation22_convertErrorToNSErrorySo0E0Cs0C0_pF]
+0x1000b532c [symbol stub for: _$sSD10FoundationE36_unconditionallyBridgeFromObjectiveCySDyxq_GSo12NSDictionaryCSgFZ]
+0x1000b5344 [symbol stub for: _$sSS10FoundationE36_unconditionallyBridgeFromObjectiveCySSSo8NSStringCSgFZ]
+0x1000b53d4 [symbol stub for: _swift_dynamicCast]
+0x1000b5428 [symbol stub for: _objc_allocWithZone]
+0x1000b5434 [symbol stub for: _$s10Foundation3URLV19_bridgeToObjectiveCSo5NSURLCyF]
+0x1000b5540 [symbol stub for: _$sSo13os_log_type_ta0A0E5errorABvgZ]
+0x1000b5558 [symbol stub for: _$ss11_StringGutsV4growyySiF]
+0x1000b5580 [symbol stub for: _$sSS10FoundationE36_unconditionallyBridgeFromObjectiveCySSSo8NSStringCSgFZ]
+0x1000b559c [symbol stub for: _$sSS6appendyySSF]
+0x1000b55ac [cstr] ' webview load didFailProvisionalNavigation error: '
+0x1000b55cc [symbol stub for: _$sSS6appendyySSF]
+0x1000b55fc [symbol stub for: _$ss15_print_unlockedyyx_q_zts16TextOutputStreamR_r0_lF]
+0x1000b560c [cstr] '/Users/vagrant/git/Brilliant/UI/Core/Web/WebViewController.swift'
+0x1000b56bc [symbol stub for: _$s10Foundation10URLRequestVMa]
+0x1000b5750 [symbol stub for: _$s10Foundation3URLVMa]
+0x1000b57a8 [symbol stub for: _$s10Foundation10URLRequestV36_unconditionallyBridgeFromObjectiveCyACSo12NSURLRequestCSgFZ]
+0x1000b57b4 [symbol stub for: _$s10Foundation10URLRequestV3urlAA3URLVSgvg]
+0x1000b5830 [symbol stub for: _$s10Foundation3URLV14absoluteStringSSvg]
+0x1000b5844 [symbol stub for: _objc_opt_self]
+0x1000b5910 [symbol stub for: _$sSS6appendyySSF]
+0x1000b594c [symbol stub for: _$ss27_stringCompareWithSmolCheck__9expectingSbs11_StringGutsV_ADs01_G16ComparisonResultOtF]
+0x1000b5980 [symbol stub for: _$s10Foundation10URLRequestV36_unconditionallyBridgeFromObjectiveCyACSo12NSURLRequestCSgFZ]
+0x1000b598c [symbol stub for: _$s10Foundation10URLRequestV19allHTTPHeaderFieldsSDyS2SGSgvg]
+0x1000b59fc [cstr] 'account/settings/deactivate'
+0x1000b5a2c [symbol stub for: _$sSy10FoundationE8containsySbqd__SyRd__lF]
+0x1000b5a5c [symbol stub for: _$sSo13os_log_type_ta0A0E4infoABvgZ]
+0x1000b5a64 [cstr] '/Users/vagrant/git/Brilliant/UI/Core/Web/WebViewController.swift'
+0x1000b5aa4 [symbol stub for: _objc_opt_self]
+0x1000b5afc [symbol stub for: _swift_dynamicCastClassUnconditional]
+0x1000b5b38 [cstr] 'loadcompletenew://'
+0x1000b5b4c [symbol stub for: _$sSS9hasPrefixySbSSF]
+0x1000b5b7c [symbol stub for: _$sSS9hasPrefixySbSSF]
+0x1000b5b8c [cstr] 'https://staticxx.facebook.com/connect/xd_arbiter/'
+0x1000b5ba0 [symbol stub for: _$sSS9hasPrefixySbSSF]
+0x1000b5bfc [symbol stub for: _$ss27_stringCompareWithSmolCheck__9expectingSbs11_StringGutsV_ADs01_G16ComparisonResultOtF]
+0x1000b5c1c [symbol stub for: _$sSS9hasPrefixySbSSF]
+0x1000b5c64 [symbol stub for: _$sSo13os_log_type_ta0A0E4infoABvgZ]
+0x1000b5c7c [symbol stub for: _$ss11_StringGutsV4growyySiF]
+0x1000b5c90 [cstr] 'decidePolicyFor '
+0x1000b5ca8 [symbol stub for: _$sSS6appendyySSF]
+0x1000b5cc4 [symbol stub for: _$sSS6appendyySSF]
+0x1000b5cf8 [symbol stub for: _$sSS6appendyySSF]
+0x1000b5d0c [cstr] '/Users/vagrant/git/Brilliant/UI/Core/Web/WebViewController.swift'
+0x1000b5e00 [symbol stub for: _$sSy10FoundationE8containsySbqd__SyRd__lF]
+0x1000b5e3c [symbol stub for: _$sSy10FoundationE8containsySbqd__SyRd__lF]
+0x1000b5e84 [symbol stub for: _$sSy10FoundationE8containsySbqd__SyRd__lF]
+0x1000b5eb0 [symbol stub for: _$s10Foundation10URLRequestV36_unconditionallyBridgeFromObjectiveCyACSo12NSURLRequestCSgFZ]
+0x1000b5ebc [symbol stub for: _$s10Foundation10URLRequestV10httpMethodSSSgvg]
+0x1000b5f40 [symbol stub for: _$sSy10FoundationE8containsySbqd__SyRd__lF]
+0x1000b5f88 [symbol stub for: _$sSy10FoundationE8containsySbqd__SyRd__lF]
+0x1000b6088 [symbol stub for: _$ss27_stringCompareWithSmolCheck__9expectingSbs11_StringGutsV_ADs01_G16ComparisonResultOtF]
+0x1000b60c0 [symbol stub for: _$s10Foundation10URLRequestV36_unconditionallyBridgeFromObjectiveCyACSo12NSURLRequestCSgFZ]
+0x1000b60e8 [symbol stub for: _$s10Foundation10URLRequestV5value18forHTTPHeaderFieldSSSgSS_tF]
+0x1000b6154 [symbol stub for: __Block_release]
+0x1000b6204 [symbol stub for: _$sSS10FoundationE36_unconditionallyBridgeFromObjectiveCySSSo8NSStringCSgFZ]
+0x1000b62e4 [symbol stub for: _$sSo13os_log_type_ta0A0E4infoABvgZ]
+0x1000b62fc [symbol stub for: _$ss11_StringGutsV4growyySiF]
+0x1000b630c [cstr] '✉️ Received a message:\n'
+0x1000b6324 [symbol stub for: _$sSS6appendyySSF]
+0x1000b6348 [symbol stub for: _$ss018_bridgeAnyObjectToB0yypyXlSgF]
+0x1000b637c [symbol stub for: _$ss15_print_unlockedyyx_q_zts16TextOutputStreamR_r0_lF]
+0x1000b6390 [cstr] '/Users/vagrant/git/Brilliant/UI/Core/Web/WebViewController.swift'
+0x1000b63d8 [symbol stub for: _$ss018_bridgeAnyObjectToB0yypyXlSgF]
+0x1000b6404 [symbol stub for: _swift_dynamicCast]
+0x1000b6468 [symbol stub for: _swift_dynamicCast]
+0x1000b6528 [symbol stub for: _swift_initStackObject]
+0x1000b6574 [symbol stub for: _$ss018_bridgeAnyObjectToB0yypyXlSgF]
+0x1000b6590 [symbol stub for: _swift_setDeallocating]
+0x1000b65ac [symbol stub for: _swift_arrayDestroy]
+0x1000b65b8 [cstr] 'lesson_event_decoding_failure'
+0x1000b6698 [symbol stub for: _swift_dynamicCast]
+0x1000b67c8 [cstr] 'Brilliant.WebViewScriptMessageHandlerLeakAvoider'
+0x1000b67d0 [cstr] 'init()'
+0x1000b67e0 [symbol stub for: __swift_stdlib_reportUnimplementedInitializer]
+0x1000b6838 [symbol stub for: _objc_opt_self]
+0x1000b6914 [symbol stub for: _$sSS10describingSSx_tclufC]
+0x1000b6a60 [symbol stub for: _$sSS10FoundationE36_unconditionallyBridgeFromObjectiveCySSSo8NSStringCSgFZ]
+0x1000b6a78 [symbol stub for: _$sSS10FoundationE19_bridgeToObjectiveCSo8NSStringCyF]
+0x1000b6b5c [symbol stub for: _objc_opt_self]
+0x1000b6b98 [symbol stub for: _swift_initClassMetadata2]
+0x1000b6c4c [symbol stub for: _$s7SwiftUI19UIHostingControllerC8rootViewxvgTj]
+0x1000b6c88 [symbol stub for: _$sSS10describingSSx_tclufC]
+0x1000b6d20 [symbol stub for: _objc_allocWithZone]
+0x1000b6d80 [symbol stub for: _objc_allocWithZone]
+0x1000b6e20 [symbol stub for: _$s7SwiftUI19UIHostingControllerC5coder8rootViewACyxGSgSo7NSCoderC_xtcfc]
+0x1000b6fc8 [symbol stub for: _$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfc]

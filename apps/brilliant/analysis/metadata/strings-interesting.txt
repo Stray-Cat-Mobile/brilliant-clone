@@ -1,0 +1,431 @@
+UserDefaultsClient
+UIViewController
+LessonContainerSwiftUI
+SynchronizedUserDefaults
+UserDefaultsStorage
+SwiftUIMeasurementContainer
+ResolvedSwiftUIMeasurementContainerStrategy
+SwiftUIMeasurementContainerStrategy
+SwiftUIView
+UIViewConfiguringSwiftUIView
+_OBJC_BrazeContentCardUIViewControllerDelegateWrapper
+BrazeContentCardUIViewControllerDelegate
+_StoreBindable_SwiftUI
+SwiftUINavigation
+UIViewControllerRepresenting
+UserDefaultsPersistence
+/api/v3/user-self/
+https://brilliant.org/terms-of-use/
+https://brilliant.org/privacy_policy/
+/api/v2/social-signup/
+https://brilliant.org/account/google/login/?process=connect
+/api/v1/profile_card/streak-animation
+/api/v1/profile_card/viewed-streak-charge/
+/api/v4/leagues/current/
+/api/v4/leagues/welcome_to_leagues_dismissed/
+/api/v4/leagues/viewed_endstate/
+/api/v3/trigger-mobile-to-desktop-transition-email/
+https://ds055uzetaobb.cloudfront.net/brioche/chapter/puzzle-science-Te3zoj.png
+https://ds055uzetaobb.cloudfront.net/chapter/HTSW-eNR4r5.png
+https://in.brilliant.org
+https://brilliant.org/process/urlenc/
+com.brilliant.monthly
+com.brilliant.annual
+Brilliant/UserDefaultsClient.swift
+/Users/vagrant/git/Brilliant/Dependencies/UserDefaultsClient.swift
+Unimplemented: 'UserDefaultsClient.setNilForKey'
+Unimplemented: 'UserDefaultsClient.setDateForKey'
+Unimplemented: 'UserDefaultsClient.dateForKey'
+Unimplemented: 'UserDefaultsClient.setIntForKey'
+Unimplemented: 'UserDefaultsClient.setBool'
+Unimplemented: 'UserDefaultsClient.setStringArrayForKey'
+Unimplemented: 'UserDefaultsClient.stringArrayForKey'
+Unimplemented: 'UserDefaultsClient.setString'
+Unimplemented: 'UserDefaultsClient.stringForKey'
+Unimplemented: 'UserDefaultsClient.setData'
+Unimplemented: 'UserDefaultsClient.dataForKey'
+[UserDefaultsClient]:
+/api/v2/google-token-login/
+/api/v2/fb-token-login/
+/api/v1/apple-token-login/
+https://ds055uzetaobb.cloudfront.net/category-images/computer-science-9mKBqy.png
+https://ds055uzetaobb.cloudfront.net/category-images/foundational-math-lI90N2.png
+https://ds055uzetaobb.cloudfront.net/category-images/science-WrzOSf.png
+https://ds055uzetaobb.cloudfront.net/category-images/data-analysis-FD1qKK.png
+https://ds055uzetaobb.cloudfront.net/category-images/advanced-math-jZJZQD.png
+https://staticxx.facebook.com/connect/xd_arbiter/
+@"UIViewController"40@0:8@"WKWebView"16@"WKPreviewElementInfo"24@"NSArray"32
+v32@0:8@"WKWebView"16@"UIViewController"24
+https://help.brilliant.org/en/articles/9740253-why-was-my-course-updated
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstateAppStoreReviewHelper.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstateChapterCompleteScreen.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstatePaywallWrapperView.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/ComparisonGridView.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstatePremiumNudgeMeteringScreen.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelEndstateAppReviewScreen.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelEndstateStreakViewModel.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/Leagues/LessonEndstateLeaguesNuxView.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelLeagueLeaderboardView.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/LessonEndstateAnimatedGameFeelXPViewModel.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/VideoAdView.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/ShareFeature/ShareFeature.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/ShareFeature/ShareFeatureClient.swift
+com.instagram.sharedSticker.backgroundImage
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/DailyHabitScreen.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/EndstatePushOptInScreen.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/LessonEndstateStreakChargeScreen.swift
+http://help.brilliant.org/en/articles/8507079-streak-charge-faq
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/LessonCompleteGameFeelView.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelLeagueEndstateScreen.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelEndstateStreakScreen.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstatePremiumNudgeComparisonScreen.swift
+_userDefaults
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/LessonEndStateViewModel.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/StreakGoalScreen.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonLoading/NUXLessonLoadingView.swift
+/Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonLoading/LessonLoadingView.swift
+t have both of those things, nobody, not even Brilliant staff members, will be able to help you! Instructions for reactivating are [here](http://help.brilliant.org/account-and-profile/how-do-i-reactivate-my-account).
+https://help.brilliant.org
+https://brilliant.org/payment_processor/cancel_trial
+https://apps.apple.com/account/subscriptions
+By tapping 'Sign up', I agree to Brilliant's [Terms](https://brilliant.org/terms-of-use/) and [Privacy Policy](https://brilliant.org/privacy/)
+This action was sent to the store while state was another case. Make sure that actions for this reducer can only be sent from a store when state is set to the appropriate case. In SwiftUI applications, use "SwitchStore".
+You can cancel anytime in your App Store settings. View our [terms of use](https://brilliant.org/terms-of-use/) and [privacy policy](https://brilliant.org/privacy/) for more details.
+http://localhost:3030
+https://d3qjle651ffvx1.cloudfront.net/category-images/Foundational-Math-h8Jpg5.png
+https://d3qjle651ffvx1.cloudfront.net/brioche/chapter/geometry_fundamentals-Z0JbIp.png
+_userDefaultsClient
+https://brilliant.org/process/experiments
+https://api-adservices.apple.com/api/v1/
+com.apple.ClassKit.Context
+https://brilliant.org/careers
+com.brilliant.brilliant
+@"UIViewController"40@0:8@"UIApplication"16@"NSArray"24@"NSCoder"32
+https://itunes.apple.com/app/id
+See the docs for more information: https://www.revenuecat.com/docs/paywalls#variables
+com.revenuecat.product_3
+com.revenuecat.product_1
+com.revenuecat.product_2
+com.revenuecat.userdefaults.appUserID
+com.revenuecat.userdefaults.appUserID.new
+com.revenuecat.userdefaults.subscriberAttributes
+com.revenuecat.userdefaults.productEntitlementMapping
+com.revenuecat.userdefaults.productEntitlementMappingLastUpdated
+currentAppUserID is nil. This might happen if the cache in UserDefaults is unintentionally cleared.
+userDefaultsObserver
+com.revenuecat.userdefaults.attribution.
+com.revenuecat.userdefaults.syncedSK2ObserverModeTransactionIDs
+com.revenuecat.userdefaults.offerings.
+com.revenuecat.userdefaults.purchaserInfoLastUpdated.
+com.revenuecat.userdefaults.purchaserInfo.
+com.revenuecat.userdefaults.subscriberAttributes.
+com.revenuecat.userdefaults.
+https://api-diagnostics.revenuecat.com
+com.revenuecat.diagnostics.number_sync_retries
+Please see https://rev.cat/in-app-purchase-key-configuration for more info.
+Request failed signature verification. See https://rev.cat/trusted-entitlements for more info.
+See https://rev.cat/ios-subscription-offers for more info.
+Requests to RevenueCat are being blocked. See: https://rev.cat/dnsBlocking for more info.
+RevenueCat/UserDefaults+Extensions.swift
+com.revenuecat.user_defaults
+com.revenuecat.Purchases
+Attribution data stored in UserDefaults has invalid format for network key:
+Purchases is not configured with StoreKit 2 enabled. This is required in order to detect transactions coming from SwiftUI paywalls. You must use `.with(storeKitVersion: .storeKit2)` when configuring the SDK.
+Configuring SDK using RevenueCat's UserDefaults suite.
+Configuring SDK using UserDefaults.standard because we found existing data in it.
+Configuring SDK using provided UserDefaults.
+See https://rev.cat/auth for more details.
+See https://errors.rev.cat/testing-in-simulator for more details.
+There is no singleton instance. Make sure you configure Purchases before trying to get the default instance. More info here: https://errors.rev.cat/configuring-sdk
+see: https://rev.cat/dnsBlocking for more info.
+More information: https://rev.cat/displaying-products
+https://rev.cat/how-to-configure-offerings.
+More information: https://rev.cat/why-are-offerings-empty
+More info here: https://errors.rev.cat/configuring-products
+Could not purchase SKProduct. There is a problem with your configuration in App Store Connect. More info here: https://errors.rev.cat/configuring-products
+More information: https://rev.cat/skproductsrequest-hangs
+com.revenuecat.purchases.lock
+_TtC10RevenueCat24SynchronizedUserDefaults
+https://api.revenuecat.com
+https://example.com
+https://api-paywalls.revenuecat.com
+init(sandboxEnvironmentDetector:userDefaults:offeringsCachedObject:)
+com.segment.crypto
+https://in.brilliant.org/analytics
+com.tonymillion.reachability
+https://api.lab.amplitude.com
+https://flag.lab.amplitude.com
+com.amplitude.experiment.VariantsStorageQueue
+com.amplitude.experiment.PollerQueue
+com.amplitude.experiment.FetchQueue
+com.amplitude.experiment.FlagsQueue
+com.amplitude.experiment.StartQueue
+com.amplitude.experiment.UserQueue
+https://api.lab.eu.amplitude.com
+https://flag.lab.eu.amplitude.com
+com.amplituide.experiment.flags.
+com.amplituide.experiment.variants.
+com.amplitude.experiment.backoff
+_TtC10Experiment19UserDefaultsStorage
+com.github.kean.Nuke.DataCache.WriteQueue
+com.github.kean.Nuke.ImagePipeline
+com.compuserve.gif
+com.github.kean.Nuke.Cache
+com.github.kean.Nuke.DataCache
+com.github.kean/nuke/circle
+com.github.kean/nuke/core_image?name=
+com.github.kean/nuke/gaussian_blur?radius=
+com.github.kean/nuke/resize?s=
+com.github.kean/nuke/rounded_corners?radius=
+Lottie.SwiftUIMeasurementContainer
+Lottie/SwiftUIMeasurementContainer.swift
+com.airbnb.lottie.dot-lottie
+https://bnc.lt
+https://cdn.branch.io
+https://api3.branch.io
+https://api-safetrack.branch.io
+https://api3-eu.branch.io
+https://api-safetrack-eu.branch.io
+com.googleusercontent.apps
+com.apple.identitylookup.message-filter
+https://help.branch.io/developers-hub/docs/ios-basic-integration#4-configure-infoplist
+https://help.branch.io/developers-hub/docs/ios-basic-integration#1-configure-branch-dashboard
+https://help.branch.io/developers-hub/docs/ios-advanced-features#include-apples-attrackingmanager
+To fix your Dashboard settings head over to https://branch.app.link/link-settings-page
+https://<yourapp>.app.link/NdJ6nFzRbK
+https://<yourapp>.app.link/NdJ6nFzRbK?bnc_validate=true
+Your Branch key is not set in your Info.plist file. See https://dev.branch.io/getting-started/sdk-integration-guide/guide/ios/#configure-xcode-project for configuration instructions.
+com.apple.mobilenotes.SharingExtension
+com.tinyspeck.chatlyio.share
+com.tencent.xin.sharetimeline
+com.skype.skype.sharingextension
+com.apple.reminders.RemindersEditorExtension
+com.facebook.Facebook.ShareExtension
+com.atebits.Tweetie2.ShareExtension
+B40@0:8@"BRZContentCardUIViewController"16@"NSURL"24@"BRZContentCardRaw"32
+T@"BRZContentCardUIViewController",N,R,VviewController
+T@"<BrazeContentCardUIViewControllerDelegate>",N,W
+BrazeUI/ContentCardUIViewController.swift
+v16@?0@"<UIViewControllerTransitionCoordinatorContext>"8
+BRZContentCardUIViewController
+_TtC7BrazeUI53_OBJC_BrazeContentCardUIViewControllerDelegateWrapper
+com.braze.inappmessageui
+T@"UIViewController",N,&,VpreferencesProxy
+T@"UIViewController",N,R
+BrazeUI/InAppMessageUIViewController.swift
+This action was sent to the store while state was "nil". Make sure that actions for this reducer can only be sent from a store when state is non-"nil". In SwiftUI applications, use "IfLetStore".
+/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/SwiftUI/NavigationDestination.swift
+/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/SwiftUI/PresentationModifier.swift
+/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/SwiftUI/SwitchStore.swift
+https://swiftpackageindex.com/pointfreeco/swift-dependencies/main/documentation/dependencies/testing#Testing-gotchas
+com.apple.dt.xctest.tool
+com.apple.runtime-issues
+XCTAssertNoDifference failed: An unexpected failure occurred. Please report the issue to https://github.com/pointfreeco/swift-custom-dump
+$s7SwiftUI3AppPAAE4mainyyFZ
+$s7SwiftUI6runAppys5NeverOxAA0D0RzlF
+swiftUICancellable
+Sharing/SwiftUIStateSharing.swift
+SwiftUINavigation/Alert.swift
+/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-navigation/Sources/SwiftUINavigation/Alert.swift
+SwiftUINavigation/Binding.swift
+/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-navigation/Sources/SwiftUINavigation/Binding.swift
+SwiftUINavigation/ConfirmationDialog.swift
+/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-navigation/Sources/SwiftUINavigation/ConfirmationDialog.swift
+SwiftUINavigation/FullScreenCover.swift
+SwiftUINavigation/NavigationDestination.swift
+/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-navigation/Sources/SwiftUINavigation/NavigationDestination.swift
+SwiftUINavigation/NavigationLink.swift
+/Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-navigation/Sources/SwiftUINavigation/NavigationLink.swift
+SwiftUINavigation/Popover.swift
+SwiftUINavigation/Sheet.swift
+SwiftUINavigation/WithState.swift
+Asynchronous actions cannot be animated. Evaluate this action in a synchronous closure, or use 'SwiftUI.withAnimation' explicitly.
+v36@0:8@"UINavigationController"16@"UIViewController"24B32
+@"<UIViewControllerInteractiveTransitioning>"32@0:8@"UINavigationController"16@"<UIViewControllerAnimatedTransitioning>"24
+@"<UIViewControllerAnimatedTransitioning>"48@0:8@"UINavigationController"16q24@"UIViewController"32@"UIViewController"40
+'UITraitCollection.dismiss()' must be called from an object that was presented using a binding, for example 'UIViewController.present(item:)', and 'UIViewController.navigationDestination(item:)'.
+com.apollographql.ApolloStore
+https://%@
+https://api2.amplitude.com/
+https://api.eu.amplitude.com/
+https://regionconfig.amplitude.com/
+https://regionconfig.eu.amplitude.com/
+com.amplitude.db.queue
+com.amplitude.database.%@
+com.amplitude.database
+com.amplitude.plist
+com.amplitude.archiveDict
+com.google.GIDAppCheck
+com.google.GIDAppCheckPreparedKey
+https://firebaseappcheck.googleapis.com/v1
+com.google.googlesignin.GIDAppCheckWorkerQueue
+openid.realm
+com.google.MDM.PasscodeKeychainService
+com.google.MDM.PasscodeKeychainAccount
+com.google.MDM.PasscodeWorkQueue
+https://www.googleapis.com/auth/userinfo.email
+https://www.googleapis.com/auth/userinfo.profile
+https://%@/o/oauth2/v2/auth
+https://%@/token
+https://%@/oauth2/v3/userinfo?access_token=%@
+https://%@/o/oauth2/revoke?token=%@
+com.google.GIDSignIn
+https://itunes.apple.com/us/app/chrome/id535886823
+https://itunes.apple.com/us/app/firefox-web-browser/id989804926
+https://itunes.apple.com/us/app/opera-mini-web-browser/id363729560
+OAuth error: %@ - https://tools.ietf.org/html/rfc6749#section-5.2
+com.google.GACAppAttestProvider
+com.firebase.app_check.app_attest_artifact_storage
+com.firebase.GACAppAttestKeyIDStorage
+com.google.app_check_core
+com.google.app_check_core.token_storage
+com.firebase.GACAppCheckTokenRefresher
+com.google.FBLPromises.Await
+com.google.FBLPromises.Error
+com.gul.KeychainStorage.Keychain
+com.gul.KeychainStorage.InMemoryCache
+com.gul.keychain.ErrorDomain
+[GoogleUtilities/UserDefaults]
+com.google.utilities.logger
+com.google.gtmappauth
+https://accounts.google.com/o/oauth2/v2/auth
+https://www.googleapis.com/oauth2/v4/token
+com.google.GTMSessionFetcher
+com.google.HTTPStatus
+com.google.GTMSessionFetcher.downloads
+GTMSessionFetcherUserDefaultsFactory
+com.google.GTMSessionFetcher.NSURLSessionDelegateQueue
+com.google.GTMSessionFetcher.serialCallbackQueue
+http://example.invalid
+com.braze.assets-cache
+com.braze.assets
+com.braze.core.persistence
+com.braze.contentcards
+com.braze.core.persistence/data/
+com.braze.host.network-connected
+com.apple.developer.associated-domains
+T@"UIViewController",N,&
+com.braze.notification
+com.braze.atomic
+userDefaults
+https://localhost/api/v3
+users/com.braze.core.user.default
+SwiftUI
+Won't record transaction for SwiftUI target event.
+UIViewController class not found.
+The following UIViewControllers for image: %@ will generate automatic transactions: %@
+http://localhost:8969/stream
+enableUIViewControllerTracing
+You didn't call SentrySDK.reportFullyDisplayed() for UIViewController: %@. Finishing full display span with status: %@.
+/Users/runner/work/sentry-cocoa/sentry-cocoa/Sources/Sentry/SentryUIViewControllerSwizzling.m
+Failed to find the binary image(s) for inAppInclude <%@> and, therefore can't instrument UIViewControllers in these binaries.
+Failed to find root UIViewController from UIApplicationDelegate. Trying to use UISceneWillConnectNotification notification.
+Already swizzled UIViewControllers in image: %@.
+Failed to find root UIViewController from UISceneWillConnectNotification. Notification object has no windows property
+Failed to find root UIViewController from UISceneWillConnectNotification. Windows is not an array
+Failed to find root UIViewController from UISceneWillConnectNotification. Window is not a UIWindow class or the rootViewController is nil
+ViewControllerClass was nil for UIViewController: %@
+/Users/runner/work/sentry-cocoa/sentry-cocoa/Sources/Sentry/SentryUIViewControllerPerformanceTracker.m
+Transaction is not waiting for full display report. You can enable `enableTimeToFullDisplay` option, or use the waitForFullDisplay property in our `SentryTracedView` view for SwiftUI.
+Tracking UIViewController.viewWillAppear
+Tracking UIViewController.viewDidAppear
+No longer tracking UIViewController %@
+_TtCOCV7SwiftUI11DisplayList11ViewUpdater8Platform13CGDrawingView
+_TtC7SwiftUIP33_A34643117F00277B93DEBAB70EC0697122_UIShapeHitTestingView
+SwiftUI._UIGraphicsView
+SwiftUI.ImageLayer
+@"UIViewController"32@0:8@"UIPresentationController"16q24
+v40@0:8@"UIPresentationController"16q24@"<UIViewControllerTransitionCoordinator>"32
+_TtP6Sentry32SentryUIViewControllerDescriptor_
+autoUIViewController
+T@"NSMutableSet",&,N,V_imagesActedOnSubclassesOfUIViewControllers
+T@"NSUserDefaults",&,N,V_userDefaults
+T@"NSUserDefaults",R,N,V_userDefaults
+T@"GULUserDefaults",R,N,V_userDefaults
+T@"NSUserDefaults",&,N,V_groupDefaults
+T@"NSUserDefaults",R,N,V_defaults
+T@"SentryUIViewControllerPerformanceTracker",R,N
+T@"SentryUIViewControllerSwizzling",&,N,V_swizzling
+T@"UIViewController",&,N,V_presentingViewController
+T@"UIViewController",R,W,N,V_presentingViewController
+T@"UIViewController",W,N,V_deepLinkPresentingController
+T@"UIViewController<BranchDeepLinkingController>",&,N,V_viewController
+TB,N,V_enableUIViewControllerTracing
+_enableUIViewControllerTracing
+_imagesActedOnSubclassesOfUIViewControllers
+configureWithAPIKey:appUserID:observerMode:userDefaults:
+configureWithAPIKey:appUserID:observerMode:userDefaults:useStoreKit2IfAvailable:
+configureWithAPIKey:appUserID:observerMode:userDefaults:useStoreKit2IfAvailable:dangerousSettings:
+fetcherUserDefaults
+imagesActedOnSubclassesOfUIViewControllers
+initWithAppCheckProvider:userDefaults:
+maskSwiftUI:
+setEnableUIViewControllerTracing:
+setImagesActedOnSubclassesOfUIViewControllers:
+setUserDefaults:
+shouldRedactSwiftUI:
+standardUserDefaults
+swizzleUIViewController
+swizzleUIViewControllersOfClassesInImageOf:
+swizzleUIViewControllersOfImage:
+withUserDefaults:
+$s7SwiftUI4ViewP
+$s7SwiftUI10AnimatableP
+$s7SwiftUI12ViewModifierP
+$s7SwiftUI14EnvironmentKeyP
+$s7SwiftUI13PreferenceKeyP
+$s7SwiftUI19UIViewRepresentableP
+So16UIViewControllerC
+So16UIViewControllerCSgXw
+$s7SwiftUI11ButtonStyleP
+$s7SwiftUI29UIViewControllerRepresentableP
+$s7SwiftUI17ProgressViewStyleP
+$s7SwiftUI14TextFieldStyleP
+$s7SwiftUI6LayoutP
+$s7SwiftUI20PrimitiveButtonStyleP
+$s7SwiftUI11ToggleStyleP
+$s7SwiftUI15InsettableShapeP
+ySo14NSUserDefaultsCG
+So14NSUserDefaultsCSg
+So14NSUserDefaultsC
+$s7BrazeUI06_OBJC_A35ContentCardUIViewControllerDelegateP
+So40BrazeContentCardUIViewControllerDelegate_pSgXw
+$s7BrazeUI0A35ContentCardUIViewControllerDelegateP
+So16UIViewControllerCSg
+ySo14NSUserDefaultsCxG
+$s7SwiftUI18DynamicViewContentP
+yxq_GSo16UIViewControllerCIeggo_
+$s7SwiftUI25AccessibilityRotorContentP
+$s7SwiftUI8CommandsP
+$s7SwiftUI5SceneP
+$s7SwiftUI18TableColumnContentP
+$s7SwiftUI15TableRowContentP
+$s7SwiftUI14ToolbarContentP
+xSo16UIViewControllerCIegno_
+So16UIViewControllerC_
+ySo16UIViewControllerCG
+So16UIViewControllerCIego_
+yxGSo16UIViewControllerCIegno_
+So16UIViewControllerCSgXwz_Xx
+So16UIViewControllerCIegno_
+GSo16UIViewControllerCIegno_
+$s6Sentry0A26UIViewControllerDescriptorP
+UIViewControllerType
+legacyGeneratedAppUserDefaults
+appUserDefaults
+sk2_required_for_swiftui_paywalls
+swiftUI
+redactSwiftUI
+SEGUserDefaultsStorage
+GoogleUtilities_GoogleUtilities_UserDefaults_SWIFTPM_MODULE_BUNDLER_FINDER
+GULUserDefaults
+SentryUIViewControllerSwizzling
+SentryUIViewControllerPerformanceTracker
+@"NSUserDefaults"
+@"UIViewController<BranchDeepLinkingController>"
+v24@0:8@"UIViewController"16
+@"UIViewController"
+@"GULUserDefaults"
+@"SentryUIViewControllerSwizzling"
+/api/v2/signup/
+/api/v2/login/

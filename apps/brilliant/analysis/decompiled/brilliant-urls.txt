@@ -1,0 +1,95 @@
+" includes an After Effects expression (https://helpx.adobe.com/after-effects/using/expression-language.html), which is not supported by lottie-ios (expressions are only supported by lottie-web). This animation may not play correctly.
+By tapping 'Sign up', I agree to Brilliant's [Terms](https://brilliant.org/terms-of-use/) and [Privacy Policy](https://brilliant.org/privacy/)
+Could not purchase SKProduct. There is a problem with your configuration in App Store Connect. More info here: https://errors.rev.cat/configuring-products
+More info here: https://errors.rev.cat/configuring-products
+More information: https://rev.cat/displaying-products
+More information: https://rev.cat/skproductsrequest-hangs
+More information: https://rev.cat/why-are-offerings-empty
+OAuth error: %@ - https://tools.ietf.org/html/rfc6749#section-5.2
+Please see https://rev.cat/in-app-purchase-key-configuration for more info.
+Request failed signature verification. See https://rev.cat/trusted-entitlements for more info.
+Requests to RevenueCat are being blocked. See: https://rev.cat/dnsBlocking for more info.
+See https://errors.rev.cat/testing-in-simulator for more details.
+See https://rev.cat/auth for more details.
+See https://rev.cat/ios-subscription-offers for more info.
+See the docs for more information: https://www.revenuecat.com/docs/paywalls#variables
+The appUserID passed to logIn is a constant string known at compile time. This is likely a programmer error. This ID is used to identify the current user. See https://docs.revenuecat.com/docs/user-ids for more information.
+There are no products registered in the RevenueCat dashboard for your offerings. If you don't want to use the offerings system, you can safely ignore this message. To configure offerings and their products, follow the instructions in https://rev.cat/how-to-configure-offerings.
+There is no singleton instance. Make sure you configure Purchases before trying to get the default instance. More info here: https://errors.rev.cat/configuring-sdk
+Timers must be scheduled from the main thread, or they may never fire. See the attribute on the declaration in NSTimer.h. See https://stackoverflow.com/questions/8304702/how-do-i-create-a-nstimer-on-a-background-thread for more info.
+To fix your Dashboard settings head over to https://branch.app.link/link-settings-page
+We require you to enter your password in order to verify that you are sure you want to permanently delete your account. If you have fogotten your password, [request a password reset email here.](https://brilliant.org/account/password/reset/?from_deact=true)
+XCTAssertNoDifference failed: An unexpected failure occurred. Please report the issue to https://github.com/pointfreeco/swift-custom-dump 
+You can cancel anytime in your App Store settings. View our [terms of use](https://brilliant.org/terms-of-use/) and [privacy policy](https://brilliant.org/privacy/) for more details.
+Your Branch key is not set in your Info.plist file. See https://dev.branch.io/getting-started/sdk-integration-guide/guide/ios/#configure-xcode-project for configuration instructions.
+http://
+http://example.invalid
+http://help.brilliant.org/en/articles/8507079-streak-charge-faq
+http://localhost:3030
+http://localhost:8969/stream
+https://
+https://%@
+https://%@/o/oauth2/revoke?token=%@
+https://%@/o/oauth2/v2/auth
+https://%@/oauth2/v3/userinfo?access_token=%@
+https://%@/token
+https://<yourapp>.app.link/NdJ6nFzRbK
+https://<yourapp>.app.link/NdJ6nFzRbK?bnc_validate=true
+https://accounts.google.com/o/oauth2/v2/auth
+https://api-adservices.apple.com/api/v1/
+https://api-diagnostics.revenuecat.com
+https://api-paywalls.revenuecat.com
+https://api-safetrack-eu.branch.io
+https://api-safetrack.branch.io
+https://api.eu.amplitude.com/
+https://api.lab.amplitude.com
+https://api.lab.eu.amplitude.com
+https://api.revenuecat.com
+https://api2.amplitude.com/
+https://api3-eu.branch.io
+https://api3.branch.io
+https://apps.apple.com/account/subscriptions
+https://bnc.lt
+https://brilliant.org/account/google/login/?process=connect
+https://brilliant.org/careers
+https://brilliant.org/payment_processor/cancel_trial
+https://brilliant.org/privacy_policy/
+https://brilliant.org/process/experiments
+https://brilliant.org/process/urlenc/
+https://brilliant.org/terms-of-use/
+https://cdn.branch.io
+https://d3qjle651ffvx1.cloudfront.net/brioche/chapter/geometry_fundamentals-Z0JbIp.png
+https://d3qjle651ffvx1.cloudfront.net/category-images/Foundational-Math-h8Jpg5.png
+https://ds055uzetaobb.cloudfront.net/brioche/chapter/puzzle-science-Te3zoj.png
+https://ds055uzetaobb.cloudfront.net/category-images/advanced-math-jZJZQD.png
+https://ds055uzetaobb.cloudfront.net/category-images/computer-science-9mKBqy.png
+https://ds055uzetaobb.cloudfront.net/category-images/data-analysis-FD1qKK.png
+https://ds055uzetaobb.cloudfront.net/category-images/foundational-math-lI90N2.png
+https://ds055uzetaobb.cloudfront.net/category-images/science-WrzOSf.png
+https://ds055uzetaobb.cloudfront.net/chapter/HTSW-eNR4r5.png
+https://example.com
+https://firebaseappcheck.googleapis.com/v1
+https://flag.lab.amplitude.com
+https://flag.lab.eu.amplitude.com
+https://help.branch.io/developers-hub/docs/ios-advanced-features#include-apples-attrackingmanager
+https://help.branch.io/developers-hub/docs/ios-basic-integration#1-configure-branch-dashboard
+https://help.branch.io/developers-hub/docs/ios-basic-integration#4-configure-infoplist
+https://help.brilliant.org
+https://help.brilliant.org/en/articles/9740253-why-was-my-course-updated
+https://in.brilliant.org
+https://in.brilliant.org/analytics
+https://itunes.apple.com/app/id
+https://itunes.apple.com/us/app/chrome/id535886823
+https://itunes.apple.com/us/app/firefox-web-browser/id989804926
+https://itunes.apple.com/us/app/opera-mini-web-browser/id363729560
+https://localhost/api/v3
+https://regionconfig.amplitude.com/
+https://regionconfig.eu.amplitude.com/
+https://rev.cat/how-to-configure-offerings. 
+https://staticxx.facebook.com/connect/xd_arbiter/
+https://swiftpackageindex.com/pointfreeco/swift-dependencies/main/documentation/dependencies/testing#Testing-gotchas
+https://www.googleapis.com/auth/userinfo.email
+https://www.googleapis.com/auth/userinfo.profile
+https://www.googleapis.com/oauth2/v4/token
+see: https://rev.cat/dnsBlocking for more info.
+t have both of those things, nobody, not even Brilliant staff members, will be able to help you! Instructions for reactivating are [here](http://help.brilliant.org/account-and-profile/how-do-i-reactivate-my-account).

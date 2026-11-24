@@ -1,0 +1,1350 @@
+0x101557ab0: clicked_streak_counter
+0x101557b70: clicked_whats_a_streak
+0x101557c40: clicked_streak_goal
+0x101557c80: viewed_share_streak_screen
+0x101557ca0: clicked_share_streak_screen_share_option
+0x101557cd0: clicked_share_streak_screen_close
+0x101557d00: share_streak_apple_messages_result
+0x101557d30: share_streak_fb_result
+0x101557d50: share_streak_activity_view_controller_result
+0x101557d80: share_streak_save_image_result
+0x101557da0: share_streak_x_result
+0x101557e20: clicked_nux_start_lesson
+0x1015581e0: viewed_nux_learning_path_overview
+0x1015582f0: displayed_nux_paywall_modal
+0x101558310: viewed_nux_slide
+0x1015584bd: nux
+0x101558570: https://brilliant.org/terms-of-use/
+0x1015585a0: https://brilliant.org/privacy_policy/
+0x101558600: https://brilliant.org/account/google/login/?process=connect
+0x101558680: streak_reminder_enabled
+0x1015586c0: streak_alert_enabled
+0x1015586e0: Alerts (warnings when your streak is about to expire)
+0x101558b70: streak-celebration_v3_071124
+0x101558b90: streak-charge_v3_071124
+0x101558bb0: streak-inlesson-v3-medium_071124
+0x101558c70: what-is-a-streak-dropdown_v1_071124
+0x101558fa6: experiments
+0x101558fd0: /api/v1/profile_card/streak-animation
+0x101559000: /api/v1/profile_card/viewed-streak-charge/
+0x101559200: can_increase_streak
+0x101559220: can_show_streak_animation
+0x101559240: current_streak_length
+0x1015592c0: num_available_streak_charges
+0x1015592e0: max_num_streak_charges
+0x101559300: streak_charge_endstate_display
+0x101559450: nux_recommendations
+0x101559470: ios@brilliant.org
+0x101559590: You’re on a streak!
+Can you reach day 3?
+0x1015595c0: People with a 3-day streak are **12x** more likely to complete a course.
+0x101559610: Streak activated!
+0x101559630: Solve just a few quick problems every day to grow your streak.
+0x101559710: You’re on a 3-day streak!
+0x101559770: Your streak is going strong. Next challenge — 5 days in a row!
+0x101559810: You’re on a 7-day streak!
+0x1015598d0: You’re on a 30-day streak!
+0x101559930: You’re on a 50-day streak!
+0x1015599c0: Your streak just keeps growing.
+0x101559a40: It’s only a 100-day long streak. Congrats!
+0x101559a70: Congrats on such a monumental streak!
+0x101559b10: Nice work on such a massive streak!
+0x101559b40: You’ve come so far—keep it up, streak superstar!
+0x101559b80: Your streak is truly impressive. Can you make it to a full year?
+0x101559bd0: You’ve been on a streak for an entire year—incredible!
+0x101559c10: Streak extended!
+0x101559c30: while(True): streak = streak + 1
+0x101559c60: Your streak is a monotonically increasing function.
+0x101559d60: In a world of variables, your streak is a constant.
+0x101559dea: firstStreak
+0x101559df6: newToStreak
+0x101559e10: Transition to Streaks
+0x101559e30: NonMile_Transition to Streak
+0x101559e4d: Streak Idle
+0x10155a2b0: streakCalendarDayOne
+0x10155a2d0: streakCalendarMilestone
+0x10155a310: lessonEndstatePostStreakCharge
+0x10155a4f0: streakCelebration
+0x10155a510: whatIsAStreakDropdown
+0x10155a526: streakCharge
+0x10155a533: streakInlesson
+0x10155aa90: KojiNUX_Topic_topic-math
+0x10155aad0: KojiNUX_Topic_topic-science
+0x10155ab30: KojiNUX_Topic_topic-computer-science
+0x10155aba0: KojiNUX_Topic_topic-data-science-analysis
+0x10155ac80: KojiNUX_HabitTime_Morning
+0x10155ad00: KojiNUX_HabitTime_QuickBreak
+0x10155ad70: KojiNUX_HabitTime_NightlyRitual
+0x10155add0: KojiNUX_HabitTime_AnotherTime
+0x10155ae20: KojiNUX_Math_arithmetic
+0x10155ae70: KojiNUX_Math_basic-algebra
+0x10155aee0: KojiNUX_Math_algebra
+0x10155af30: KojiNUX_Math_calculus
+0x10155b000: KojiNUX_Persona_Graph
+0x10155b040: KojiNUX_Persona_Target
+0x10155b080: KojiNUX_Persona_Journal
+0x10155b0c0: KojiNUX_Persona_Rocket
+0x10155b100: KojiNUX_Persona_Apple
+0x10155b120: KojiNUX_Persona_Unicorn
+0x10155b140: KojiNUX_DailyGoal_Clock-5
+0x10155b160: KojiNUX_DailyGoal_Clock-10
+0x10155b180: KojiNUX_DailyGoal_Clock-15
+0x10155b1a0: KojiNUX_DailyGoal_Clock-20
+0x10155b1c0: KojiNUX_Data_beginner
+0x10155b210: KojiNUX_Data_novice
+0x10155b280: KojiNUX_Data_intermediate
+0x10155b2d0: KojiNUX_Data_advanced
+0x10155b2f0: KojiNUX_CS_beginner
+0x10155b340: KojiNUX_CS_novice
+0x10155b390: KojiNUX_CS_intermediate
+0x10155b3d0: KojiNUX_CS_advanced
+0x10155b470: push_notifications_optin_nux
+0x10155b500: is_brilliant_square
+0x10155b520: brilliant_square_until
+0x10155b660: “Brilliant has taught me mathematical concepts that I previously struggled to understand. I now feel confident approaching both technical job interviews and real world problem solving situations.”
+
+– Jacob S.
+0x10155b740: “Brilliant! The premium subscription is absolutely worth it. I'm solving puzzles every free moment! A must-have for people looking for mental challenges.”
+
+– R.T.
+0x10155b860: um_ios_lol_provisional_user_2025_01
+0x10155ba20: um_ios_share_streak_2025_01
+0x10155bb50: experiment_state
+0x10155bd30: _TtC9Brilliant10BAnalytics
+0x10155be80: https://in.brilliant.org
+0x10155bf50: /Users/vagrant/git/Brilliant/Analytics/BAnalytics.swift
+0x10155bf90: Brilliant/BAnalytics.swift
+0x10155bfd0: user_saw_experiment_treatment
+0x10155c020: /Users/vagrant/git/Brilliant/Utils/Extensions/CodableExtensions.swift
+0x10155c1f0: /Users/vagrant/git/Brilliant/Utils/Extensions/JSONSerializationExtensions.swift
+0x10155c8a0: Brilliant/BAnalytics-liveValue.swift
+0x10155c8d0: /Users/vagrant/git/Brilliant/Analytics/BAnalytics-liveValue.swift
+0x10155c9a0: Brilliant/CookieClient.swift
+0x10155c9c0: /Users/vagrant/git/Brilliant/Networking/CookieClient.swift
+0x10155c9fb: cookieClient
+0x10155ca10: Brilliant/EventDebugView.swift
+0x10155ca30: /Users/vagrant/git/Brilliant/UI/Core/EventDebugView.swift
+0x10155cab0: /Users/vagrant/git/Brilliant/Utils/PropertyWrappers.swift
+0x10155caf0: https://brilliant.org/process/urlenc/
+0x10155cba0: Brilliant/IsBetaBuild.swift
+0x10155cbc0: /Users/vagrant/git/Brilliant/Dependencies/IsBetaBuild.swift
+0x10155cc10: Brilliant/AuthenticationClient.swift
+0x10155cc40: /Users/vagrant/git/Brilliant/Dependencies/AuthenticationClient.swift
+0x10155cf40: Brilliant/BrazeUtil.swift
+0x10155d010: Brilliant/BannerClient.swift
+0x10155d030: /Users/vagrant/git/Brilliant/Dependencies/BannerClient.swift
+0x10155d180: Brilliant/ContentMeteringBannerClient.swift
+0x10155d1b0: /Users/vagrant/git/Brilliant/Dependencies/ContentMeteringBannerClient.swift
+0x10155d310: /Users/vagrant/git/Brilliant/Networking/Networking.swift
+0x10155d350: Brilliant/ContentMeteringClient.swift
+0x10155d380: /Users/vagrant/git/Brilliant/Dependencies/ContentMeteringClient.swift
+0x10155d470: Brilliant/ExportDataClient.swift
+0x10155d4a0: /Users/vagrant/git/Brilliant/Dependencies/ExportDataClient.swift
+0x10155d5d0: Brilliant/HapticClient.swift
+0x10155d5f0: /Users/vagrant/git/Brilliant/Dependencies/HapticClient.swift
+0x10155d62d: hapticClient
+0x10155d640: Unimplemented: 'HapticClient.startup'
+0x10155d670: Unimplemented: 'HapticClient.playInLesson'
+0x10155d6a0: Unimplemented: 'HapticClient.play'
+0x10155d6d0: Brilliant/MoreTabClient.swift
+0x10155d6f0: /Users/vagrant/git/Brilliant/Dependencies/MoreTabClient.swift
+0x10155d9c0: Brilliant/NotificationPreferencesClient.swift
+0x10155d9f0: /Users/vagrant/git/Brilliant/Dependencies/NotificationPreferencesClient.swift
+0x10155dbd0: Brilliant/PaywallClient.swift
+0x10155dbf0: /Users/vagrant/git/Brilliant/Dependencies/PaywallClient.swift
+0x10155dc40: Unimplemented: 'PaywallClient.refreshSession'
+0x10155dc70: .refreshSession'
+0x10155de40: Refresh session: 
+0x10155de60: com.brilliant.monthly
+0x10155de80: com.brilliant.annual
+0x10155df30: Brilliant/Sleep.swift
+0x10155df50: /Users/vagrant/git/Brilliant/Dependencies/Sleep.swift
+0x10155e0d0: Brilliant/RevenueCatClient.swift
+0x10155e100: /Users/vagrant/git/Brilliant/Dependencies/RevenueCatClient.swift
+0x10155e2e0: Brilliant/ScreenshotClient.swift
+0x10155e310: /Users/vagrant/git/Brilliant/Dependencies/ScreenshotClient.swift
+0x10155e3c0: _TtC9Brilliant13SentrySession
+0x10155e400: Brilliant/SentrySpanClient.swift
+0x10155e430: /Users/vagrant/git/Brilliant/Dependencies/SentrySpanClient.swift
+0x10155e4a0: Brilliant/ServerManager.swift
+0x10155e4c0: /Users/vagrant/git/Brilliant/Dependencies/ServerManager.swift
+0x10155e540: Brilliant/SoundClient.swift
+0x10155e560: /Users/vagrant/git/Brilliant/Dependencies/SoundClient.swift
+0x10155e630: Brilliant/TabBarControllerClient.swift
+0x10155e660: /Users/vagrant/git/Brilliant/Dependencies/TabBarControllerClient.swift
+0x10155e730: Brilliant/UserDefaultsClient.swift
+0x10155e760: /Users/vagrant/git/Brilliant/Dependencies/UserDefaultsClient.swift
+0x10155e7b0: Unimplemented: 'UserDefaultsClient.setNilForKey'
+0x10155e7f0: Unimplemented: 'UserDefaultsClient.setDateForKey'
+0x10155e830: Unimplemented: 'UserDefaultsClient.dateForKey'
+0x10155e860: Unimplemented: 'UserDefaultsClient.setIntForKey'
+0x10155e8a0: Unimplemented: 'UserDefaultsClient.setBool'
+0x10155e8d0: Unimplemented: 'UserDefaultsClient.setStringArrayForKey'
+0x10155e930: Unimplemented: 'UserDefaultsClient.stringArrayForKey'
+0x10155e990: Unimplemented: 'UserDefaultsClient.setString'
+0x10155e9c0: Unimplemented: 'UserDefaultsClient.stringForKey'
+0x10155ea00: Unimplemented: 'UserDefaultsClient.setData'
+0x10155ea30: Unimplemented: 'UserDefaultsClient.dataForKey'
+0x10155ea60: [UserDefaultsClient]: 
+0x10155ea80: Brilliant/UserNotificationsClient.swift
+0x10155eab0: /Users/vagrant/git/Brilliant/Dependencies/UserNotificationsClient.swift
+0x10155ec70: /Users/vagrant/git/Brilliant/Networking/Push Notifications/PushNoteToken.swift
+0x10155ecc0: Brilliant/BrilliantApi.swift
+0x10155ed90: /Users/vagrant/git/Brilliant/Networking/BrilliantApi.swift
+0x10155edd0: brilliant_device_id
+0x10155ee30: canIncreaseStreak
+0x10155ee50: canShowStreakAnimation
+0x10155ee70: currentStreakLength
+0x10155ee90: historicLongestStreakDays
+0x10155eeb0: longestStreakDays
+0x10155eed0: maxNumStreakCharges
+0x10155eef0: numAvailableStreakCharges
+0x10155ef70: streakChargeEndstateDisplay
+0x10155f110: Brilliant/HttpHeaders.swift
+0x10155f130: /Users/vagrant/git/Brilliant/Networking/HttpHeaders.swift
+0x10155f2e0: _TtC9Brilliant7Network
+0x10155f4d0: enrollInLLPFromNUX(learningPathSlug:initialLevelNum:)
+0x10155f510: saveNuxAnswers(userChoices:)
+0x10155f560: createProvisionalUser()
+0x10155f950: _TtC9Brilliant28BrilliantInterceptorProvider
+0x10155fa40: nux_koji_reactions
+0x10155fa60: nux_non-wormhole_intro
+0x10155fa80: nux_apr_29_24-KojiNux
+0x10155fb70: _TtCE9BrilliantCSo9UIControlP33_76BA2330D3027F92147E3C106B7A589A23UIControlClosureWrapper
+0x10155fd20: _TtC9Brilliant17WebViewController
+0x10155fe70: CoFoBrilliant-Medium
+0x10155fe90: CoFoBrilliant-Bold
+0x10155feb0: CoFoBrilliant-Regular
+0x10155fef0: /Users/vagrant/git/Brilliant/UI/Core/Web/WebViewController.swift
+0x10155ffe0: /Users/vagrant/git/Brilliant/UI/Core/Web/WebViewNecromancer.swift
+0x1015600b0: Brilliant/WebViewController.swift
+0x101560180: Question about the Brilliant app
+0x1015601b0: <html><body><p>Hi Brilliant!<br><br></p><p><br><br>
+-------------------------------------------<br>
+Timestamp: 
+0x1015602b0:  webview load didFailProvisionalNavigation error: 
+0x101560bc0: _TtC9Brilliant38WebViewScriptMessageHandlerLeakAvoider
+0x101560c00: Brilliant.WebViewScriptMessageHandlerLeakAvoider
+0x101560c40: _TtC9Brilliant18BaseViewController
+0x101560d00: /Users/vagrant/git/Brilliant/UI/Core/NavigationCache.swift
+0x101560d60: _TtC9Brilliant20RatingViewController
+0x101560dd0: itms-apps://itunes.apple.com/us/app/brilliant.org-practice-solve/id913335252?ls=1&mt=8&action=write-review
+0x101560e40: <html><body><p>Hi Brilliant!<br><br></p><p><br><br>-------------------------------------------<br>
+0x101560f70: _TtC9Brilliant16TabBarController
+0x101560fe0: _experimentOverrides
+0x101560ff5: postNuxRoute
+0x101561020: hasRestoredSession
+0x1015610a0: Brilliant/TabBarController.swift
+0x1015610d0: /Users/vagrant/git/Brilliant/UI/Core/TabBarController.swift
+0x101561170: _TtC9Brilliant32CourseDirectoryHostingController
+0x1015611b0: Brilliant/ReducerExtensions.swift
+0x1015611e0: /Users/vagrant/git/Brilliant/Utils/TCA/ReducerExtensions.swift
+0x101561220: Brilliant/CourseDirectoryHostingController.swift
+0x101561260: /Users/vagrant/git/Brilliant/UI/Courses/CourseDirectory/CourseDirectoryHostingController.swift
+0x1015612c0: Brilliant/AmplitudeUtil.swift
+0x1015612e0: /Users/vagrant/git/Brilliant/Utils/AmplitudeUtil.swift
+0x101561350: Brilliant.CourseDirectoryHostingController
+0x1015613e0: Brilliant/CourseDirectoryNetworkClient.swift
+0x101561410: /Users/vagrant/git/Brilliant/UI/Courses/CourseDirectory/CourseDirectoryNetworkClient.swift
+0x1015615f0: Brilliant/CourseDirectoryScreen.swift
+0x101561620: /Users/vagrant/git/Brilliant/UI/Courses/CourseDirectory/CourseDirectoryScreen.swift
+0x101561680: Brilliant/ContentMeteringBannerView.swift
+0x1015616b0: /Users/vagrant/git/Brilliant/UI/SharedViews/ContentMeteringBannerView.swift
+0x101561700: Brilliant/LLPDirectoryView.swift
+0x101561730: /Users/vagrant/git/Brilliant/UI/Courses/CourseDirectory/LLPDirectoryView.swift
+0x1015617c0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Observation/ObservationStateRegistrar.swift
+0x101561920: Brilliant/CourseCardButtonStyle.swift
+0x101561950: /Users/vagrant/git/Brilliant/UI/Courses/CourseDirectory/CourseCardButtonStyle.swift
+0x101561a20: Brilliant/LLPDirectoryCourseButton.swift
+0x101561a50: /Users/vagrant/git/Brilliant/UI/Courses/CourseDirectory/LLPDirectoryCourseButton.swift
+0x101561af0: Brilliant/CourseInfoSectionView.swift
+0x101561b20: /Users/vagrant/git/Brilliant/UI/Courses/GameICP/CourseInfoSectionView.swift
+0x101561f70: Brilliant/GameICPToolTipView.swift
+0x101561fa0: /Users/vagrant/git/Brilliant/UI/Courses/GameICP/GameICPToolTipView.swift
+0x101561ff0: Brilliant/ICPNavBarView.swift
+0x101562010: /Users/vagrant/git/Brilliant/UI/Courses/GameICP/ICPNavBarView.swift
+0x101562060: _TtC9Brilliant25GameICPGameBoardViewModel
+0x1015622c0: Brilliant/GameICPGameBoardViewModel.swift
+0x1015622f0: /Users/vagrant/git/Brilliant/UI/Courses/GameICP/GameICPGameBoardViewModel.swift
+0x101562340: Brilliant/ContentMeteringButton.swift
+0x101562370: /Users/vagrant/git/Brilliant/UI/SharedViews/ContentMeteringButton.swift
+0x1015623e0: https://help.brilliant.org/en/articles/9740253-why-was-my-course-updated
+0x101562470: Brilliant.GameICPGameBoardViewModel
+0x1015624c0: _TtC9Brilliant24GameICPHostingController
+0x101562501: launchedFromNUX
+0x101562520: didCompleteNUXLOLLesson
+0x101562580: Brilliant/GameICPHostingController.swift
+0x1015625b0: /Users/vagrant/git/Brilliant/UI/Courses/GameICP/GameICPHostingController.swift
+0x101562600: Brilliant/GameICPScreen.swift
+0x101562620: /Users/vagrant/git/Brilliant/UI/Courses/GameICP/GameICPScreen.swift
+0x101562700: Brilliant.GameICPHostingController
+0x1015628d0: _TtC9Brilliant20ICPNodeRiveViewModel
+0x1015629c0: Brilliant/GameICPGameBoardView.swift
+0x1015629f0: /Users/vagrant/git/Brilliant/UI/Courses/GameICP/GameICPGameBoardView.swift
+0x101562ad0: Brilliant/ButtonStyles.swift
+0x101562af0: /Users/vagrant/git/Brilliant/Utils/ButtonStyles.swift
+0x101562bb0: _TtC9Brilliant16GameICPViewModel
+0x101562c40: Brilliant/GameICPViewModel.swift
+0x101562c70: /Users/vagrant/git/Brilliant/UI/Courses/GameICP/GameICPViewModel.swift
+0x101562ce0: Brilliant.GameICPViewModel
+0x101562d00: _TtC9Brilliant15ICPRowViewModel
+0x101562e40: _TtCV9Brilliant33VerticalSnappingCollectionWrapper11Coordinator
+0x101562fa0: _TtC9Brilliant22VerticalSnappingLayout
+0x101563150: Brilliant.Coordinator
+0x1015631c0: Brilliant/ICPTooltipView.swift
+0x1015631e0: /Users/vagrant/git/Brilliant/UI/Courses/Individual Course Page/ICPCollectionView/ICPTooltipView.swift
+0x101563dd0: _TtC9Brilliant16ICPRiveViewModel
+0x101563ea0: Brilliant/ICPContentRowView.swift
+0x101563ed0: Brilliant.ICPRiveViewModel
+0x1015642d0: Brilliant/ICPClient.swift
+0x1015642f0: /Users/vagrant/git/Brilliant/UI/Courses/Individual Course Page/ICPClient.swift
+0x101564360: Brilliant/ICPFeature.swift
+0x101564380: /Users/vagrant/git/Brilliant/UI/Courses/Individual Course Page/ICPFeature.swift
+0x1015643d0: Brilliant/HomeClient.swift
+0x1015643f0: /Users/vagrant/git/Brilliant/UI/Home/HomeClient.swift
+0x101564480: _TtC9Brilliant20ICPHostingController
+0x1015644b0: Brilliant/ICPRestartSheet.swift
+0x1015644d0: /Users/vagrant/git/Brilliant/UI/Courses/Individual Course Page/ICPRestartSheet.swift
+0x101564530: Brilliant/HomeStreakDetailSheet.swift
+0x101564560: /Users/vagrant/git/Brilliant/UI/Home/HomeStreakDetailSheet.swift
+0x1015646a0: Brilliant/ContentAccess.swift
+0x1015646c0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/Models/ContentAccess.swift
+0x101564880: Brilliant/EndstateAppStoreReviewHelper.swift
+0x1015648b0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstateAppStoreReviewHelper.swift
+0x101564930: _TtC9Brilliant38EndstateChapterCompleteScreenViewModel
+0x1015649f1: provisionalUser
+0x101564aa0: Brilliant/EndstateChapterCompleteScreen.swift
+0x101564ad0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstateChapterCompleteScreen.swift
+0x101564cc0: Brilliant/EndstatePaywallWrapperView.swift
+0x101564cf0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstatePaywallWrapperView.swift
+0x101564d80: Brilliant/ComparisonGridView.swift
+0x101564db0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/ComparisonGridView.swift
+0x101564e20: Unlock the full Brilliant experience with 
+0x101564e70: Brilliant/EndstatePremiumNudgeMeteringScreen.swift
+0x101564eb0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstatePremiumNudgeMeteringScreen.swift
+0x101564f70: Brilliant/GamefeelEndstateAppReviewScreen.swift
+0x101564fa0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelEndstateAppReviewScreen.swift
+0x101565020: Enjoying Brilliant?
+0x101565080: _TtC9Brilliant31GamefeelEndstateStreakViewModel
+0x1015650be: streakStats
+0x101565180: _displayedStreakCount
+0x1015651a0: _showStreakCount
+0x101565220: whatsAStreakText
+0x101565290: firstStreakMessage
+0x1015652b0: _TtC9Brilliant16EndstateBlorbRVM
+0x1015652e0: Brilliant/GamefeelEndstateStreakViewModel.swift
+0x101565310: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelEndstateStreakViewModel.swift
+0x101565390: What's a streak?
+0x1015653b0: You started a streak!
+0x1015653d0: Brilliant.EndstateBlorbRVM
+0x1015653f0: whats_a_streak_screen_three
+0x101565410: whats_a_streak_screen_two
+0x101565430: whats_a_streak_screen_one
+0x101565450: People who reach a 3-day streak are **12x** more likely to complete a course.
+0x1015654a0: Your streak restarts the next day you solve three problems!
+0x1015654e0: Miss a day and your streak resets to 0.
+0x101565510: A streak counts how many days you've practiced in a row.
+0x101565550: User's First Streak
+0x101565570: _TtC9Brilliant37GamefeelLeagueEndstateScreenViewModel
+0x1015655a6: _showLeaguesNUX
+0x101565630: Brilliant/LessonEndstateLeaguesNuxView.swift
+0x101565660: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/Leagues/LessonEndstateLeaguesNuxView.swift
+0x101565740: Brilliant/GamefeelLeagueLeaderboardView.swift
+0x101565770: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelLeagueLeaderboardView.swift
+0x101565810: _TtC9Brilliant34GamefeelLeagueLeaderboardViewModel
+0x1015658f0: _TtC9Brilliant31LessonCompleteGameFeelViewModel
+0x101565a50: _TtC9Brilliant41LessonEndstateAnimatedGameFeelXPViewModel
+0x101565a98: _hapticClient
+0x101565b60: Brilliant/LessonEndstateAnimatedGameFeelXPViewModel.swift
+0x101565ba0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/LessonEndstateAnimatedGameFeelXPViewModel.swift
+0x101565c20: _TtC9Brilliant18StarBurstViewModel
+0x101565c60: Brilliant/VideoAdView.swift
+0x101565c80: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/VideoAdView.swift
+0x101565e60: Brilliant/ShareFeature.swift
+0x101565e80: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/ShareFeature/ShareFeature.swift
+0x101565f20: Brilliant/ShareFeatureClient.swift
+0x101565f50: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/ShareFeature/ShareFeatureClient.swift
+0x1015662a0: _TtC9Brilliant22ShareHostingController
+0x1015662d0: Brilliant1
+0x1015662e0: Brilliant/ShareHostingController.swift
+0x101566310: Brilliant.ShareHostingController
+0x1015663e0: Join me at brilliant.org to get smarter with interactive games in math, science, coding & more.
+0x1015665b0: Share your streak
+0x1015665d0: Brilliant/DailyHabitScreen.swift
+0x101566600: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/DailyHabitScreen.swift
+0x101566660: streak-commit-blorb-NOMETER
+0x1015666c0: Setting a streak goal helps you stay consistent.
+0x101566720: streak_goal_length
+0x101566760: Brilliant/EndstatePushOptInScreen.swift
+0x101566790: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/EndstatePushOptInScreen.swift
+0x1015669c0: streak_charge_awarded
+0x101566a20: _TtC9Brilliant41LessonEndstateStreakChargeScreenViewModel
+0x101566a60: _showStreakChargeFAQWebView
+0x101566a80: Brilliant/LessonEndstateStreakChargeScreen.swift
+0x101566ac0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/LessonEndstateStreakChargeScreen.swift
+0x101566b30: You earned 1 Streak Charge!
+0x101566b50: You filled your Streak Charges!
+0x101566b70: Woo! A Streak Charge!
+0x101566b90: You got a Streak Charge!
+0x101566bb0: http://help.brilliant.org/en/articles/8507079-streak-charge-faq
+0x101566bf0: With a Streak Charge, you can miss a day of learning without losing your streak. 
+0x101566c90: What are Streak Charges?
+0x101566cb0: Brilliant/LessonCompleteGameFeelView.swift
+0x101566ce0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/LessonCompleteGameFeelView.swift
+0x101566d50: Brilliant/GamefeelLeagueEndstateScreen.swift
+0x101566d80: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelLeagueEndstateScreen.swift
+0x101566e00: Brilliant/GamefeelEndstateStreakScreen.swift
+0x101566e30: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/GamefeelEndstateStreakScreen.swift
+0x101566eb0: Brilliant/EndstatePremiumNudgeComparisonScreen.swift
+0x101566ef0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/EndstatePremiumNudgeComparisonScreen.swift
+0x101566f70: _TtC9Brilliant23LessonEndStateViewModel
+0x101566f98: _userDefaults
+0x101567036: streak
+0x101567130: Brilliant/LessonEndStateViewModel.swift
+0x101567160: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/LessonEndStateViewModel.swift
+0x1015671f0: loginPushOptInPresentedTimestampKey
+0x101567220: Brilliant/StreakGoalScreen.swift
+0x101567250: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/StreakGoalScreen.swift
+0x1015672b0: Streak Commit- NO METER
+0x1015672d0: _TtC9Brilliant22LessonLoadingViewModel
+0x1015673a0: _TtC9Brilliant25NUXLessonLoadingViewModel
+0x101567470: _TtC9Brilliant29LessonContainerViewController
+0x10156757e: nuxLoadingView
+0x1015675d0: Brilliant/LessonContainerViewController.swift
+0x101567600: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/LessonContainerViewController.swift
+0x101567660: Brilliant/NUXLessonLoadingView.swift
+0x101567690: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonLoading/NUXLessonLoadingView.swift
+0x101567780: lessonContainer_cookie_error
+0x1015677a0: Brilliant/LessonLoadingView.swift
+0x1015677d0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonLoading/LessonLoadingView.swift
+0x101567880: streakAnimationFired
+0x101567970: Brilliant.LessonContainerViewController
+0x101567a20: _TtC9Brilliant6Course
+0x101567ae0: _TtC9Brilliant7Haptics
+0x101567b01: _hapticEnabled
+0x101567b10: Brilliant/Haptics.swift
+0x101567b30: /Users/vagrant/git/Brilliant/UI/Haptics/Haptics.swift
+0x101567bb0: _TtC9Brilliant13HapticsEngine
+0x101567bd6: hapticEngine
+0x101567bf0: Haptic engine is not available.
+0x101567c10: /Users/vagrant/git/Brilliant/UI/Haptics/HapticsEngine.swift
+0x101567c50: Haptic Engine Creation Error: 
+0x101567c70: Brilliant/HomeFeatureV2.swift
+0x101567c90: /Users/vagrant/git/Brilliant/UI/Home/Gameboard Preview/HomeFeatureV2.swift
+0x101567ce0: Brilliant/SaleBanner.swift
+0x101567d00: /Users/vagrant/git/Brilliant/UI/Promo/SaleBanner.swift
+0x101567d60: completed_nux_lol_lesson
+0x101567e20: _TtC9Brilliant23HomeHostingControllerV2
+0x101567e50: Brilliant/HomeHostingControllerV2.swift
+0x101567e80: Brilliant.HomeHostingControllerV2
+0x101567eb0: _TtCV9Brilliant11PageControl11Coordinator
+0x101567ee0: Brilliant/HomeV2GameboardCard.swift
+0x101567f10: /Users/vagrant/git/Brilliant/UI/Home/Gameboard Preview/HomeV2GameboardCard.swift
+0x101567fb0: Brilliant/HomeFeatureV3.swift
+0x101567fd0: /Users/vagrant/git/Brilliant/UI/Home/HomeV3/HomeFeatureV3.swift
+0x101568070: _TtC9Brilliant23HomeHostingControllerV3
+0x1015680a0: Brilliant/HomeHostingControllerV3.swift
+0x1015680d0: Brilliant.HomeHostingControllerV3
+0x101568150: _TtCV9Brilliant13PageControlV311Coordinator
+0x101568200: HomeStreakSheetShareIcon
+0x101568220: home_streak_detail_sheet
+0x101568260: Brilliant/HomeWelcomeFeature.swift
+0x101568290: /Users/vagrant/git/Brilliant/UI/Home/HomeWelcomeFeature.swift
+0x1015682f0: Brilliant/LLPNuxRecommendationsScreen.swift
+0x101568320: /Users/vagrant/git/Brilliant/UI/LLP/NUX/LLPNuxRecommendationsScreen.swift
+0x101568370: Brilliant/ServerPicker.swift
+0x101568390: /Users/vagrant/git/Brilliant/UI/NUX/UI/ServerPicker.swift
+0x1015683d0: Brilliant/FeatureFlagsScreen.swift
+0x101568400: /Users/vagrant/git/Brilliant/UI/More/TCA/FeatureFlagsScreen.swift
+0x101568450: Brilliant/PremiumAccountScreen.swift
+0x101568480: /Users/vagrant/git/Brilliant/UI/More/TCA/PremiumAccountScreen.swift
+0x1015684d0: Brilliant/StaffSettingsScreen.swift
+0x101568500: /Users/vagrant/git/Brilliant/UI/More/TCA/StaffSettingsScreen.swift
+0x101568570: Streak extended! Nice work.
+0x101568590: Sharpen your skills in 3 mins with a quick practice session
+0x1015685d0:  your streak in 3 mins with a quick practice session
+0x101568610: _TtC9Brilliant26LaunchScreenViewController
+0x101568650: Brilliant/ForceUpgradeView.swift
+0x101568680: /Users/vagrant/git/Brilliant/UI/SharedViews/ForceUpgradeView.swift
+0x1015686d0: _TtC9Brilliant28LeaderboardHostingController
+0x101568700: Brilliant/LeaderboardHostingController.swift
+0x101568730: Brilliant.LeaderboardHostingController
+0x1015688f0: Brilliant/LeaderboardIntroView.swift
+0x101568920: /Users/vagrant/git/Brilliant/UI/Leagues/Leaderboard Tab/LeaderboardIntroView.swift
+0x101568980: Brilliant/LeaderboardTabView.swift
+0x1015689b0: /Users/vagrant/git/Brilliant/UI/Leagues/Leaderboard Tab/LeaderboardTabView.swift
+0x101568a10: Brilliant/LeaderboardWeekEndstateView.swift
+0x101568a40: /Users/vagrant/git/Brilliant/UI/Leagues/Leaderboard Tab/LeaderboardWeekEndstateView.swift
+0x101568aa0: _TtC9Brilliant20LeaderboardViewModel
+0x101568bc0: Brilliant/LLPNuxDetailsScreen.swift
+0x101568bf0: /Users/vagrant/git/Brilliant/UI/LLP/NUX/LLPNuxDetailsScreen.swift
+0x101568c40: Brilliant/LLPClient.swift
+0x101568c60: /Users/vagrant/git/Brilliant/UI/LLP/LLPClient.swift
+0x101568d00: Brilliant/LLPNuxDetailsNewCardView.swift
+0x101568d30: /Users/vagrant/git/Brilliant/UI/LLP/NUX/LLPNuxDetailsNewCardView.swift
+0x101568f40: _TtC9Brilliant28ForgotPasswordViewController
+0x101568f90: Brilliant/NotificationsScreen.swift
+0x101568fc0: /Users/vagrant/git/Brilliant/UI/More/TCA/Notifications/NotificationsScreen.swift
+0x101569120: Brilliant/AccountSettingsScreen.swift
+0x101569150: /Users/vagrant/git/Brilliant/UI/More/TCA/AccountSettingsScreen.swift
+0x1015691e0: Brilliant/ChangePasswordScreen.swift
+0x101569210: /Users/vagrant/git/Brilliant/UI/More/TCA/ChangePasswordScreen.swift
+0x101569260: Brilliant/ChangeNameView.swift
+0x101569280: /Users/vagrant/git/Brilliant/UI/More/TCA/ChangeNameView.swift
+0x1015692c0: Brilliant/ChangeAgeView.swift
+0x1015692e0: /Users/vagrant/git/Brilliant/UI/More/TCA/ChangeAgeView.swift
+0x101569320: Brilliant/EmailAddressesScreen.swift
+0x101569350: /Users/vagrant/git/Brilliant/UI/More/TCA/EmailAddressesScreen.swift
+0x1015693a0: Brilliant/LoginMethodsScreen.swift
+0x1015693d0: /Users/vagrant/git/Brilliant/UI/More/TCA/LoginMethodsScreen.swift
+0x101569420: Brilliant/DeactivateAccountScreen.swift
+0x101569450: /Users/vagrant/git/Brilliant/UI/More/TCA/DeactivateAccountScreen.swift
+0x1015694a0: Brilliant/ExportDataScreen.swift
+0x1015694d0: /Users/vagrant/git/Brilliant/UI/More/TCA/ExportDataScreen.swift
+0x101569510: Brilliant/EmailAddressClient.swift
+0x101569540: /Users/vagrant/git/Brilliant/UI/More/TCA/EmailAddressClient.swift
+0x1015695d0: Start exporting your data regarding your usage of Brilliant.
+0x101569790: You have already changed your age once. You can send an email to [support@brilliant.org](mailto:support@brilliant.org) if you'd like to change it again.
+0x1015699b0: When you change your password, you will be logged out of all other devices and browser sessions.
+0x101569a20: Let us know why you are leaving, to help us improve Brilliant for future generations
+0x101569d80: We require you to enter your password in order to verify that you are sure you want to permanently delete your account. If you have fogotten your password, [request a password reset email here.](https://brilliant.org/account/password/reset/?from_deact=true)
+0x101569ff0: Brilliant/LegalScreen.swift
+0x10156a010: /Users/vagrant/git/Brilliant/UI/More/TCA/LegalScreen.swift
+0x10156a170: Please configure your email in your device Settings or reach out to support@brilliant.org directly.
+0x10156a1e0: _TtCV9Brilliant8MailView11Coordinator
+0x10156a210: Feedback about the Brilliant app
+0x10156a260: Brilliant/MoreTabView.swift
+0x10156a280: /Users/vagrant/git/Brilliant/UI/More/TCA/MoreTabView.swift
+0x10156a320: Other issue with the Brilliant app
+0x10156a3d0: settings_haptics
+0x10156a430: https://help.brilliant.org
+0x10156a470: There was a problem when attempting to restore your suscription. If you think this is a mistake, please contact us at support@brilliant.org for further help.
+0x10156a550: Explore Brilliant library
+0x10156a630: + interactive math, science, and tech courses. Brilliant is always growing and improving — we release new courses and chapters monthly.
+0x10156a7c0: https://brilliant.org/payment_processor/cancel_trial
+0x10156a910: Debug Haptics+SFX
+0x10156aa20: _TtC9Brilliant24MoreTabHostingController
+0x10156aa50: Brilliant/MoreTabHostingController.swift
+0x10156aa80: Brilliant.MoreTabHostingController
+0x10156aab0: Brilliant/NUXClient.swift
+0x10156aad0: /Users/vagrant/git/Brilliant/UI/NUX/Dependencies/NUXClient.swift
+0x10156ab15: nuxClient
+0x10156ab20: Brilliant/LoginScreen.swift
+0x10156ab40: /Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/Signup and Login/LoginScreen.swift
+0x10156ac00: Brilliant/SignUpEmailScreen.swift
+0x10156ac30: /Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/Signup and Login/SignUpEmailScreen.swift
+0x10156ac90: @blackhole.brilliant.org
+0x10156acd0: By tapping 'Sign up', I agree to Brilliant's [Terms](https://brilliant.org/terms-of-use/) and [Privacy Policy](https://brilliant.org/privacy/)
+0x10156ad60: Brilliant/SignUpScreen.swift
+0x10156ad80: /Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/Signup and Login/SignUpScreen.swift
+0x10156af30: Brilliant/SignUpSocialScreen.swift
+0x10156af60: /Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/Signup and Login/SignUpSocialScreen.swift
+0x10156b170: _TtC9Brilliant26NuXKojiReactsRiveViewModel
+0x10156b1e0: Brilliant.NuXKojiReactsRiveViewModel
+0x10156b270: nux greenNode_Koji
+0x10156b290: Brilliant/PushNotificationScreen.swift
+0x10156b2c0: /Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/PushNotificationScreen.swift
+0x10156b310: Brilliant/UrlRouter.swift
+0x10156b330: /Users/vagrant/git/Brilliant/Utils/UrlRouter.swift
+0x10156b3d0: Brilliant/TryLolView.swift
+0x10156b3f0: /Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/TryLolView.swift
+0x10156b550: KojiNUXInterestEarth
+0x10156b5a0: KojiNUXInterestRubixCube
+0x10156b5e0: KojiNUXInterestPencil
+0x10156b600: KojiNUXInterestLooking
+0x10156b690: KojiNUXInterestComputer
+0x10156b760: KojiNUXInterestMagnifyingGlass
+0x10156b7a0: Millions of people use Brilliant to reach their learning goals. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156b840: Millions of people use Brilliant to hone their problem-solving skills. You’ll feel right at home in our community of critical thinkers and knowledge seekers.
+0x10156b8e0: Millions of people use Brilliant to brush up on the basics. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156b980: Millions of people use Brilliant to stay on top of cutting-edge topics. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156ba20: Millions of people use Brilliant to supercharge their skill sets. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156bac0: Millions of students use Brilliant to reach their goals. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156bb50: Millions of students use Brilliant to hone their problem-solving skills. You’ll feel right at home in our community of critical thinkers and knowledge seekers.
+0x10156bc00: Millions of students use Brilliant to strengthen their understanding of core concepts. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156bcb0: Millions of students use Brilliant to feed their curiosity and explore cutting-edge concepts. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156bd70: Millions of students use Brilliant to master concepts and build real knowledge. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156be20: Millions of professionals use Brilliant to reach their goals. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156bec0: Millions of professionals use Brilliant to hone their problem-solving skills. You’ll feel right at home in our community of critical thinkers and knowledge seekers.
+0x10156bf70: Millions of professionals use Brilliant to refresh their understanding of core concepts. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156c020: Millions of professionals use Brilliant to stay on top of cutting-edge topics. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156c0d0: Millions of professionals use Brilliant to supercharge their skill sets. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156c170: Parents around the world use Brilliant to help their children succeed academically. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156c250: Parents around the world use Brilliant to give their children an edge. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156c320: Parents around the world use Brilliant to help their children hone their problem-solving skills. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156c410: Parents around the world use Brilliant to help their children reinforce their understanding of core concepts. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156c510: Parents around the world use Brilliant to help their children explore cutting-edge topics. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156c5f0: Parents around the world use Brilliant to help their children build knowledge and become better thinkers. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156c6e0: Millions of lifelong learners use Brilliant to reach their goals. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156c780: Millions of lifelong learners use Brilliant to hone their problem-solving skills. You’ll feel right at home in our community of critical thinkers and knowledge seekers.
+0x10156c830: Millions of lifelong learners use Brilliant to refresh their understanding of core concepts. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156c8f0: Millions of lifelong learners use Brilliant to stay on top of cutting-edge topics. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156c9a0: Millions of lifelong learners use Brilliant to supercharge their skill sets. You’ll feel right at home in our community of problem solvers and knowledge seekers.
+0x10156ca50: Teachers around the world use Brilliant to help their students succeed. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156cb20: Teachers around the world use Brilliant to give their students an edge. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156cbf0: Teachers around the world use Brilliant to help their students hone their problem-solving skills. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156cce0: Teachers around the world use Brilliant to help their students brush up on the basics. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156cdc0: Teachers around the world use Brilliant to help their students explore cutting-edge topics. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156ceb0: Teachers around the world use Brilliant to help their students build knowledge and become better thinkers. Our interactive, narrative-driven courses cultivate natural curiosity and guide learners to mastery through intuition, not formulas.
+0x10156d020: Learning a little each day is one of the most important things you can do. Brilliant keeps you on track—with lessons, puzzles, and daily motivation designed for you.
+0x10156d0d0: Brilliant helps elevate STEM learning in your classroom every day—with lessons, puzzles, and daily motivation designed to engage.
+0x10156d160: Brilliant helps your child to succeed every day—with lessons, puzzles, and daily motivation designed to engage.
+0x10156d1e0: Learning a little each day is one of the most important things you can do to stay sharp. Brilliant keeps you on track—with lessons, puzzles, and daily motivation designed for you.
+0x10156d2a0: Learning a little each day is one of the most important things you can do to reach your professional goals. Brilliant keeps you on track—with lessons, puzzles, and daily motivation designed for you.
+0x10156d370: Learning a little each day is one of the most important things you can do to reach your academic goals. Brilliant keeps you on track—with lessons, puzzles, and daily motivation designed for you.
+0x10156d630: "Brilliant is, well, brilliant! Our kids are engaged in critical thinking and complex problem solving but just feel like they’re having fun!"
+
+— Mark
+0x10156d6d0: "Through its engaging and well-structured courses, Brilliant has taught me mathematical concepts that I previously struggled to understand. I now feel confident approaching both technical job interviews and real world problem-solving situations."
+
+— Jacob S.
+0x10156d7e0: "Brilliant is absolutely a good choice if you want to learn or re-learn anything objective (math, science, etc.). The lessons are more like puzzles.... If school math looked like this, nobody would think ‘math is hard.’"
+
+— Joel M.
+0x10156e150: Brilliant/LoggedOut.swift
+0x10156e170: /Users/vagrant/git/Brilliant/UI/NUX/UI/LoggedOut.swift
+0x10156e1b0: Brilliant/NuxScreen.swift
+0x10156e1d0: /Users/vagrant/git/Brilliant/UI/NUX/UI/NuxScreen.swift
+0x10156e210: _TtC9Brilliant20NuxHostingController
+0x10156e260: Brilliant/NuxHostingController.swift
+0x10156e290: /Users/vagrant/git/Brilliant/UI/NUX/UI/NuxHostingController.swift
+0x10156e2e0: Brilliant/StoryboardIdentifiable.swift
+0x10156e370: Brilliant.NuxHostingController
+0x10156e3c0: Brilliant/NuxQuestionView.swift
+0x10156e3e0: /Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/NuxQuestionView.swift
+0x10156e450: Brilliant/NuxTransitionView.swift
+0x10156e480: /Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/NuxTransitionView.swift
+0x10156e4f0: Brilliant’s interactive lessons start at your level and help you advance. Interactive learning has been shown to be 6x more effective than watching lecture videos.
+0x10156e5c0: Brilliant’s interactive lessons start at your child’s level and help them advance. Interactive learning has been shown to be 6x more effective than watching lecture videos.
+0x10156e680: Brilliant’s interactive lessons start at each student’s level and help them advance. Interactive learning has been shown to be 6x more effective than watching lecture videos.
+0x10156e760: Brilliant/NuxIntroView.swift
+0x10156e780: /Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/NuxIntroView.swift
+0x10156e7c0: Brilliant/NuxFirstSlideView.swift
+0x10156e7f0: /Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/NuxFirstSlideView.swift
+0x10156e840: Brilliant/NuxScreenFeature.swift
+0x10156e870: /Users/vagrant/git/Brilliant/UI/NUX/UI/NuxScreenFeature.swift
+0x10156e8c0: Could not fetch experiments.
+0x10156e900: _TtC9Brilliant22PaywallCourseListLabel
+0x10156e960: _TtC9Brilliant18PaywallCoursesList
+0x10156eb10: _TtC9Brilliant12AnnualButton
+0x10156ecc0: Brilliant/AnnualButton.swift
+0x10156ece0: /Users/vagrant/git/Brilliant/UI/Paywall/PaywallNative/PaywallMatureRedesign/AnnualButton.swift
+0x10156ed40: _TtC9Brilliant20HeaderBackgroundView
+0x10156ed80: _TtC9Brilliant13MonthlyButton
+0x10156edd0: _TtC9Brilliant30PaywallViewControllerMatureNew
+0x10156f540: T@"_TtC9Brilliant12AnnualButton",N,W,VannualBackButton
+0x10156f580: T@"_TtC9Brilliant13MonthlyButton",N,W,VmonthlyBackButton
+0x10156fb90: Brilliant makes it easy to level up fast with fun, bite-sized lessons.
+0x10156fdf0:  (1 year). Your Brilliant Premium subscription will automatically renew at the same price within 24 hours before the end of your current subscription period. You can cancel anytime in your App Store settings. View our terms of use and privacy policy for more details.
+0x101570040: Brilliant/PaywallViewControllerMatureNew.swift
+0x101570070: /Users/vagrant/git/Brilliant/UI/Paywall/PaywallNative/PaywallMatureRedesign/PaywallViewControllerMatureNew.swift
+0x1015704d0: _TtC9Brilliant20PaywallMatureWrapper
+0x101570520: Brilliant/PaywallMatureWrapper.swift
+0x101570550: /Users/vagrant/git/Brilliant/UI/Paywall/PaywallNative/PaywallMatureWrapper.swift
+0x1015705b0: _TtC9Brilliant19TrialPaywallWrapper
+0x101570600: Brilliant/TrialPaywallWrapper.swift
+0x101570630: /Users/vagrant/git/Brilliant/UI/Paywall/PaywallNative/TrialPaywallWrapper.swift
+0x101570680: _TtC9Brilliant29TrialPaywallHostingController
+0x1015706b0: Brilliant/TrialPaywallHostingController.swift
+0x1015706e0: Brilliant.TrialPaywallHostingController
+0x101570710: _TtC9Brilliant30TrialPaywallHostingController2
+0x101570740: Brilliant/TrialPaywallHostingController2.swift
+0x101570770: Brilliant.TrialPaywallHostingController2
+0x1015707e0: Brilliant/TrialPaywallScreen.swift
+0x101570810: /Users/vagrant/git/Brilliant/UI/Paywall/RevenueCat/Trial Paywall/TrialPaywallScreen.swift
+0x1015708b0: Brilliant/TrialPaywallLearningPathView.swift
+0x1015708e0: /Users/vagrant/git/Brilliant/UI/Paywall/RevenueCat/Trial Paywall/TrialPaywallLearningPathView.swift
+0x101570950: Brilliant/TrialPaywallLevelUpView.swift
+0x101570980: /Users/vagrant/git/Brilliant/UI/Paywall/RevenueCat/Trial Paywall/TrialPaywallLevelUpView.swift
+0x101570a20: There was a problem when validating your purchase. Please contact us at support@brilliant.org and we will help resolve this issue promptly.
+0x101570ad0: clicked_b2_free_trial_nux
+0x1015713b0: Brilliant/TrialPaywallScreen2.swift
+0x1015713e0: /Users/vagrant/git/Brilliant/UI/Paywall/RevenueCat/Trial Paywall/TrialPaywallScreen2.swift
+0x101573050: experimentOverrides.json
+0x101573090: Brilliant/ExperimentsOverrideView.swift
+0x1015730c0: /Users/vagrant/git/Brilliant/UI/SharedViews/ExperimentsOverrideView.swift
+0x101573110: Local Experiment Overrides
+0x101573130: **Note**: These overrides are local only. They will not work with experiments that rely on the backend also experimenting conditional logic. **Some of these might require an app restart to take effect**.
+0x101573240: itms-apps://itunes.apple.com/us/app/brilliant.org-practice-solve/id913335252?ls=1&mt=8
+0x1015732c0: This version of Brilliant is too old. Please update now.
+0x101573360: _TtCV9Brilliant17TouchLocatingView19TouchLocatingUIView
+0x1015733c0: _TtC9Brilliant11SoundEngine
+0x1015733f0: AUDIO: Failed to set audio session category: 
+0x101573420: /Users/vagrant/git/Brilliant/UI/Sounds/SoundEngine.swift
+0x101573460: Brilliant/SoundEngine.swift
+0x1015734c0: Failed to deactivate audio session: 
+0x1015734f0: _TtC9Brilliant6Sounds
+0x101573510: _TtC9Brilliant23TmpSoundsHapticsDebugVC
+0x101573550: === SYSTEM HAPTICS ===
+0x1015735e0: Brilliant/TmpSoundsHapticsDebugVC.swift
+0x101573610: /Users/vagrant/git/Brilliant/UI/Sounds/TmpSoundsHapticsDebugVC.swift
+0x101573e70: _TtC9Brilliant21AppleSignInController
+0x101574050: _TtC9Brilliant24FacebookSignInController
+0x1015740a0: _TtC9Brilliant22GoogleSignInController
+0x101574120: _TtC9Brilliant25ServerPickerTableViewCell
+0x101574150: _TtC9Brilliant26ServerPickerViewController
+0x10157425d: Brilliant2
+0x101574290: Brilliant.ServerPickerViewController
+0x1015742e0: Brilliant/ServerPickerViewController.swift
+0x101574570: alertEnjoyingBrilliantMsg
+0x101574590: alertEnjoyingBrilliantTitle
+0x1015745d0: solveThreeProblemsToStartAStreak
+0x101574680: Brilliant
+0x1015748b0: _TtC9Brilliant30InappMessagesHostingController
+0x1015748e0: Brilliant/InAppMessageView.swift
+0x101574910: /Users/vagrant/git/Brilliant/Utils/InappMessages/IAM/InAppMessageView.swift
+0x101574960: Brilliant/InappMessagesHostingController.swift
+0x101574990: Brilliant.InappMessagesHostingController
+0x101574a00: _TtC9Brilliant31LoginPushOptInHostingController
+0x101574a60: Brilliant/LoginPushOptInHostingController.swift
+0x101574a90: /Users/vagrant/git/Brilliant/Utils/InappMessages/LoginPushOptIn/LoginPushOptInHostingController.swift
+0x101574b00: Brilliant/LoginPushOptInView.swift
+0x101574b30: /Users/vagrant/git/Brilliant/Utils/InappMessages/LoginPushOptIn/LoginPushOptInView.swift
+0x101574ba0: Brilliant.LoginPushOptInHostingController
+0x101574dc0: _TtC9Brilliant20InappMessagesManager
+0x101574e10: _userDefaultsClient
+0x101574e40: isLoginPushOptInPresented
+0x101574e80: Brilliant/InappMessagesManager.swift
+0x101574eb0: /Users/vagrant/git/Brilliant/Utils/InappMessages/InappMessagesManager.swift
+0x101574f70: Brilliant/SharedStateManager.swift
+0x101574fa0: /Users/vagrant/git/Brilliant/Utils/TCA/SharedStateManager.swift
+0x1015750c0: v24@?0@"<_TtP10Experiment16ExperimentClient_>"8@"NSError"16
+0x101575160: https://brilliant.org/process/experiments
+0x1015751e0: /Users/vagrant/git/Brilliant/Utils/AppleAdsAttributionUtil.swift
+0x101575300: _TtCO9Brilliant24BranchAdsAttributionUtilP33_753AC2E7A5472F75698ADB3C0D8A5C1128RedirectInterceptingDelegate
+0x1015753b0: /Users/vagrant/git/Brilliant/Utils/BranchAdsAttributionUtil.swift
+0x1015754b0: NSURLSessionTaskDelegate
+0x101575510: v32@0:8@"NSURLSession"16@"NSURLSessionTask"24
+0x101575540: v48@0:8@"NSURLSession"16@"NSURLSessionTask"24@"NSURLRequest"32@?<v@?q@"NSURLRequest">40
+0x1015755a0: v56@0:8@"NSURLSession"16@"NSURLSessionTask"24@"NSHTTPURLResponse"32@"NSURLRequest"40@?<v@?@"NSURLRequest">48
+0x101575610: v48@0:8@"NSURLSession"16@"NSURLSessionTask"24@"NSURLAuthenticationChallenge"32@?<v@?q@"NSURLCredential">40
+0x101575680: v40@0:8@"NSURLSession"16@"NSURLSessionTask"24@?<v@?@"NSInputStream">32
+0x1015756d0: v48@0:8@"NSURLSession"16@"NSURLSessionTask"24q32@?<v@?@"NSInputStream">40
+0x101575720: v56@0:8@"NSURLSession"16@"NSURLSessionTask"24q32q40q48
+0x101575760: v40@0:8@"NSURLSession"16@"NSURLSessionTask"24@"NSHTTPURLResponse"32
+0x1015757b0: v40@0:8@"NSURLSession"16@"NSURLSessionTask"24@"NSURLSessionTaskMetrics"32
+0x101575800: v40@0:8@"NSURLSession"16@"NSURLSessionTask"24@"NSError"32
+0x101575840: NSURLSessionDelegate
+0x101575860: v32@0:8@"NSURLSession"16@"NSError"24
+0x101575890: v40@0:8@"NSURLSession"16@"NSURLAuthenticationChallenge"24@?<v@?q@"NSURLCredential">32
+0x1015758f0: v24@0:8@"NSURLSession"16
+0x101575910: _TtC9Brilliant9BrazeUtil
+0x101575930: _TtC9Brilliant20BrilliantButtonUIKit
+0x1015759a0: Brilliant/BrilliantButtonUIKit.swift
+0x1015759d0: /Users/vagrant/git/Brilliant/Utils/BrilliantButtonUIKit.swift
+0x101575a10: _TtC9Brilliant11Experiments
+0x101575a70: /Users/vagrant/git/Brilliant/Utils/Session.swift
+0x101575ad0: Brilliant/Session.swift
+0x101575db0: checkout.brilliant.org
+0x101575dd0: help.brilliant.org
+0x101575e80: provisionalUserId
+0x101575ea0: _TtC9Brilliant11AppDelegate
+0x101575f6d: autoLoginKey
+0x101576050: _TtC9Brilliant17PassThroughWindow
+0x1015760e0: /Users/vagrant/git/Brilliant/AppDelegate.swift
+0x101576130: click.brilliant.org
+0x101576150: https://brilliant.org/careers
+0x1015761e0: com.brilliant.brilliant
+0x101576200: found autoLoginKey in url: 
+0x101576280: Brilliant/AppDelegate.swift
+0x101576e40: @"UISceneConfiguration"40@0:8@"UIApplication"16@"UISceneSession"24@"UISceneConnectionOptions"32
+0x101576ef0: Brilliant/AppDelegate+Notifications.swift
+0x101576f20: /Users/vagrant/git/Brilliant/AppDelegate+Notifications.swift
+0x101577070: _TtC9BrilliantP33_ACC1731E7D14BC6EAB67E37678160DC119ResourceBundleClass
+0x101579ec7: urlSession
+0x10157bab0: com.revenuecat.userdefaults.appUserID
+0x10157bae0: com.revenuecat.userdefaults.appUserID.new
+0x10157bb10: com.revenuecat.userdefaults.subscriberAttributes
+0x10157bb50: com.revenuecat.userdefaults.productEntitlementMapping
+0x10157bb90: com.revenuecat.userdefaults.productEntitlementMappingLastUpdated
+0x10157c48f: appSessionId
+0x10157d2c0: $kochavaDeviceId
+0x10157e1e0: currentAppUserID is nil. This might happen if the cache in UserDefaults is unintentionally cleared.
+0x10157e510: userDefaultsObserver
+0x10157e5b0: com.revenuecat.userdefaults.attribution.
+0x10157e610: com.revenuecat.userdefaults.syncedSK2ObserverModeTransactionIDs
+0x10157e650: com.revenuecat.userdefaults.offerings.
+0x10157e680: com.revenuecat.userdefaults.purchaserInfoLastUpdated.
+0x10157e6c0: com.revenuecat.userdefaults.purchaserInfo.
+0x10157e6f0: com.revenuecat.userdefaults.subscriberAttributes.
+0x10157e730: com.revenuecat.userdefaults.
+0x10157f1ac: appSessionID
+0x1015813a0: RevenueCat/UserDefaults+Extensions.swift
+0x101583350: Attribution data stored in UserDefaults has invalid format for network key: 
+0x101584360: Configuring SDK using RevenueCat's UserDefaults suite.
+0x1015843a0: Configuring SDK using UserDefaults.standard because we found existing data in it.
+0x101584400: Configuring SDK using provided UserDefaults.
+0x101586a10: Event is missing the app session ID.
+0x101587030:  with paywall session '
+0x101589160: _TtC10RevenueCat24SynchronizedUserDefaults
+0x10158a560: _TtC10RevenueCat29RedirectLoggerSessionDelegate
+0x10158a5c0: urlSession(_:task:willPerformHTTPRedirection:newRequest:completionHandler:)
+0x10158c350: sessionIdentifier
+0x10158e620: init(apiKey:appUserID:userDefaults:applicationSupportDirectory:observerMode:platformInfo:responseVerificationMode:storeKitVersion:storeKitTimeout:networkTimeout:dangerousSettings:showStoreMessagesAutomatically:diagnosticsEnabled:)
+0x10158ec10: init(sandboxEnvironmentDetector:userDefaults:offeringsCachedObject:)
+0x101593f00: streakChargeUsed
+0x101594990: hasBrilliantPremium
+0x101594be0: _TtC16BrilliantGraphQL16AddEmailMutation
+0x101594d80: _TtC16BrilliantGraphQL22ChangePasswordMutation
+0x101594f30: _TtC16BrilliantGraphQL31CompleteLoggedOutLessonMutation
+0x1015950b0: _TtC16BrilliantGraphQL35ConfirmCourseVersionUpgradeMutation
+0x1015950f0: mutation CreateProvisionalUser { sessionMutation { __typename createProvisionalUser { __typename ... on APIErrorRateLimit { __typename message } ... on CreateProvisionalUserPayload { __typename session { __typename activeUser { __typename id } provisionalUser { __typename id } } } } } }
+0x101595210: createProvisionalUser
+0x101595230: _TtC16BrilliantGraphQL29CreateProvisionalUserMutation
+0x101595460: _TtC16BrilliantGraphQL25DeactivateAccountMutation
+0x101595680: _TtC16BrilliantGraphQL21DeleteAccountMutation
+0x1015957c0: _TtC16BrilliantGraphQL22EnrollInCourseMutation
+0x1015959f0: _TtC16BrilliantGraphQL28EnrollInLearningPathMutation
+0x101595c80: _TtC16BrilliantGraphQL28ResetLessonUserStateMutation
+0x101595cc0: mutation SaveNuxAnswers($questionAnswers: [NuxQuestionAnswer!]!) { saveNuxAnswers(input: { questionAnswers: $questionAnswers }) { __typename _ } }
+0x101595d60: _TtC16BrilliantGraphQL22SaveNuxAnswersMutation
+0x101595ee0: enableSoundEffects
+0x101595f00: updateSoundEffectsSetting
+0x101595f20: _TtC16BrilliantGraphQL21SoundSettingsMutation
+0x101595fb0: _TtC16BrilliantGraphQL31StartPersonalDataExportMutation
+0x101596110: _TtC16BrilliantGraphQL17UpdateAgeMutation
+0x1015962b0: mutation UpdateLastViewedLeaderboardRank($rank: Int!) { updateLastViewedLeaderboardRank(input: { rank: $rank }) { __typename errors { __typename } } }
+0x101596350: updateLastViewedLeaderboardRank
+0x101596370: _TtC16BrilliantGraphQL39UpdateLastViewedLeaderboardRankMutation
+0x1015963c0: _TtC16BrilliantGraphQL18UpdateNameMutation
+0x101596880: _TtC16BrilliantGraphQL36UpdateNotificationPreferenceMutation
+0x101596990: _TtC16BrilliantGraphQL22UpdateTimezoneMutation
+0x101596b10: _TtC16BrilliantGraphQL22UpdateViewedXpMutation
+0x101596b40: _TtC16BrilliantGraphQL15ActiveUserQuery
+0x101596b70: query ActiveUser { session { __typename activeUser { __typename ...SettingsUser } } }
+0x101596c00: _TtC16BrilliantGraphQL15AllCoursesQuery
+0x101596c50: _TtC16BrilliantGraphQL24ContentAccessBannerQuery
+0x101596d00: _TtC16BrilliantGraphQL20ContentMeteringQuery
+0x101596e00: _TtC16BrilliantGraphQL15CourseListQuery
+0x101596f90: _TtC16BrilliantGraphQL32DetailedLeveledLearningPathQuery
+0x101597050: query EmailAddresses { session { __typename activeUser { __typename email firstName accountSettings { __typename emailAddresses { __typename email primary verified } } } } }
+0x101597100: _TtC16BrilliantGraphQL19EmailAddressesQuery
+0x1015972f0: _TtC16BrilliantGraphQL25GamifiedLoggedInHomeQuery
+0x1015974e0: _TtC16BrilliantGraphQL25HomeSuggestedContentQuery
+0x101597560: _TtC16BrilliantGraphQL24HomeV2CourseDisplayQuery
+0x101597780: _TtC16BrilliantGraphQL29HomeV2RecommendedCoursesQuery
+0x101597950: _TtC16BrilliantGraphQL14ICPCourseQuery
+0x1015983e0: _TtC16BrilliantGraphQL8ICPQuery
+0x1015986d0: _TtC16BrilliantGraphQL10ICPv2Query
+0x101598800: _TtC16BrilliantGraphQL17InAppMessageQuery
+0x1015988d0: _TtC16BrilliantGraphQL19LessonEndstateQuery
+0x101599420: query MoreTab { session { __typename enableSoundEffects } }
+0x101599460: _TtC16BrilliantGraphQL12MoreTabQuery
+0x101599490: query NUXLOLCourse($slug: String!) { course(slug: $slug) { __typename chapters { __typename content { __typename ... on ContentNodeLesson { lesson { __typename slug title } } } slug } title imageUrl slug } }
+0x101599560: _TtC16BrilliantGraphQL17NUXLOLCourseQuery
+0x1015995b0: query NotificationPreferences { session { __typename activeUser { __typename accountSettings { __typename notificationPreferences { __typename title preferences { __typename emailEnabled name pushEnabled title } } } } } }
+0x101599690: _TtC16BrilliantGraphQL28NotificationPreferencesQuery
+0x101599740: _TtC16BrilliantGraphQL14OfferingsQuery
+0x101599770: _TtC16BrilliantGraphQL23PersonalDataExportQuery
+0x1015997a0: query PersonalDataExport { session { __typename activeUser { __typename accountSettings { __typename personalDataExport { __typename ...DataExport } } } } }
+0x101599840: query SessionDebug { session { __typename activeUser { __typename firstName id } } }
+0x1015998a0: _TtC16BrilliantGraphQL17SessionDebugQuery
+0x1015998d0: _TtC16BrilliantGraphQL16StreakStatsQuery
+0x101599900: query StreakStats { session { __typename activeUser { __typename activity { __typename ...HomeStreakStats } } } }
+0x101599980: SuggestedNuxContent
+0x1015999a0: _TtC16BrilliantGraphQL24SuggestedNuxContentQuery
+0x1015999e0: query SuggestedNuxContent { suggestedContent { __typename learningPaths { __typename ...LearningPathInfo } electiveCourses { __typename ...CourseBrief recommendedContent { __typename ... on ContentNodeLesson { chapterSlug lesson { __typename slug } } } } } }
+0x101599ca0: CreateProvisionalUserPayload
+0x101599e20: LeaguesUpdateLastViewedRankPayload
+0x101599f70: SaveNuxAnswersResult
+0x10159a090: UpdateSoundEffectsSettingPayload
+0x10159a120: BrilliantSubscription
+0x10159a1e0: CreateProvisionalUserResult
+0x10159a390: UpdateSoundEffectsSettingResult
+0x10159acbd: https://in.brilliant.org/analytics
+0x10159b800: [Experiment] Exposure
+0x10159b820: _TtC10ExperimentP33_5D2149D957B53E72FD03089FD391011C12BundleFinder
+0x10159ba60: _TtP10Experiment22ExperimentUserProvider_
+0x10159ba90: @"_TtC10Experiment14ExperimentUser"16@0:8
+0x10159bac0: _TtP10Experiment27ExperimentAnalyticsProvider_
+0x10159baf0: v24@0:8@"<_TtP10Experiment24ExperimentAnalyticsEvent_>"16
+0x10159bb30: _TtP10Experiment24ExposureTrackingProvider_
+0x10159bb60: v24@0:8@"_TtC10Experiment8Exposure"16
+0x10159bb90: _TtP10Experiment16ExperimentClient_
+0x10159bbc0: v32@0:8@"_TtC10Experiment14ExperimentUser"16@?<v@?@"NSError">24
+0x10159bc00: v32@0:8@"_TtC10Experiment14ExperimentUser"16@?<v@?@"<_TtP10Experiment16ExperimentClient_>"@"NSError">24
+0x10159bc70: v40@0:8@"_TtC10Experiment14ExperimentUser"16@"_TtC10Experiment12FetchOptions"24@?<v@?@"<_TtP10Experiment16ExperimentClient_>"@"NSError">32
+0x10159bd00: @"_TtC10Experiment7Variant"24@0:8@"NSString"16
+0x10159bd30: @"_TtC10Experiment7Variant"32@0:8@"NSString"16@"_TtC10Experiment7Variant"24
+0x10159bd80: v24@0:8@"_TtC10Experiment14ExperimentUser"16
+0x10159bdb0: @"<_TtP10Experiment22ExperimentUserProvider_>"16@0:8
+0x10159bdf0: @"<_TtP10Experiment16ExperimentClient_>"24@0:8@"<_TtP10Experiment22ExperimentUserProvider_>"16
+0x10159bee0: _TtC10Experiment7Backoff
+0x10159bf40: [Experiment] Retry success
+0x10159bf60: [Experiment] Retry failure
+0x10159bf80: _TtC10Experiment33ConnectorExposureTrackingProvider
+0x10159bfc0: _TtC10Experiment21ConnectorUserProvider
+0x10159c0f0: Experiment.DefaultUserProvider
+0x10159c110: _TtC10Experiment19DefaultUserProvider
+0x10159c13c: deviceId
+0x10159c990: _TtC10Experiment16EvaluationEngine
+0x10159cac0: _TtC10Experiment18EvaluationOperator
+0x10159caf0: _TtC10Experiment10Experiment
+0x10159cb10: com.amplitude.experiment.VariantsStorageQueue
+0x10159cb40: com.amplitude.experiment.PollerQueue
+0x10159cb70: com.amplitude.experiment.FetchQueue
+0x10159cba0: com.amplitude.experiment.FlagsQueue
+0x10159cbd0: com.amplitude.experiment.StartQueue
+0x10159cc00: com.amplitude.experiment.UserQueue
+0x10159cc90: [Experiment] load failed: 
+0x10159ccb0: com.amplituide.experiment.flags.
+0x10159cce0: com.amplituide.experiment.variants.
+0x10159cd10: _TtP10Experiment24ExperimentAnalyticsEvent_
+0x10159cd60: T@"_TtC10Experiment14ExperimentUser",N,R
+0x10159cd90: T@"_TtC10Experiment7Variant",N,R
+0x10159cdc0: @"_TtC10Experiment7Variant"16@0:8
+0x10159cdf0: _TtC10Experiment23DefaultExperimentClient
+0x10159cec0: userSessionExposureTracker
+0x10159cfa0: experiment-ios-client/1.16.0
+0x10159cfc0: com.amplitude.experiment.backoff
+0x10159d0b0: [Experiment] WARN: user id and device id are null; amplitude will not be able to resolve identity
+0x10159d180: [Experiment] Failed to parse response data: 
+0x10159d1f0: [Experiment] save failed: 
+0x10159d230: [Experiment] Failed to parse flag data: 
+0x10159d2c0: [Experiment] encountered evaluation error: 
+0x10159d2f0: Experiment.DefaultExperimentClient
+0x10159d320: _TtC10Experiment16ExperimentConfig
+0x10159d4c0: T@"_TtC10Experiment7Variant",N,R,VfallbackVariant
+0x10159d640: T@"<_TtP10Experiment22ExperimentUserProvider_>",N,R,VuserProvider
+0x10159d690: T@"<_TtP10Experiment27ExperimentAnalyticsProvider_>",N,R,VanalyticsProvider
+0x10159d6e0: T@"<_TtP10Experiment24ExposureTrackingProvider_>",N,R,VexposureTrackingProvider
+0x10159d730: _TtCC10Experiment16ExperimentConfig7Builder
+0x10159d760: _TtC10Experiment23ExperimentConfigBuilder
+0x10159d7a0: _TtC10Experiment14ExperimentUser
+0x10159d800: _TtCC10Experiment14ExperimentUser7Builder
+0x10159d830: _TtC10Experiment21ExperimentUserBuilder
+0x10159d8a0: Experiment.Exposure
+0x10159d8c0: _TtC10Experiment8Exposure
+0x10159d8f6: experimentKey
+0x10159d910: Experiment.ExposureEvent
+0x10159d930: _TtC10Experiment13ExposureEvent
+0x10159d950: T@"_TtC10Experiment14ExperimentUser",N,R,Vuser
+0x10159d980: T@"_TtC10Experiment7Variant",N,R,Vvariant
+0x10159d9b0: Experiment.FetchOptions
+0x10159d9d0: _TtC10Experiment12FetchOptions
+0x10159da40: _TtC10Experiment24SessionAnalyticsProvider
+0x10159daa0: Experiment.SessionAnalyticsProvider
+0x10159dad0: _TtC10Experiment19UserDefaultsStorage
+0x10159db30: _TtC10Experiment26UserSessionExposureTracker
+0x10159db70: Experiment.Variant
+0x10159db90: _TtC10Experiment7Variant
+0x10159ec50: NSURLSessionDataDelegate
+0x10159ec70: v48@0:8@"NSURLSession"16@"NSURLSessionDataTask"24@"NSURLResponse"32@?<v@?q>40
+0x10159ecc0: v40@0:8@"NSURLSession"16@"NSURLSessionDataTask"24@"NSURLSessionDownloadTask"32
+0x10159ed10: v40@0:8@"NSURLSession"16@"NSURLSessionDataTask"24@"NSURLSessionStreamTask"32
+0x10159ed60: v40@0:8@"NSURLSession"16@"NSURLSessionDataTask"24@"NSData"32
+0x10159eda0: v48@0:8@"NSURLSession"16@"NSURLSessionDataTask"24@"NSCachedURLResponse"32@?<v@?@"NSCachedURLResponse">40
+0x1015a2670: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/Assets/Asset.swift
+0x1015a2760: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/Assets/AssetLibrary.swift
+0x1015a2810: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/Assets/PrecompAsset.swift
+0x1015a28f0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/Assets/ImageAsset.swift
+0x1015a2b40: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/LayerEffects/EffectValues/ColorEffectValue.swift
+0x1015a2c10: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/LayerEffects/EffectValues/Vector1DEffectValue.swift
+0x1015a2d40: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/LayerEffects/LayerEffect.swift
+0x1015a2e40: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/LayerStyles/DropShadowStyle.swift
+0x1015a2f20: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/LayerStyles/LayerStyle.swift
+0x1015a3090: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/Layers/ImageLayerModel.swift
+0x1015a3150: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/Layers/LayerModel.swift
+0x1015a3250: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/Layers/PreCompLayerModel.swift
+0x1015a3330: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/Layers/ShapeLayerModel.swift
+0x1015a3410: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/Layers/SolidLayerModel.swift
+0x1015a3500: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/Layers/TextLayerModel.swift
+0x1015a35d0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/Objects/DashPattern.swift
+0x1015a36d0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/Objects/Marker.swift
+0x1015a37a0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/Objects/Mask.swift
+0x1015a38f0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/ShapeItems/Ellipse.swift
+0x1015a39c0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/ShapeItems/Fill.swift
+0x1015a3ac0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/ShapeItems/GradientFill.swift
+0x1015a3bb0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/ShapeItems/GradientStroke.swift
+0x1015a3c90: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/ShapeItems/Group.swift
+0x1015a3d60: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/ShapeItems/Merge.swift
+0x1015a3e30: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/ShapeItems/Rectangle.swift
+0x1015a3f40: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/ShapeItems/Repeater.swift
+0x1015a4040: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/ShapeItems/Shape.swift
+0x1015a4110: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/ShapeItems/RoundedCorners.swift
+0x1015a41d0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/Keyframes/KeyframeGroup.swift
+0x1015a4290: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/Keyframes/KeyframeData.swift
+0x1015a4350: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/DictionaryInitializable.swift
+0x1015a4410: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Utility/Primitives/VectorsExtensions.swift
+0x1015a44d0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/ShapeItems/ShapeItem.swift
+0x1015a4580: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/Text/TextDocument.swift
+0x1015a46b0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/ShapeItems/Star.swift
+0x1015a4790: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/ShapeItems/Stroke.swift
+0x1015a4860: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/ShapeItems/Trim.swift
+0x1015a4960: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/Text/Font.swift
+0x1015a4a50: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/Text/Glyph.swift
+0x1015a4b60: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Model/Text/TextAnimator.swift
+0x1015a5440: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Utility/Primitives/BezierPath.swift
+0x1015a5500: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Utility/Primitives/CGPointExtension.swift
+0x1015a55c0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Private/Utility/Primitives/ColorExtension.swift
+0x1015a5680: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Public/Animation/LottieAnimation.swift
+0x1015a57d0: loadedFrom(url:session:animationCache:)
+0x1015a58a0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/lottie-ios/Sources/Public/Animation/LottieAnimationHelpers.swift
+0x1015a61f0: hapticGenerator
+0x1015a6210: _TtC6Lottie15HapticGenerator
+0x1015a63f0: loadedFrom(url:session:dotLottieCache:)
+0x1015a780a: io.branch.sdk.network.session
+0x1015a7946: bnc_session_id
+0x1015a79ba: bnc_session_params
+0x1015a7bc7: Setting session params %@
+0x1015aa28f: v24@?0@"BNCInitSessionResponse"8@"NSError"16
+0x1015aa70a: User session has not been initialized!
+0x1015aa731: Missing session items!
+0x1015aabf5: session_id
+0x1015ab110: BranchWillStartSessionNotification
+0x1015ab133: BranchDidStartSessionNotification
+0x1015ab985: Received session data of type '%@' data is '%@'.
+0x1015abdbb: BranchScene initSession
+0x1015ac2f8: The Branch user session has not been initialized.
+0x1015ad260: _sessionSubscriber
+0x1015ad280: _viewedInSessionBanners
+0x1015b0090: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Reducer/Reducers/ForEachReducer.swift
+0x1015b01a0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Reducer/Reducers/IfCaseLetReducer.swift
+0x1015b02b0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Reducer/Reducers/IfLetReducer.swift
+0x1015b03d0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Reducer/Reducers/PresentationReducer.swift
+0x1015b04e0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Reducer/Reducers/StackReducer.swift
+0x1015b0640: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/CaseReducer.swift
+0x1015b0740: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Dependencies/Dismiss.swift
+0x1015b0b10: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Effects/Cancellation.swift
+0x1015b0c50: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Internal/NavigationID.swift
+0x1015b0e50: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Internal/Deprecations.swift
+0x1015b1020: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Internal/StackIDGenerator.swift
+0x1015b1130: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Observation/Alert+Observation.swift
+0x1015b1250: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Observation/IdentifiedArray+Observation.swift
+0x1015b1640: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Observation/NavigationStack+Observation.swift
+0x1015b1ca0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Observation/Store+Observation.swift
+0x1015b1f60: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Reducer/Reducers/DependencyKeyWritingReducer.swift
+0x1015b3580: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/RootStore.swift
+0x1015b3800: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Sharing/AppStorageKeyPathKey.swift
+0x1015b3af0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/Store.swift
+0x1015b3dc0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/SwiftUI/NavigationDestination.swift
+0x1015b3f50: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/SwiftUI/PresentationModifier.swift
+0x1015b4090: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/SwiftUI/SwitchStore.swift
+0x1015b4770: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/TestStore.swift
+0x1015b5630: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-composable-architecture/Sources/ComposableArchitecture/UIKit/NavigationStackControllerUIKit.swift
+0x1015b5850: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-case-paths/Sources/CasePaths/XCTestSupport.swift
+0x1015b5e80: XCTestSessionIdentifier
+0x1015b61c0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/xctest-dynamic-overlay/Sources/XCTestDynamicOverlay/Internal/Deprecations.swift
+0x1015b63f0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/combine-schedulers/Sources/CombineSchedulers/UnimplementedScheduler.swift
+0x1015b8300: UNAuthorizationStatus.provisional
+0x1015b87a0: UNAuthorizationOptions.provisional
+0x1015b8df0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-dependencies/Sources/Dependencies/DependencyValues/Context.swift
+0x1015b8ec0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-dependencies/Sources/Dependencies/DependencyValues.swift
+0x1015b9350: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-dependencies/Sources/Dependencies/DependencyValues/Assert.swift
+0x1015b9440: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-dependencies/Sources/Dependencies/DependencyValues/Calendar.swift
+0x1015b9520: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-dependencies/Sources/Dependencies/DependencyValues/Clocks.swift
+0x1015b9620: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-dependencies/Sources/Dependencies/DependencyValues/Date.swift
+0x1015b9740: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-dependencies/Sources/Dependencies/DependencyValues/FireAndForget.swift
+0x1015b9830: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-dependencies/Sources/Dependencies/DependencyValues/Locale.swift
+0x1015b9910: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-dependencies/Sources/Dependencies/DependencyValues/MainQueue.swift
+0x1015b9a20: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-dependencies/Sources/Dependencies/DependencyValues/MainRunLoop.swift
+0x1015b9b30: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-dependencies/Sources/Dependencies/DependencyValues/OpenURL.swift
+0x1015b9c50: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-dependencies/Sources/Dependencies/DependencyValues/TimeZone.swift
+0x1015b9d10: Dependencies/URLSession.swift
+0x1015b9d30: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-dependencies/Sources/Dependencies/DependencyValues/URLSession.swift
+0x1015b9e70: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-dependencies/Sources/Dependencies/DependencyValues/UUID.swift
+0x1015b9f80: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-dependencies/Sources/Dependencies/DependencyValues/WithRandomNumberGenerator.swift
+0x1015ba0e0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-dependencies/Sources/Dependencies/Internal/Deprecations.swift
+0x1015ba530: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-clocks/Sources/Clocks/UnimplementedClock.swift
+0x1015bac00: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-sharing/Sources/Sharing/Internal/Reference.swift
+0x1015bad00: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-sharing/Sources/Sharing/Internal/SharedChangeTracker.swift
+0x1015bae90: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-sharing/Sources/Sharing/Shared.swift
+0x1015bb050: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-sharing/Sources/Sharing/SharedContinuations.swift
+0x1015bb1f0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-sharing/Sources/Sharing/SharedKey.swift
+0x1015bb2c0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-sharing/Sources/Sharing/SharedKeys/AppStorageKey.swift
+0x1015bb770: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-sharing/Sources/Sharing/SharedKeys/FileStorageKey.swift
+0x1015bb8b0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-sharing/Sources/Sharing/SharedKeys/InMemoryKey.swift
+0x1015bb9f0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-sharing/Sources/Sharing/SharedReaderKey.swift
+0x1015bbaf0: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-navigation/Sources/SwiftUINavigation/Alert.swift
+0x1015bbc20: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-navigation/Sources/SwiftUINavigation/Binding.swift
+0x1015bbd00: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-navigation/Sources/SwiftUINavigation/ConfirmationDialog.swift
+0x1015bbe20: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-navigation/Sources/SwiftUINavigation/NavigationDestination.swift
+0x1015bbf10: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-navigation/Sources/SwiftUINavigation/NavigationLink.swift
+0x1015bc230: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-navigation/Sources/SwiftNavigation/ButtonState.swift
+0x1015bc600: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-navigation/Sources/SwiftNavigation/UIBinding.swift
+0x1015bcd40: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-navigation/Sources/UIKitNavigation/Navigation/Dismiss.swift
+0x1015bcf70: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-navigation/Sources/UIKitNavigation/Navigation/NavigationStackController.swift
+0x1015bd480: /Users/vagrant/Library/Developer/Xcode/DerivedData/Brilliant-adbonnqudxwjtkgmchqqhhilqinc/SourcePackages/checkouts/swift-navigation/Sources/UIKitNavigation/Navigation/Presentation.swift
+0x1015bdb35: saveNuxAnswers
+0x1015bdb44: sessionMutation
+0x1015bdc50: _TtC25BrilliantGraphQLTestMocks43APIErrorCantChangePrimaryToNonVerifiedEmail
+0x1015bdca0: _TtC25BrilliantGraphQLTestMocks30APIErrorCantRemovePrimaryEmail
+0x1015bdce0: _TtC25BrilliantGraphQLTestMocks21APIErrorCantUpdateAge
+0x1015bdd30: _TtC25BrilliantGraphQLTestMocks20APIErrorInvalidInput
+0x1015bdd70: _TtC25BrilliantGraphQLTestMocks32APIErrorMaxAdditionalEmailsAdded
+0x1015bddc0: _TtC25BrilliantGraphQLTestMocks20APIErrorNoActiveUser
+0x1015bde00: _TtC25BrilliantGraphQLTestMocks24APIErrorNoAuthMethodLeft
+0x1015bde40: _TtC25BrilliantGraphQLTestMocks16APIErrorNotOwner
+0x1015bde80: _TtC25BrilliantGraphQLTestMocks22APIErrorObjectNotFound
+0x1015bdec0: _TtC25BrilliantGraphQLTestMocks23APIErrorObjectNotUnique
+0x1015bdf00: _TtC25BrilliantGraphQLTestMocks26APIErrorPasswordAlreadySet
+0x1015bdf40: _TtC25BrilliantGraphQLTestMocks24APIErrorPermissionDenied
+0x1015bdf80: _TtC25BrilliantGraphQLTestMocks40APIErrorPersonalDataExportAlreadyStarted
+0x1015bdfd0: _TtC25BrilliantGraphQLTestMocks17APIErrorRateLimit
+0x1015be010: _TtC25BrilliantGraphQLTestMocks27APIErrorRequiresSetPassword
+0x1015be050: _TtC25BrilliantGraphQLTestMocks19APIErrorSystemError
+0x1015be090: _TtC25BrilliantGraphQLTestMocks21APIErrorUncategorized
+0x1015be0d0: _TtC25BrilliantGraphQLTestMocks20APIErrorUserMismatch
+0x1015be120: _TtC25BrilliantGraphQLTestMocks15AccountMutation
+0x1015be160: _TtC25BrilliantGraphQLTestMocks15AccountSettings
+0x1015be1c0: _TtC25BrilliantGraphQLTestMocks10ActiveUser
+0x1015be1f0: _TtC25BrilliantGraphQLTestMocks12ActiveUserXp
+0x1015be220: _TtC25BrilliantGraphQLTestMocks8Activity
+0x1015be260: _TtC25BrilliantGraphQLTestMocks15AddEmailPayload
+0x1015be2a0: _TtC25BrilliantGraphQLTestMocks22AlreadySubscribedError
+0x1015be2f0: _TtC25BrilliantGraphQLTestMocks11ApiDiscount
+0x1015be320: _TtC25BrilliantGraphQLTestMocks17AppleSubscription
+0x1015be360: _TtC25BrilliantGraphQLTestMocks6Author
+0x1015be390: _TtC25BrilliantGraphQLTestMocks27BulkEditSelectedActionError
+0x1015be3d0: _TtC25BrilliantGraphQLTestMocks21ChangePasswordPayload
+0x1015be440: _TtC25BrilliantGraphQLTestMocks7Chapter
+0x1015be490: _TtC25BrilliantGraphQLTestMocks11ColorScheme
+0x1015be4d0: _TtC25BrilliantGraphQLTestMocks30CompleteLoggedOutLessonPayload
+0x1015be510: _TtC25BrilliantGraphQLTestMocks34ConfirmCourseVersionUpgradePayload
+0x1015be560: _TtC25BrilliantGraphQLTestMocks13ContentAccess
+0x1015be590: _TtC25BrilliantGraphQLTestMocks19ContentAccessBanner
+0x1015be5e0: _TtC25BrilliantGraphQLTestMocks21ContentAccessEndstate
+0x1015be630: _TtC25BrilliantGraphQLTestMocks27ContentAccessEndstateOption
+0x1015be690: _TtC25BrilliantGraphQLTestMocks15ContentEarnedXp
+0x1015be6e0: _TtC25BrilliantGraphQLTestMocks15ContentMetering
+0x1015be740: _TtC25BrilliantGraphQLTestMocks17ContentNodeLesson
+0x1015be790: _TtC25BrilliantGraphQLTestMocks25ContentNodeLessonProgress
+0x1015be7f0: _TtC25BrilliantGraphQLTestMocks19ContentNodePractice
+0x1015be830: _TtC25BrilliantGraphQLTestMocks27ContentNodePracticeProgress
+0x1015be880: _TtC25BrilliantGraphQLTestMocks14ContentXpBonus
+0x1015be8b0: _TtC25BrilliantGraphQLTestMocks13ContentZeroXp
+0x1015be910: _TtC25BrilliantGraphQLTestMocks6Course
+0x1015be950: _TtC25BrilliantGraphQLTestMocks18CourseCollaborator
+0x1015be990: _TtC25BrilliantGraphQLTestMocks11CourseGroup
+0x1015be9c0: _TtC25BrilliantGraphQLTestMocks25CourseLearningPathContext
+0x1015bea00: _TtC25BrilliantGraphQLTestMocks14CourseMutation
+0x1015bea70: _TtC25BrilliantGraphQLTestMocks20CourseRecommendation
+0x1015beac0: _TtC25BrilliantGraphQLTestMocks14CourseSubgroup
+0x1015beaf0: session
+0x1015beb00: _TtC25BrilliantGraphQLTestMocks28CreateProvisionalUserPayload
+0x1015beb40: _TtC25BrilliantGraphQLTestMocks24DeactivateAccountPayload
+0x1015beb80: _TtC25BrilliantGraphQLTestMocks18DeactivationReason
+0x1015bebc0: _TtC25BrilliantGraphQLTestMocks20DeleteAccountPayload
+0x1015bec20: _TtC25BrilliantGraphQLTestMocks12EmailAddress
+0x1015bec50: _TtC25BrilliantGraphQLTestMocks21EnrollInCoursePayload
+0x1015bec90: _TtC25BrilliantGraphQLTestMocks27EnrollInLearningPathPayload
+0x1015bece0: _TtC25BrilliantGraphQLTestMocks13GameboardNode
+0x1015bed20: _TtC25BrilliantGraphQLTestMocks16GiftSubscription
+0x1015bed60: _TtC25BrilliantGraphQLTestMocks18GoogleSubscription
+0x1015beda0: _TtC25BrilliantGraphQLTestMocks27GroupMembershipSubscription
+0x1015bede0: _TtC25BrilliantGraphQLTestMocks17GroupSubscription
+0x1015bee20: _TtC25BrilliantGraphQLTestMocks50GroupSubscriptionAcceptInviteUserAlreadySubscribed
+0x1015bee80: _TtC25BrilliantGraphQLTestMocks30GroupSubscriptionCheckoutError
+0x1015beec0: _TtC25BrilliantGraphQLTestMocks28GroupSubscriptionInviteError
+0x1015bef00: _TtC25BrilliantGraphQLTestMocks30GroupSubscriptionInviteInvalid
+0x1015bef40: _TtC25BrilliantGraphQLTestMocks31GroupSubscriptionInviteNotFound
+0x1015bef90: _TtC25BrilliantGraphQLTestMocks31GroupSubscriptionMemberNotFound
+0x1015befe0: _TtC25BrilliantGraphQLTestMocks25GroupSubscriptionNotFound
+0x1015bf040: _TtC25BrilliantGraphQLTestMocks12InAppMessage
+0x1015bf080: _TtC25BrilliantGraphQLTestMocks20InAppMessageRiveData
+0x1015bf0d0: _TtC25BrilliantGraphQLTestMocks6League
+0x1015bf110: _TtC25BrilliantGraphQLTestMocks14LeagueMutation
+0x1015bf140: _TtC25BrilliantGraphQLTestMocks13LeaguesActive
+0x1015bf170: _TtC25BrilliantGraphQLTestMocks15LeaguesInactive
+0x1015bf1b0: _TtC25BrilliantGraphQLTestMocks13LeaguesLocked
+0x1015bf200: _TtC25BrilliantGraphQLTestMocks13LeaguesPlayer
+0x1015bf240: _TtC25BrilliantGraphQLTestMocks28LeaguesPreviousCohortResults
+0x1015bf280: _TtC25BrilliantGraphQLTestMocks23LeaguesSuggestedContent
+0x1015bf2d0: _TtC25BrilliantGraphQLTestMocks34LeaguesUpdateLastViewedRankPayload
+0x1015bf330: _TtC25BrilliantGraphQLTestMocks11LeaguesWeek
+0x1015bf3a0: _TtC25BrilliantGraphQLTestMocks12LearningPath
+0x1015bf3f0: _TtC25BrilliantGraphQLTestMocks17LearningPathLevel
+0x1015bf430: _TtC25BrilliantGraphQLTestMocks20LearningPathMutation
+0x1015bf470: _TtC25BrilliantGraphQLTestMocks6Lesson
+0x1015bf4a0: _TtC25BrilliantGraphQLTestMocks17LessonBundleError
+0x1015bf4e0: _TtC25BrilliantGraphQLTestMocks24LessonInvalidAccessError
+0x1015bf530: _TtC25BrilliantGraphQLTestMocks20LifetimeSubscription
+0x1015bf580: _TtC25BrilliantGraphQLTestMocks14MobileOffering
+0x1015bf5c0: _TtC25BrilliantGraphQLTestMocks9Mutations
+0x1015bf5f0: _TtC25BrilliantGraphQLTestMocks16NotLoggedInError
+0x1015bf640: _TtC25BrilliantGraphQLTestMocks22NotificationPreference
+0x1015bf690: _TtC25BrilliantGraphQLTestMocks27NotificationPreferenceGroup
+0x1015bf6d0: _TtC25BrilliantGraphQLTestMocks11PaymentInfo
+0x1015bf720: _TtC25BrilliantGraphQLTestMocks18PersonalDataExport
+0x1015bf760: _TtC25BrilliantGraphQLTestMocks11PracticeSet
+0x1015bf7a0: _TtC25BrilliantGraphQLTestMocks23PracticeSetUserProgress
+0x1015bf7f0: _TtC25BrilliantGraphQLTestMocks22PracticeSetWithContext
+0x1015bf830: _TtC25BrilliantGraphQLTestMocks15ProvisionalUser
+0x1015bf880: _TtC25BrilliantGraphQLTestMocks7Queries
+0x1015bf8b0: _TtC25BrilliantGraphQLTestMocks9Recurring
+0x1015bf8e0: _TtC25BrilliantGraphQLTestMocks27ResetLessonUserStatePayload
+0x1015bf920: _TtC25BrilliantGraphQLTestMocks20SaveNuxAnswersResult
+0x1015bf960: _TtC25BrilliantGraphQLTestMocks7Session
+0x1015bf990: _TtC25BrilliantGraphQLTestMocks15SessionMutation
+0x1015bf9d0: _TtC25BrilliantGraphQLTestMocks25SimplifiedContentEarnedXp
+0x1015bfa20: _TtC25BrilliantGraphQLTestMocks14SocialAccounts
+0x1015bfa60: _TtC25BrilliantGraphQLTestMocks14SocialProvider
+0x1015bfa90: _TtC25BrilliantGraphQLTestMocks20StandardSubscription
+0x1015bfae0: _TtC25BrilliantGraphQLTestMocks9StreakDay
+0x1015bfb20: _TtC25BrilliantGraphQLTestMocks10StreakInfo
+0x1015bfb70: _TtC25BrilliantGraphQLTestMocks16SuggestedContent
+0x1015bfbb0: _TtC25BrilliantGraphQLTestMocks10TargetUser
+0x1015bfc00: _TtC25BrilliantGraphQLTestMocks13TrialOffering
+0x1015bfc30: _TtC25BrilliantGraphQLTestMocks37TriggerStartPersonalDataExportPayload
+0x1015bfc80: _TtC25BrilliantGraphQLTestMocks16UpdateAgePayload
+0x1015bfcc0: _TtC25BrilliantGraphQLTestMocks17UpdateNamePayload
+0x1015bfd00: _TtC25BrilliantGraphQLTestMocks35UpdateNotificationPreferencePayload
+0x1015bfd60: _TtC25BrilliantGraphQLTestMocks32UpdateSoundEffectsSettingPayload
+0x1015bfdb0: _TtC25BrilliantGraphQLTestMocks27UpdateUserPropertiesPayload
+0x1015bfdf0: _TtC25BrilliantGraphQLTestMocks21UpdateViewedXPPayload
+0x1015bfe40: _TtC25BrilliantGraphQLTestMocks12UserCategory
+0x1015bfe80: _TtC25BrilliantGraphQLTestMocks17UserSocialAccount
+0x1015c19f0: Attempting to create a new request after the session has been invalidated!
+0x1015c1a60: URLSessionClient was not able to locate the stored data for request 
+0x1015c1ab0: The URL session became invalid, but no underlying error was returned.
+0x1015c1b40: Apollo.URLSessionClient
+0x1015c1b60: _TtC6Apollo16URLSessionClient
+0x1015c1e6f: session_start
+0x1015c1e7d: session_end
+0x1015c2bfc: previous_session_id
+0x1015c2c10: previous_session_time
+0x1015c31ff: ERROR: apiKey cannot be nil or empty, set apiKey with initializeApiKey: before sending session event
+0x1015c3318: isValidDeviceId
+0x1015c4db1: The service configuration is missing an end_session_endpoint.
+0x1015c4def: OIDEndSessionRequest.m
+0x1015c4f0b: An OAuth redirect was sent to a OIDExternalUserAgentSession after it already completed.
+0x1015c540d: endSessionEndpoint
+0x1015c5432: OIDServiceConfiguration authorizationEndpoint: %@, tokenEndpoint: %@, registrationEndpoint: %@, endSessionEndpoint: %@, discoveryDocument: [%@]
+0x1015c554b: end_session_endpoint
+0x1015c5a90: OIDURLSessionProvider.m
+0x1015c5aa8: Parameter: |session| must be non-nil.
+0x1015c5b84: @16@?0@"GACURLSessionDataResponse"8
+0x1015c785c: [GoogleUtilities/UserDefaults]
+0x1015c7a10: GTMAuthSessionDelegate
+0x1015c7a30: @"NSDictionary"24@0:8@"GTMAuthSession"16
+0x1015c7a60: v40@0:8@"GTMAuthSession"16@"NSError"24@?<v@?@"NSError">32
+0x1015c7aa0: GTMSessionFetcherServiceProtocol
+0x1015c7afa: reuseSession
+0x1015c7b40: @"GTMSessionFetcher"24@0:8@"NSURLRequest"16
+0x1015c7e20: GTMAuthSessionErrorDomain
+0x1015c7e40: GTMAppAuth.AuthSession
+0x1015c7e5e: GTMAuthSession
+0x1015c7fc0: T@"<GTMAuthSessionDelegate>",N,W,Vdelegate
+0x1015c7ff0: T@"<GTMSessionFetcherServiceProtocol>",N,W,VfetcherService
+0x1015c80f0: GTMSessionFetcherAuthorizer
+0x1015c81c0: T@"<GTMSessionFetcherServiceProtocol>",N,W
+0x1015c8230: @"<GTMSessionFetcherServiceProtocol>"16@0:8
+0x1015c8260: v24@0:8@"<GTMSessionFetcherServiceProtocol>"16
+0x1015c82e0: GTMAuthSessionStore
+0x1015c8320: B32@0:8@"GTMAuthSession"16^@24
+0x1015c8340: @"GTMAuthSession"24@0:8^@16
+0x1015c8682: kGTMSessionFetcherStartedNotification
+0x1015c86a8: kGTMSessionFetcherStoppedNotification
+0x1015c86ce: kGTMSessionFetcherRetryDelayStartedNotification
+0x1015c86fe: kGTMSessionFetcherRetryDelayStoppedNotification
+0x1015c872e: kGTMSessionFetcherCompletionInvokedNotification
+0x1015c875e: com.google.GTMSessionFetcher
+0x1015c87a3: kGTMSessionFetcherNumberOfRetriesDoneKey
+0x1015c87cc: kGTMSessionFetcherElapsedIntervalWithRetriesKey
+0x1015c8823: com.google.GTMSessionFetcher.downloads
+0x1015c88ad: <from bg session>
+0x1015c894a: @"NSURLSession"16@?0@"<NSURLSessionDelegate>"8
+0x1015c8b18: GTMSessionFetcher
+0x1015c8b9a: GTMSessionFetcherUserDefaultsFactory
+0x1015c8c79: +[GTMSessionFetcher setSystemCompletionHandler:forSessionIdentifier:]
+0x1015c8cbf: %@: Destination File URL changed from (%@) to (%@) after session identifier has been created.
+0x1015c8d93: kGTMSessionFetcherServiceSessionBecameInvalidNotification
+0x1015c8dcd: kGTMSessionFetcherServiceSessionKey
+0x1015c8df1: com.google.GTMSessionFetcher.NSURLSessionDelegateQueue
+0x1015c8e28: com.google.GTMSessionFetcher.serialCallbackQueue
+0x1015c8e7c: B32@?0@"GTMSessionFetcher"8Q16^B24
+0x1015c8ebf: v24@?0@"GTMSessionFetcher"8@?<v@?@"NSHTTPURLResponse"@"NSData"@"NSError">16
+0x1015c8f17: <no session>
+0x1015c8f2f: v32@?0@"NSURLSessionTask"8@"GTMSessionFetcher"16^B24
+0x1015c90c6: kGTMSessionFetcherUploadLocationObtainedNotification
+0x1015c90fb: kGTMSessionFetcherUploadInitialBackoffStartedNotification
+0x1015c9890: messaging_session_timeout
+0x1015c9ffe: provisional
+0x1015cad90: syncSucceededThisSession
+0x1015cb051: _deviceId
+0x1015cb060: _sessionSubscribers
+0x1015cc326: _sessionTimeout
+0x1015cc380: _useUUIDAsDeviceId
+0x1015cc4ef: sessionTimeout
+0x1015cc500: useUUIDAsDeviceId
+0x1015cc7b0: 
+- sessionTimeout: 
+0x1015cc7f0: 
+- useUUIDAsDeviceId: 
+0x1015ce8b0: Started messaging user session.
+0x1015ce8d0: Ended user session (id: 
+0x1015ce8f0: Started user session (id: 
+0x1015cf9b0: . The Feature Flag already had an impression logged in the current session.
+0x1015cfb90: . The banner has already been viewed this session.
+0x1015cfc70: Unable to sync banners because a sync has already been requested in the current session. The placement IDs have been stored to be requested upon the next session.
+0x1015d2190: userDefaults
+0x1015d2680: BrazeKit._OBJC_BrazeSessionEvent
+0x1015d26a8: BRZSessionEvent
+0x1015d26c0: sessionId
+0x1015d510a: sessions_since_last_crash
+0x1015d5162: sessions_since_launch
+0x1015d5a61: Session has no release name. Won't send it.
+0x1015d5c0b: The Session Replay segment will not be sent to Sentry because an Envelope Item could not be created.
+0x1015d6d1d: Failed to deserialize session data %@
+0x1015d6d43: Failed to initialize session from dictionary. Dropping it.
+0x1015d6d7e: Deserialized session doesn't contain a release name. Dropping it.
+0x1015d7c48: enableAutoSessionTracking
+0x1015d7ca3: sessionTrackingIntervalMillis
+0x1015d7e75: sessionReplay
+0x1015d7f23: urlSessionDelegate
+0x1015d8054: experimental
+0x1015d86b8: Experimental auto-tracking of FileManager is disabled
+0x1015d8a59: SentryNetworkTracker automatically started HTTP span for sessionTask: %@
+0x1015d8b0e: SentryNetworkTracker finished HTTP span for sessionTask
+0x1015d961d: Options of the client are nil. Not starting a session.
+0x1015d9654: Release name of the options of the client is nil. Not starting a session.
+0x1015d969e: No session to end with timestamp.
+0x1015d96c0: No cached session to close.
+0x1015d96dc: A cached session was found.
+0x1015d9709: No timestamp to close session was provided. Closing as abnormal. Using session's start time %@
+0x1015d9768: Closing cached session as exited.
+0x1015d978a: Capturing session with status: %@
+0x1015d97ac: @"SentrySession"8@?0
+0x1015d97ec: Ending session with status: %@
+0x1015d980b: Session is nil.
+0x1015dad6f: Could not create MessagePack for session replay envelope item.
+0x1015daf5d: /Users/runner/work/sentry-cocoa/sentry-cocoa/Sources/Sentry/SentrySessionReplaySyncC.c
+0x1015dafb4: Could not copy the path to save session replay in case of an error. File path: %s
+0x1015dc347: Could not migrate session init, because storing the updated envelope failed: %@
+0x1015dceca: sessionsSinceLastCrash
+0x1015e0fb3: session.current
+0x1015e0fc3: session.crashed
+0x1015e158c: Writing session: %@
+0x1015e15a0: Failed to write session data.
+0x1015e15be: Deleting session: %@
+0x1015e15d3: Reading from session: %@
+0x1015e1600: Data stored in session: '%@' was not parsed as session.
+0x1015e2036: sessionReplaySettings
+0x1015e2118: /Users/runner/work/sentry-cocoa/sentry-cocoa/Sources/Sentry/SentrySessionReplayIntegration.m
+0x1015e21db: io.sentry.session-replay
+0x1015e224e: This session was rate limited. Not starting session replay until next app session
+0x1015e22c0: Rate limiting is active for replays. Stopping session replay until next session.
+0x1015e2b14: cookies
+0x1015e2bb0: _TtP6Sentry27SentrySessionReplayDelegate_
+0x1015e4880: _TtC6Sentry20URLSessionTaskHelper
+0x1015e4bd0: _TtP6Sentry21SentrySessionListener_
+0x1015e4c00: v24@0:8@"SentrySession"16
+0x1015e5170: _TtC6Sentry25SentryExperimentalOptions
+0x1015e5560: sessionSampleRate
+0x1015e5670: sessionSegmentDuration
+0x1015e56a0: Tf,N,VsessionSampleRate
+0x1015e5750: Td,N,R,VsessionSegmentDuration
+0x1015e6690: _TtC6Sentry19SentrySessionReplay
+0x1015e66ec: isFullSession
+0x1015e66fb: sessionReplayId
+0x1015e6742: sessionStart
+0x1015e67b7: isSessionPaused
+0x1015e6830: TB,N,VisFullSession
+0x1015e6850: T@"_TtC6Sentry8SentryId",N,&,VsessionReplayId
+0x1015e6880: TB,N,VisSessionPaused
+0x1015e6990: /Users/runner/work/sentry-cocoa/sentry-cocoa/Sources/Swift/Integrations/SessionReplay/SentrySessionReplay.swift
+0x1015e6a00: Can't create session replay segment folder. Error: 
+0x1015e6a70: Sentry.SentrySessionReplay
+0x1015e80d0: /Users/runner/work/sentry-cocoa/sentry-cocoa/Sources/Swift/Integrations/SessionReplay/SentryOnDemandReplay.swift
+0x1015e82a0: autoHttpNSURLSession
+0x1015e83e0: auto.http.ns_url_session

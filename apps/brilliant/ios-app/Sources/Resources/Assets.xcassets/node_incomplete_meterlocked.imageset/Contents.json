@@ -1,0 +1,13 @@
+{
+  "images": [
+    {
+      "filename": "node_incomplete_meterlocked@3x.png",
+      "idiom": "universal",
+      "scale": "3x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

@@ -1,0 +1,157 @@
+[?] enum PaywallPath (0x10163ebe8)
+    case postEvents: 
+[?] struct ColorScheme (0x101640838)
+    let light: <ColorInfo>
+    let dark: <indsym>Sg
+[?] enum ColorInfo (0x101640854)
+    case hex: SS
+    case alias: SS
+    case linear: Si_Say<GradientPoint>Gt
+    case radial: Say<GradientPoint>G
+[?] enum FontWeight (0x1016409a4)
+    case extraLight: 
+    case thin: 
+    case light: 
+    case regular: 
+    case medium: 
+    case semibold: 
+    case bold: 
+    case extraBold: 
+    case black: 
+[?] enum FontSize (0x1016409c0)
+    case headingXXL: 
+    case headingXL: 
+    case headingL: 
+    case headingM: 
+    case headingS: 
+    case headingXS: 
+    case bodyXL: 
+    case bodyL: 
+    case bodyM: 
+    case bodyS: 
+[?] enum ColorInfo.CodingKeys (0x101640bc0)
+    case type: 
+    case value: 
+    case degrees: 
+    case points: 
+[?] enum ColorScheme.CodingKeys (0x101640be4)
+    case light: 
+    case dark: 
+[?] enum ColorInfo.ColorInfoTypes (0x101640c74)
+    case hex: 
+    case alias: 
+    case linear: 
+    case radial: 
+[?] enum PaywallEvent.CodingKeys (0x101641b44)
+    case id: 
+    case version: 
+    case type: 
+    case appUserID: 
+    case sessionID: 
+    case offeringID: 
+    case paywallRevision: 
+    case timestamp: 
+    case displayMode: 
+    case darkMode: 
+    case localeIdentifier: 
+[?] enum PaywallEvent.EventType (0x101641b60)
+    case impression: 
+    case cancel: 
+    case close: 
+[?] struct PaywallEvent (0x101641b7c)
+    let id: SSSg
+    let version: Si
+    var type: <EventType>
+    var appUserID: SS
+    var sessionID: SS
+    var offeringID: SS
+    var paywallRevision: Si
+    var timestamp: <indsym>
+    var displayMode: <indsym>
+    var darkMode: Sb
+    var localeIdentifier: SS
+[?] enum <anon>.URLSessionKey (0x10165b170)
+[?] struct UserData (0x101665300)
+    var cards: Say<indsym>G
+    var validationErrors: Say<Error>G
+    var lastSyncAt: <indsym>Sg
+[?] struct SessionEnd (0x1016657fc)
+    let duration: Si
+[?] struct UserAlias (0x101665818)
+    let alias: SS
+    let label: SS
+[?] struct UserCustomAttributeIncrement (0x101665834)
+    let key: SS
+    let increment: Si
+[?] struct UserCustomAttributeAddToStringArray (0x101665850)
+    let key: SS
+    let value: SS
+[?] struct UserCustomAttributeRemoveFromStringArray (0x10166586c)
+    let key: SS
+    let value: SS
+[?] struct UserCustomAttributeSetArray (0x101665888)
+    let key: SS
+    let value: SaySSGSg
+[?] struct UserCustomAttributeRemoveLocation (0x1016658a4)
+    let key: SS
+[?] struct UserCustomAttributeSetLocation (0x101665af0)
+    let key: SS
+    let location: <indsym>
+[?] struct UserCustomAttributeMergeNestedDictionary (0x101665b44)
+    let key: SS
+    let value: SDySS<indsym>GSg
+[?] enum SessionEnd.CodingKeys (0x101665b60)
+    case duration: 
+[?] enum UserAlias.CodingKeys (0x101665b7c)
+    case alias: 
+    case label: 
+[?] enum UserCustomAttributeIncrement.CodingKeys (0x101665b98)
+    case key: 
+    case increment: 
+[?] enum UserCustomAttributeAddToStringArray.CodingKeys (0x101665bbc)
+    case key: 
+    case value: 
+[?] enum UserCustomAttributeRemoveFromStringArray.CodingKeys (0x101665be0)
+    case key: 
+    case value: 
+[?] enum UserCustomAttributeSetArray.CodingKeys (0x101665bfc)
+    case key: 
+    case value: 
+[?] enum UserCustomAttributeRemoveLocation.CodingKeys (0x101665c20)
+    case key: 
+[?] enum UserCustomAttributeSetLocation.CodingKeys (0x101665e6c)
+    case key: 
+    case latitude: 
+    case longitude: 
+[?] enum UserCustomAttributeMergeNestedDictionary.CodingKeys (0x101665ea4)
+    case key: 
+    case value: 
+[?] struct UserData (0x1016660e8)
+    var featureFlags: Shy<indsym>G
+    var shouldNotifySubscribers: Sb
+[?] enum Context.UserIDMatchBehavior (0x1016668a4)
+    case enforce: SSSg6userID_t
+    case ignore: 
+[?] class InAppMessageRaw.Color (0x101666b50)
+    let lock: So15NSRecursiveLockC
+    var _color: <indsym>
+[?] struct Color (0x101666fcc)
+    var rawValue: <indsym>
+[?] enum MessageClose.UserInteractionCodingKeys (0x1016670c0)
+[?] struct UserData (0x101667ac8)
+    var cards: Say<indsym>G
+    var lastSyncAt: <indsym>Sg
+[?] class <anon>.UserDefaultsPersistence (0x101668540)
+    let userDefaults: So14NSUserDefaultsC
+    let sizeLimit: <indsym>
+    let compression: Sb
+    let namespace: SS
+    let queue: So17OS_dispatch_queueC
+    var $__lazy_storage_$_sizeMap: SDySS<indsym>GSg
+[?] enum SessionEvent (0x1016696bc)
+    case started: <indsym>
+    case ended: <indsym>
+[?] class User (0x101669dc4)
+    let viewStore: <indsym>
+    let lock: So15NSRecursiveLockC
+    var _id: SSSg

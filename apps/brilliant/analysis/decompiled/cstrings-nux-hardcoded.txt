@@ -1,0 +1,49 @@
+0x101559160: foundational-math
+0x101559180: computer-science
+0x101559191: data-analysis
+0x1015591a7: advanced-math
+0x1015591c0: logical-reasoning
+0x1015591d2: puzzles
+0x1015591e0: mind-bending-math
+0x101559490: thinking-in-code
+0x10155aaf0: topic-computer-science
+0x10155ab30: KojiNUX_Topic_topic-computer-science
+0x10155ac80: KojiNUX_HabitTime_Morning
+0x10155ad00: KojiNUX_HabitTime_QuickBreak
+0x10155ad70: KojiNUX_HabitTime_NightlyRitual
+0x10155add0: KojiNUX_HabitTime_AnotherTime
+0x10155b140: KojiNUX_DailyGoal_Clock-5
+0x10155b160: KojiNUX_DailyGoal_Clock-10
+0x10155b180: KojiNUX_DailyGoal_Clock-15
+0x10155b1a0: KojiNUX_DailyGoal_Clock-20
+0x10155b740: “Brilliant! The premium subscription is absolutely worth it. I'm solving puzzles every free moment! A must-have for people looking for mental challenges.”
+
+– R.T.
+0x10155f690: https://ds055uzetaobb.cloudfront.net/category-images/computer-science-9mKBqy.png
+0x10155f740: https://ds055uzetaobb.cloudfront.net/category-images/foundational-math-lI90N2.png
+0x10155f870: https://ds055uzetaobb.cloudfront.net/category-images/data-analysis-FD1qKK.png
+0x10155f900: https://ds055uzetaobb.cloudfront.net/category-images/advanced-math-jZJZQD.png
+0x10156d020: Learning a little each day is one of the most important things you can do. Brilliant keeps you on track—with lessons, puzzles, and daily motivation designed for you.
+0x10156d0d0: Brilliant helps elevate STEM learning in your classroom every day—with lessons, puzzles, and daily motivation designed to engage.
+0x10156d160: Brilliant helps your child to succeed every day—with lessons, puzzles, and daily motivation designed to engage.
+0x10156d1e0: Learning a little each day is one of the most important things you can do to stay sharp. Brilliant keeps you on track—with lessons, puzzles, and daily motivation designed for you.
+0x10156d2a0: Learning a little each day is one of the most important things you can do to reach your professional goals. Brilliant keeps you on track—with lessons, puzzles, and daily motivation designed for you.
+0x10156d370: Learning a little each day is one of the most important things you can do to reach your academic goals. Brilliant keeps you on track—with lessons, puzzles, and daily motivation designed for you.
+0x10156d7e0: "Brilliant is absolutely a good choice if you want to learn or re-learn anything objective (math, science, etc.). The lessons are more like puzzles.... If school math looked like this, nobody would think ‘math is hard.’"
+
+— Joel M.
+0x10156e3c0: Brilliant/NuxQuestionView.swift
+0x10156e3e0: /Users/vagrant/git/Brilliant/UI/NUX/UI/Pages/NuxQuestionView.swift
+0x1015716e0: Bonus math, science, & CS puzzles
+0x101572230: data-analysis-fundamentals
+0x1015723a0: computer-science-essentials
+0x101572460: computer-science-algorithms
+0x101572d90: 600+ Math puzzles
+0x101572db0: PaywallCourseIcon_MathPuzzles
+0x101572dd0: 300+ Science puzzles
+0x101572df0: PaywallCourseIcon_SciencePuzzles
+0x101572eb0: computer-science-puzzles
+0x101572ed0: 40+ Computer Science puzzles
+0x101572ef0: PaywallCourseIcon_CSPuzzles
+0x101574750: https://d3qjle651ffvx1.cloudfront.net/category-images/Foundational-Math-h8Jpg5.png
+0x101595cc0: mutation SaveNuxAnswers($questionAnswers: [NuxQuestionAnswer!]!) { saveNuxAnswers(input: { questionAnswers: $questionAnswers }) { __typename _ } }

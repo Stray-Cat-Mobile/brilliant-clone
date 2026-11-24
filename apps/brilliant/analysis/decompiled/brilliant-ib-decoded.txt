@@ -1,0 +1,28 @@
+=== None (format=None, objs=4) ===
+  doc keys: ['relative_path', 'archive_sha256', 'document_kind', 'object_count', 'connection_count', 'hierarchy_complete']
+=== None (format=None, objs=36) ===
+  doc keys: ['relative_path', 'archive_sha256', 'document_kind', 'object_count', 'connection_count', 'hierarchy_complete']
+=== None (format=None, objs=5) ===
+  doc keys: ['relative_path', 'archive_sha256', 'document_kind', 'object_count', 'connection_count', 'hierarchy_complete']
+=== None (format=None, objs=15) ===
+  doc keys: ['relative_path', 'archive_sha256', 'document_kind', 'object_count', 'connection_count', 'hierarchy_complete']
+=== None (format=None, objs=187) ===
+  doc keys: ['relative_path', 'archive_sha256', 'document_kind', 'object_count', 'connection_count', 'hierarchy_complete']
+=== None (format=None, objs=237) ===
+  doc keys: ['relative_path', 'archive_sha256', 'document_kind', 'object_count', 'connection_count', 'hierarchy_complete']
+=== None (format=None, objs=191) ===
+  doc keys: ['relative_path', 'archive_sha256', 'document_kind', 'object_count', 'connection_count', 'hierarchy_complete']
+=== None (format=None, objs=209) ===
+  doc keys: ['relative_path', 'archive_sha256', 'document_kind', 'object_count', 'connection_count', 'hierarchy_complete']
+=== None (format=None, objs=295) ===
+  doc keys: ['relative_path', 'archive_sha256', 'document_kind', 'object_count', 'connection_count', 'hierarchy_complete']
+=== None (format=None, objs=209) ===
+  doc keys: ['relative_path', 'archive_sha256', 'document_kind', 'object_count', 'connection_count', 'hierarchy_complete']
+=== None (format=None, objs=865) ===
+  doc keys: ['relative_path', 'archive_sha256', 'document_kind', 'object_count', 'connection_count', 'hierarchy_complete']
+=== None (format=None, objs=13) ===
+  doc keys: ['relative_path', 'archive_sha256', 'document_kind', 'object_count', 'connection_count', 'hierarchy_complete']
+=== None (format=None, objs=35) ===
+  doc keys: ['relative_path', 'archive_sha256', 'document_kind', 'object_count', 'connection_count', 'hierarchy_complete']
+=== None (format=None, objs=6) ===
+  doc keys: ['relative_path', 'archive_sha256', 'document_kind', 'object_count', 'connection_count', 'hierarchy_complete']

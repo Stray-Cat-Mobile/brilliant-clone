@@ -1,0 +1,194 @@
+0x101557b90: clicked_what_are_leagues
+0x101558720: leagues_updates_enabled
+0x101558760: leagues_alerts_enabled
+0x101558780: Alerts (sent when Leagues are closing, or you're at risk of demotion)
+0x1015589b0: leagues-dropdown_v1_071124
+0x1015589d0: leagues-placement-long_v1_071124
+0x101558a00: leagues-placement-medium_v1_071124
+0x101558a30: leagues-placement-short_v1_071124
+0x101558a60: leagues-placement-single_v1_071124
+0x101558a90: leagues-placement-top3_v1_071124
+0x101558ac0: leagues-unlocked-complete_v1_071124
+0x101558af0: leagues-unlocked-partone_v1_071124
+0x101558b20: leagues-unlocked-parttwo_v1_071124
+0x101558be0: welcome-to-leagues-earn-xp-to-get-ahead_v1_071124
+0x101558c20: welcome-to-leagues-level-up-each-week_v1_071124
+0x101558c50: welcome_to_leagues_v1_071124
+0x101559030: /api/v4/leagues/current/
+0x101559050: /api/v4/leagues/welcome_to_leagues_dismissed/
+0x101559080: /api/v4/leagues/viewed_endstate/
+0x10155954f: enable_leagues
+0x10155a170: gameboardICP_blorbArrives
+0x10155a190: gameboardICP_blorbMoves
+0x10155a1b0: gameboardICP_blorbIdle
+0x10155a1f0: gameboardICP_blorbStartLesson
+0x10155a33e: leaguesDropdown
+0x10155a350: leaguesPlacementLong
+0x10155a370: leaguesPlacementMedium
+0x10155a390: leaguesPlacementShort
+0x10155a3b0: leaguesPlacementSingle
+0x10155a3d0: leaguesPlacementTop3
+0x10155a3f0: leaguesUnlockedComplete
+0x10155a410: leaguesUnlockedPartOne
+0x10155a430: leaguesUnlockedPartTwo
+0x10155a450: welcomeToLeagues
+0x10155a470: welcomeToLeaguesEarnXpToGetAhead
+0x10155a4a0: welcomeToLeaguesLevelUpEachWeek
+0x10155a542: xpTally1
+0x10155a54b: xpTally2
+0x10155a554: xpTally3
+0x10155a55d: xpTally4
+0x10155a566: xpTally5
+0x10155a56f: xpTallyFinal
+0x10155a57c: xpTallyLifetime
+0x10155a590: inLesson_continue
+0x10155a5b0: inLesson_correct
+0x10155a5d0: inLesson_drag_released
+0x10155a5f0: inLesson_drag_started
+0x10155a610: inLesson_endstate
+0x10155a622: inLesson_hint
+0x10155a630: inLesson_incorrect
+0x10155a650: inLesson_lightweight_choice
+0x10155a66c: inLesson_skip
+0x10155a680: inLesson_start_lesson
+0x10155a6a0: inLesson_toggle_off
+0x10155a6c0: inLesson_toggle_on
+0x10155a870: has_unlocked_leagues
+0x10155a890: welcome_to_leagues_dismissed
+0x10155a920: xp_needed_to_join_leagues
+0x10155aa90: KojiNUX_Topic_topic-math
+0x10155aad0: KojiNUX_Topic_topic-science
+0x10155ab30: KojiNUX_Topic_topic-computer-science
+0x10155aba0: KojiNUX_Topic_topic-data-science-analysis
+0x10155ac80: KojiNUX_HabitTime_Morning
+0x10155ad00: KojiNUX_HabitTime_QuickBreak
+0x10155ad70: KojiNUX_HabitTime_NightlyRitual
+0x10155add0: KojiNUX_HabitTime_AnotherTime
+0x10155ae20: KojiNUX_Math_arithmetic
+0x10155ae70: KojiNUX_Math_basic-algebra
+0x10155aee0: KojiNUX_Math_algebra
+0x10155af30: KojiNUX_Math_calculus
+0x10155b000: KojiNUX_Persona_Graph
+0x10155b040: KojiNUX_Persona_Target
+0x10155b080: KojiNUX_Persona_Journal
+0x10155b0c0: KojiNUX_Persona_Rocket
+0x10155b100: KojiNUX_Persona_Apple
+0x10155b120: KojiNUX_Persona_Unicorn
+0x10155b140: KojiNUX_DailyGoal_Clock-5
+0x10155b160: KojiNUX_DailyGoal_Clock-10
+0x10155b180: KojiNUX_DailyGoal_Clock-15
+0x10155b1a0: KojiNUX_DailyGoal_Clock-20
+0x10155b1c0: KojiNUX_Data_beginner
+0x10155b210: KojiNUX_Data_novice
+0x10155b280: KojiNUX_Data_intermediate
+0x10155b2d0: KojiNUX_Data_advanced
+0x10155b2f0: KojiNUX_CS_beginner
+0x10155b340: KojiNUX_CS_novice
+0x10155b390: KojiNUX_CS_intermediate
+0x10155b3d0: KojiNUX_CS_advanced
+0x10155b3e4: koji_intro
+0x10155bca0: highlight_leagues_tab
+0x10155f9a0: koji_gameboard_mar_17_25
+0x10155f9c0: koji_lihp-gameboard_dec_05_24
+0x10155fa00: leagues_aug_26_24
+0x10155fa40: nux_koji_reactions
+0x10155fa80: nux_apr_29_24-KojiNux
+0x10155faa0: KOJI_paywall_Apr_19_24
+0x10155fae0: koji_gameboard_jan_27_25
+0x10155fb00: Koji_Lesson_Intro_Oct_08
+0x10155fb20: koji_endstate_ daily_habit_intro
+0x10155fb50: KOJI_endstate_Feb_03_25
+0x101561d00: welcomeToLeaguesDismissed
+0x1015620fb: _blorbLocation
+0x101562110: _showTopBlorbButton
+0x101562130: _showBottomBlorbButton
+0x101562147: _blorbState
+0x101562940: blorb_enter_lesson
+0x101563ef0: init(webURL:animationName:fit:alignment:autoPlay:loadCdn:artboardName:)
+0x101563f40: init(webURL:stateMachineName:fit:alignment:autoPlay:loadCdn:artboardName:)
+0x101563f90: init(fileName:extension:in:stateMachineName:fit:alignment:autoPlay:artboardName:loadCdn:customLoader:)
+0x101564000: init(_:animationName:fit:alignment:autoPlay:artboardName:)
+0x101564040: init(_:stateMachineName:fit:alignment:autoPlay:artboardName:)
+0x101564080: init(fileName:extension:in:animationName:fit:alignment:autoPlay:artboardName:preferredFramesPerSecond:loadCdn:customLoader:)
+0x101564440: koji_appear_enter
+0x101564460: koji_enter_lesson
+0x1015645b0: koji_phone_error
+0x101564750: content_metering_flat_koji_key
+0x101564a25: _animateBlorbUp
+0x101564a80: animateBlorbUpDelay
+0x101564f30: koji_key_content_currency
+0x101564f50: koji_key_rainbow
+0x101565120: _blorbBiggerSize
+0x101565160: _blorbOffsetMultiplier
+0x1015652b0: _TtC9Brilliant16EndstateBlorbRVM
+0x1015653d0: Brilliant.EndstateBlorbRVM
+0x1015655a6: _showLeaguesNUX
+0x101565630: Brilliant/LessonEndstateLeaguesNuxView.swift
+0x101565660: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/Leagues/LessonEndstateLeaguesNuxView.swift
+0x1015656e0: leagues_unlocked
+0x101565700: leagues_leaderboard
+0x101565720: What are Leagues?
+0x1015657f0: Leagues unlocked!
+0x101565d10: Welcome to Leagues
+0x101566660: streak-commit-blorb-NOMETER
+0x101566740: blorb_ChargeLevel
+0x101566920: what_are_leagues_screen_three
+0x101566940: what_are_leagues_screen_two
+0x101566960: what_are_leagues_screen_one
+0x101567040: leaguesOptOutOrLockedDetails
+0x10156730a: tangramsVM
+0x1015673e0: _shouldDisplayKoji
+0x101567450: Koji Lesson Intro
+0x1015687b0: Unlock leagues and let the games begin!
+0x101568920: /Users/vagrant/git/Brilliant/UI/Leagues/Leaderboard Tab/LeaderboardIntroView.swift
+0x1015689b0: /Users/vagrant/git/Brilliant/UI/Leagues/Leaderboard Tab/LeaderboardTabView.swift
+0x101568a40: /Users/vagrant/git/Brilliant/UI/Leagues/Leaderboard Tab/LeaderboardWeekEndstateView.swift
+0x101568b80: koji_looking_down
+0x101568de0: Koji Reaction Full
+0x10156b170: _TtC9Brilliant26NuXKojiReactsRiveViewModel
+0x10156b1e0: Brilliant.NuXKojiReactsRiveViewModel
+0x10156b270: nux greenNode_Koji
+0x10156b550: KojiNUXInterestEarth
+0x10156b5a0: KojiNUXInterestRubixCube
+0x10156b5e0: KojiNUXInterestPencil
+0x10156b600: KojiNUXInterestLooking
+0x10156b690: KojiNUXInterestComputer
+0x10156b760: KojiNUXInterestMagnifyingGlass
+0x10156f180: blorbVideoContainer
+0x10156fa00: T@"UIView",N,W,VblorbVideoContainer
+0x101571520: TrialPaywall202503_koji
+0x101573050: experimentOverrides.json
+0x101573070: appStoreReviewRequestDates.json
+0x1015944a0: fragment LeaguePlayer on LeaguesPlayer { __typename activeCohortXp avatarColor avatarUrl name prevRank rank uuid }
+0x101598700: query InAppMessage { inAppMessage { __typename inAppMessageType inAppMessageVariant title ctaLabel subtitle imageUrl ctaUrl riveData { __typename fileUrl artboard stateMachine } } }
+0x101598850: xpToUnlockLeagues
+0x101599de0: LeaguesPreviousCohortResults
+0x101599e00: LeaguesSuggestedContent
+0x101599e20: LeaguesUpdateLastViewedRankPayload
+0x10159a280: LeaguesLockedLeaguesInactiveLeaguesActive
+0x1015a8e50: %@/sdk/uriskiplist_v%ld.json
+0x1015a9e76: Invalid CPP Level set in branch.json: %@
+0x1015ab742: Failed to parse branch.json
+0x1015ab75e: Contents of branch.json should be a JSON object.
+0x1015ab78f: Failed to load branch.json
+0x1015ab7d8: No branch.json in app bundle
+0x1015bda3e: stateMachine
+0x1015bda80: leagues
+0x1015bf070: artboard
+0x1015bf140: _TtC25BrilliantGraphQLTestMocks13LeaguesActive
+0x1015bf170: _TtC25BrilliantGraphQLTestMocks15LeaguesInactive
+0x1015bf1b0: _TtC25BrilliantGraphQLTestMocks13LeaguesLocked
+0x1015bf200: _TtC25BrilliantGraphQLTestMocks13LeaguesPlayer
+0x1015bf240: _TtC25BrilliantGraphQLTestMocks28LeaguesPreviousCohortResults
+0x1015bf280: _TtC25BrilliantGraphQLTestMocks23LeaguesSuggestedContent
+0x1015bf2d0: _TtC25BrilliantGraphQLTestMocks34LeaguesUpdateLastViewedRankPayload
+0x1015bf330: _TtC25BrilliantGraphQLTestMocks11LeaguesWeek
+0x1015c1200: Apollo.JSONRequest
+0x1015d6a2e: MXDiagnosticPayload.json
+0x1015d71f1: %s/%s-report-%016llx.json
+0x1015d7227: %s-report-%%llx.json
+0x1015d723c: %s/%s-report-%%llx.json
+0x1015d9e4c: %s/Data/CrashState.json
+0x1015da0a1: view-hierarchy.json
+0x1015e107d: app.hang.event.json
+0x1015e1728: %f-%05lu-%@.json

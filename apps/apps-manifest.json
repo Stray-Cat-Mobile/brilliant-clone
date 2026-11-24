@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "brilliant",
+    "displayName": "Brilliant",
+    "targetName": "Brilliant",
+    "bundleIdentifier": "com.rebuild.brilliant",
+    "originalBundleIdentifier": "com.brilliant.Brilliant",
+    "originalVersion": "8.32.1",
+    "originalMinimumOSVersion": "16.0",
+    "targetDevice": "iPhone XS Max (iPhone11,6 / 414x896 @3x / arm64)",
+    "targetOS": "iOS 16.1.1",
+    "deploymentTarget": "16.0",
+    "signingMode": "unsigned-adhoc-trollstore-sideloadly",
+    "projectSpec": "apps/brilliant/ios-app/project.yml",
+    "status": "ready-for-ci"
+  }
+]

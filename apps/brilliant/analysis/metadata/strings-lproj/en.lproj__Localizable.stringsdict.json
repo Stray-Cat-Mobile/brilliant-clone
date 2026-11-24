@@ -1,0 +1,65 @@
+{
+  "courses": {
+    "NSStringLocalizedFormatKey": "%#@value@",
+    "value": {
+      "NSStringFormatSpecTypeKey": "NSStringPluralRuleType",
+      "NSStringFormatValueTypeKey": "d",
+      "one": "%d course",
+      "other": "%d courses"
+    }
+  },
+  "currentStreak": {
+    "NSStringLocalizedFormatKey": "%#@value@",
+    "value": {
+      "NSStringFormatSpecTypeKey": "NSStringPluralRuleType",
+      "NSStringFormatValueTypeKey": "d",
+      "one": "Current streak %d day",
+      "other": "Current streak %d days"
+    }
+  },
+  "expiresInDays": {
+    "NSStringLocalizedFormatKey": "%#@value@",
+    "value": {
+      "NSStringFormatSpecTypeKey": "NSStringPluralRuleType",
+      "NSStringFormatValueTypeKey": "d",
+      "one": "Expires in %d day",
+      "other": "Expires in %d days"
+    }
+  },
+  "expiresInHours": {
+    "NSStringLocalizedFormatKey": "%#@value@",
+    "value": {
+      "NSStringFormatSpecTypeKey": "NSStringPluralRuleType",
+      "NSStringFormatValueTypeKey": "d",
+      "one": "Expires in %d hour",
+      "other": "Expires in %d hours"
+    }
+  },
+  "longestStreak": {
+    "NSStringLocalizedFormatKey": "%#@value@",
+    "value": {
+      "NSStringFormatSpecTypeKey": "NSStringPluralRuleType",
+      "NSStringFormatValueTypeKey": "d",
+      "one": "Longest streak %d day",
+      "other": "Longest streak %d days"
+    }
+  },
+  "reminderSnoozeDays": {
+    "NSStringLocalizedFormatKey": "%#@value@",
+    "value": {
+      "NSStringFormatSpecTypeKey": "NSStringPluralRuleType",
+      "NSStringFormatValueTypeKey": "d",
+      "one": "%d day",
+      "other": "%d days"
+    }
+  },
+  "youExtendedYourStreak": {
+    "NSStringLocalizedFormatKey": "%#@value@",
+    "value": {
+      "NSStringFormatSpecTypeKey": "NSStringPluralRuleType",
+      "NSStringFormatValueTypeKey": "d",
+      "one": "You started a %d day streak!",
+      "other": "You extended your streak to %d days!"
+    }
+  }
+}

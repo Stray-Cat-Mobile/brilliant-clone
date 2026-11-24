@@ -1,0 +1,49 @@
+CustomPushNote
+NotificationService
+_TtC14CustomPushNote19NotificationService
+v32@0:8@16@?24
+v16@0:8
+@16@0:8
+bestAttemptContent
+contentHandler
+originalContent
+abortOnAttachmentFailure
+[APPBOY] Displaying original content.
+Service extension called, displaying original content.
+[APPBOY] Push with mutable content received.
+Push is not from Appboy.
+Push has no attachment.
+[APPBOY] Attachment URL string is 
+Push attachment has no type.
+[APPBOY] Attachment type is 
+v32@?0@"NSURL"8@"NSURLResponse"16@"NSError"24
+Error fetching attachment, displaying content unaltered: 
+[Appboy] Data fetched from server, processing with temporary file url 
+Failed to move file path.
+Attachment returned error.
+bestAttemptContent is nil
+content
+attachmentWithIdentifier:URL:options:error:
+setAttachments:
+.cxx_destruct
+dealloc
+defaultManager
+defaultSessionConfiguration
+didReceiveNotificationRequest:withContentHandler:
+downloadTaskWithURL:completionHandler:
+moveItemAtURL:toURL:error:
+mutableCopy
+resume
+serviceExtensionTimeWillExpire
+sessionWithConfiguration:
+userInfo
+So30UNNotificationServiceExtensionC
+So28UNMutableNotificationContentCSg
+ySo21UNNotificationContentCcSg
+So21UNNotificationContentCIeyBy_
+So21UNNotificationContentCIegg_
+yyXlG
+bestAttemptContent
+contentHandler
+originalContent
+abortOnAttachmentFailure

@@ -1,0 +1,143 @@
+0x101558570: https://brilliant.org/terms-of-use/
+0x1015585a0: https://brilliant.org/privacy_policy/
+0x101558600: https://brilliant.org/account/google/login/?process=connect
+0x101559470: ios@brilliant.org
+0x10155bd30: _TtC9Brilliant10BAnalytics
+0x10155bd50: initializeAnalytics
+0x10155be80: https://in.brilliant.org
+0x10155bf00: 📊 Initializing analytics.
+0x10155bf50: /Users/vagrant/git/Brilliant/Analytics/BAnalytics.swift
+0x10155bf90: Brilliant/BAnalytics.swift
+0x10155c730: v32@0:8@"WKUserContentController"16@"WKScriptMessage"24
+0x10155c8a0: Brilliant/BAnalytics-liveValue.swift
+0x10155c8d0: /Users/vagrant/git/Brilliant/Analytics/BAnalytics-liveValue.swift
+0x10155c9a0: Brilliant/CookieClient.swift
+0x10155c9c0: /Users/vagrant/git/Brilliant/Networking/CookieClient.swift
+0x10155c9fb: cookieClient
+0x10155caf0: https://brilliant.org/process/urlenc/
+0x10155ed00: analytics_identity_override
+0x1015603e0: v40@0:8@"WKWebView"16@"WKNavigationAction"24@?<v@?q>32
+0x101560420: v48@0:8@"WKWebView"16@"WKNavigationAction"24@"WKWebpagePreferences"32@?<v@?q@"WKWebpagePreferences">40
+0x101560490: v40@0:8@"WKWebView"16@"WKNavigationResponse"24@?<v@?q>32
+0x1015604d0: v32@0:8@"WKWebView"16@"WKNavigation"24
+0x101560500: v40@0:8@"WKWebView"16@"WKNavigation"24@"NSError"32
+0x101560540: v40@0:8@"WKWebView"16@"NSURLAuthenticationChallenge"24@?<v@?q@"NSURLCredential">32
+0x1015605a0: v24@0:8@"WKWebView"16
+0x1015605c0: v40@0:8@"WKWebView"16@"NSURLAuthenticationChallenge"24@?<v@?B>32
+0x101560610: v40@0:8@"WKWebView"16@"WKNavigationAction"24@"WKDownload"32
+0x101560650: v40@0:8@"WKWebView"16@"WKNavigationResponse"24@"WKDownload"32
+0x101560700: @"WKWebView"48@0:8@"WKWebView"16@"WKWebViewConfiguration"24@"WKNavigationAction"32@"WKWindowFeatures"40
+0x101560770: v48@0:8@"WKWebView"16@"NSString"24@"WKFrameInfo"32@?<v@?>40
+0x1015607b0: v48@0:8@"WKWebView"16@"NSString"24@"WKFrameInfo"32@?<v@?B>40
+0x1015607f0: v56@0:8@"WKWebView"16@"NSString"24@"NSString"32@"WKFrameInfo"40@?<v@?@"NSString">48
+0x101560850: v56@0:8@"WKWebView"16@"WKSecurityOrigin"24@"WKFrameInfo"32q40@?<v@?q>48
+0x1015608a0: v48@0:8@"WKWebView"16@"WKSecurityOrigin"24@"WKFrameInfo"32@?<v@?q>40
+0x1015608f0: B32@0:8@"WKWebView"16@"WKPreviewElementInfo"24
+0x101560920: @"UIViewController"40@0:8@"WKWebView"16@"WKPreviewElementInfo"24@"NSArray"32
+0x101560970: v32@0:8@"WKWebView"16@"UIViewController"24
+0x1015609a0: v40@0:8@"WKWebView"16@"WKContextMenuElementInfo"24@?<v@?@"UIContextMenuConfiguration">32
+0x101560a00: v32@0:8@"WKWebView"16@"WKContextMenuElementInfo"24
+0x101560a40: v40@0:8@"WKWebView"16@"WKContextMenuElementInfo"24@"<UIContextMenuInteractionCommitAnimating>"32
+0x101560ab0: v40@0:8@"WKWebView"16@"NSString"24@?<v@?q>32
+0x101560ae0: v32@0:8@"WKWebView"16@"<UIEditMenuInteractionAnimating>"24
+0x101560dd0: itms-apps://itunes.apple.com/us/app/brilliant.org-practice-solve/id913335252?ls=1&mt=8&action=write-review
+0x101562090: _analyticsClient
+0x1015623e0: https://help.brilliant.org/en/articles/9740253-why-was-my-course-updated
+0x1015658f0: _TtC9Brilliant31LessonCompleteGameFeelViewModel
+0x1015663e0: Join me at brilliant.org to get smarter with interactive games in math, science, coding & more.
+0x101566bb0: http://help.brilliant.org/en/articles/8507079-streak-charge-faq
+0x101566cb0: Brilliant/LessonCompleteGameFeelView.swift
+0x101566ce0: /Users/vagrant/git/Brilliant/UI/Courses/Lesson/SwiftUI/LessonEndState/GameFeel/LessonCompleteGameFeelView.swift
+0x101567500: currentBlockIndex
+0x101567780: lessonContainer_cookie_error
+0x101567860: blockIndexChanged
+0x101569790: You have already changed your age once. You can send an email to [support@brilliant.org](mailto:support@brilliant.org) if you'd like to change it again.
+0x101569d80: We require you to enter your password in order to verify that you are sure you want to permanently delete your account. If you have fogotten your password, [request a password reset email here.](https://brilliant.org/account/password/reset/?from_deact=true)
+0x10156a170: Please configure your email in your device Settings or reach out to support@brilliant.org directly.
+0x10156a2c8: analytics
+0x10156a430: https://help.brilliant.org
+0x10156a470: There was a problem when attempting to restore your suscription. If you think this is a mistake, please contact us at support@brilliant.org for further help.
+0x10156a7c0: https://brilliant.org/payment_processor/cancel_trial
+0x10156a950: Analytics Debugging
+0x10156ac90: @blackhole.brilliant.org
+0x10156acd0: By tapping 'Sign up', I agree to Brilliant's [Terms](https://brilliant.org/terms-of-use/) and [Privacy Policy](https://brilliant.org/privacy/)
+0x101570a20: There was a problem when validating your purchase. Please contact us at support@brilliant.org and we will help resolve this issue promptly.
+0x101573240: itms-apps://itunes.apple.com/us/app/brilliant.org-practice-solve/id913335252?ls=1&mt=8
+0x101575160: https://brilliant.org/process/experiments
+0x101575db0: checkout.brilliant.org
+0x101575dd0: help.brilliant.org
+0x101575f53: _analytics
+0x101576130: click.brilliant.org
+0x101576150: https://brilliant.org/careers
+0x101598890: cohortAnalyticsId
+0x10159a645: -[SEGAnalytics initWithConfiguration:]
+0x10159a66c: SEGAnalytics.m
+0x10159a782: -[SEGAnalytics identify:traits:options:]
+0x10159a7ec: -[SEGAnalytics track:properties:options:]
+0x10159a834: -[SEGAnalytics screen:properties:options:]
+0x10159a8db: +[SEGAnalytics sharedAnalytics]
+0x10159aa0e: SEGAnalyticsUtils.m
+0x10159ac35: Please use initWithAnalytics:
+0x10159acbd: https://in.brilliant.org/analytics
+0x10159adb3: io.segment.analytics.integration.did.start
+0x10159adf2: -[SEGIntegrationsManager initWithAnalytics:]
+0x10159ae38: io.segment.analytics
+0x10159af5a: analytics.settings.v2.plist
+0x10159b272: io.segment.analytics.segmentio
+0x10159b291: io.segment.analytics.backgroundTask
+0x10159b2b5: analytics-ios
+0x10159b870: _TtP18AnalyticsConnector11EventBridge_
+0x10159b8a0: v24@0:8@?<v@?@"_TtC18AnalyticsConnector14AnalyticsEvent">16
+0x10159b8e0: v24@0:8@"_TtC18AnalyticsConnector14AnalyticsEvent"16
+0x10159b920: _TtP18AnalyticsConnector13IdentityStore_
+0x10159b950: @"_TtC18AnalyticsConnector8Identity"16@0:8
+0x10159b980: v24@0:8@"_TtC18AnalyticsConnector8Identity"16
+0x10159b9b0: @"<_TtP18AnalyticsConnector19IdentityStoreEditor_>"16@0:8
+0x10159b9f0: v32@0:8@"NSString"16@?<v@?@"_TtC18AnalyticsConnector8Identity">24
+0x10159bac0: _TtP10Experiment27ExperimentAnalyticsProvider_
+0x10159baf0: v24@0:8@"<_TtP10Experiment24ExperimentAnalyticsEvent_>"16
+0x10159c030: v16@?0@"_TtC18AnalyticsConnector8Identity"8
+0x10159c060: Timed out waiting for Amplitude Analytics SDK to initialize. You must ensure that the analytics SDK is initialized prior to calling fetch().
+0x10159cd10: _TtP10Experiment24ExperimentAnalyticsEvent_
+0x10159cea0: analyticsProvider
+0x10159d690: T@"<_TtP10Experiment27ExperimentAnalyticsProvider_>",N,R,VanalyticsProvider
+0x10159da40: _TtC10Experiment24SessionAnalyticsProvider
+0x10159daa0: Experiment.SessionAnalyticsProvider
+0x10159dbe0: AnalyticsConnector.AnalyticsConnector
+0x10159dc10: _TtC18AnalyticsConnector18AnalyticsConnector
+0x10159dc60: T@"<_TtP18AnalyticsConnector11EventBridge_>",N,R,VeventBridge
+0x10159dca0: T@"<_TtP18AnalyticsConnector13IdentityStore_>",N,R,VidentityStore
+0x10159dcf0: AnalyticsConnector.AnalyticsEvent
+0x10159dd20: _TtC18AnalyticsConnector14AnalyticsEvent
+0x10159ddd0: _TtC18AnalyticsConnector15EventBridgeImpl
+0x10159de30: AnalyticsConnector.Identity
+0x10159de50: _TtC18AnalyticsConnector8Identity
+0x10159de80: _TtC18AnalyticsConnector17IdentityStoreImpl
+0x10159def0: _TtC18AnalyticsConnector23IdentityStoreEditorImpl
+0x10159df30: AnalyticsConnector.IdentityStoreEditorImpl
+0x10159df60: _TtP18AnalyticsConnector19IdentityStoreEditor_
+0x10159df90: @"<_TtP18AnalyticsConnector19IdentityStoreEditor_>"24@0:8@"NSString"16
+0x10159dfe0: @"<_TtP18AnalyticsConnector19IdentityStoreEditor_>"24@0:8@"NSDictionary"16
+0x1015a7a08: bnc_branch_analytics_manifest
+0x1015abe39: A canonicalIdentifier, canonicalURL, or title are required to uniquely identify content. In order to not break the end user experience with sharing, Branch SDK will proceed to create a URL, but content analytics may not properly include this URL.
+0x1015c2c55: v16@?0@"_TtC18AnalyticsConnector14AnalyticsEvent"8
+0x1015c9f50: analytics_enabled_enter
+0x1015c9f70: analytics_enabled_exit
+0x1015cd304: analyticsEvents
+0x1015d3280: ;
+
+// Send the result or error to the native side using the `adHoc` action.
+function sendToNative(result, error) {
+  window.webkit.messageHandlers.braze.postMessage({
+    method: 'adHoc',
+    argv: ['
+0x1015d3500: 
+  })(args);
+})()
+  .then(result => sendToNative(result, null))
+  .catch(error => sendToNative(null, error));
+
+// Use undefined as return value, the above value is a Promise which is not supported by
+// `WKWebView.evaluateJavaScript(_:completionHandler:)` as return value.
+undefined;
+0x1015e2b14: cookies
