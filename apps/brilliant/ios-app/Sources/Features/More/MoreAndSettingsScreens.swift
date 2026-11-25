@@ -302,7 +302,9 @@ public struct LegalScreen: View {
                 }
             }
             Section("App Version") {
-                Text("Brilliant 8.32.1 (Build 3752) · iOS 16.1.1 Rebuild")
+                let shortVer = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "8.32.2"
+                let buildVer = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "3753"
+                Text("Brilliant \(shortVer) (Build \(buildVer)) · iOS 16.1.1 Rebuild")
                     .font(.brilliant(.regular, size: 13))
                     .foregroundColor(BrilliantColors.inkSecondary)
             }

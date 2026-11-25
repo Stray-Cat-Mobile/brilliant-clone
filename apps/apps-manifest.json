@@ -12,6 +12,8 @@
     "deploymentTarget": "16.0",
     "signingMode": "unsigned-adhoc-trollstore-sideloadly",
     "projectSpec": "apps/brilliant/ios-app/project.yml",
-    "status": "ready-for-ci"
+    "status": "ready-for-ci",
+    "rebuildVersion": "8.32.2",
+    "rebuildBuild": "3753"
   }
 ]
