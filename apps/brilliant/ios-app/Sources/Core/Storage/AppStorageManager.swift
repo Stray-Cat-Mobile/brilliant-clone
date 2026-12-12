@@ -23,6 +23,10 @@ public enum BrilliantDefaultsKey: String, CaseIterable {
     case streakGoalLength = "streak_goal_length"
     case mostRecentTabKey = "mostRecentTabKey"
     case persistedSessionState = "brilliant_rebuild_session_state_v1"
+    case mongoSyncConfig = "sakura_neko_mongo_sync_config_v1"
+    case mongoLastSyncedAt = "sakura_neko_mongo_last_synced_at"
+    case mongoLocalUpdatedAt = "sakura_neko_mongo_local_updated_at"
+    case mongoPendingSync = "sakura_neko_mongo_pending_sync"
 }
 
 public final class UserDefaultsClient {
@@ -92,6 +96,60 @@ public final class UserDefaultsClient {
             return v > 0 ? v : 3
         }
         set { defaults.set(newValue, forKey: BrilliantDefaultsKey.streakGoalLength.rawValue) }
+    }
+
+    public func loadMongoSyncConfig(bundle: Bundle = .main) -> MongoSyncConfig {
+        if let data = defaults.data(forKey: BrilliantDefaultsKey.mongoSyncConfig.rawValue),
+           var decoded = try? JSONDecoder().decode(MongoSyncConfig.self, from: data) {
+            if decoded.syncUserId.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                decoded.syncUserId = deviceId
+            }
+            return decoded
+        }
+
+        var defaultURL = ""
+        var defaultKey = ""
+        if let plistURL = bundle.url(forResource: "Brilliant-URL", withExtension: "plist"),
+           let dict = NSDictionary(contentsOf: plistURL) as? [String: Any] {
+            defaultURL = (dict["mongodb_sync_url"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            defaultKey = (dict["mongodb_sync_api_key"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        return MongoSyncConfig(
+            serverURLString: defaultURL,
+            apiKey: defaultKey,
+            syncUserId: deviceId,
+            autoSyncEnabled: true
+        )
+    }
+
+    public func saveMongoSyncConfig(_ config: MongoSyncConfig) {
+        if let encoded = try? JSONEncoder().encode(config) {
+            defaults.set(encoded, forKey: BrilliantDefaultsKey.mongoSyncConfig.rawValue)
+        }
+    }
+
+    public var mongoLastSyncedAt: Date? {
+        get {
+            let ts = defaults.double(forKey: BrilliantDefaultsKey.mongoLastSyncedAt.rawValue)
+            return ts > 0 ? Date(timeIntervalSince1970: ts) : nil
+        }
+        set {
+            if let newValue {
+                defaults.set(newValue.timeIntervalSince1970, forKey: BrilliantDefaultsKey.mongoLastSyncedAt.rawValue)
+            } else {
+                defaults.removeObject(forKey: BrilliantDefaultsKey.mongoLastSyncedAt.rawValue)
+            }
+        }
+    }
+
+    public var mongoLocalUpdatedAt: String? {
+        get { defaults.string(forKey: BrilliantDefaultsKey.mongoLocalUpdatedAt.rawValue) }
+        set { defaults.set(newValue, forKey: BrilliantDefaultsKey.mongoLocalUpdatedAt.rawValue) }
+    }
+
+    public var mongoHasPendingSync: Bool {
+        get { defaults.bool(forKey: BrilliantDefaultsKey.mongoPendingSync.rawValue) }
+        set { defaults.set(newValue, forKey: BrilliantDefaultsKey.mongoPendingSync.rawValue) }
     }
 
     public func data(forKey key: BrilliantDefaultsKey) -> Data? {
@@ -268,11 +326,28 @@ public final class SessionStore: ObservableObject {
     @Published public var selectedTabIndex: Int = 0
     @Published public var pendingDeepLinkCourseSlug: String?
     @Published public var shouldPresentPaywallSheet: Bool = false
+    @Published public var mongoSyncConfig: MongoSyncConfig
+    @Published public var mongoSyncStatus: MongoSyncStatus
+    @Published public var mongoHasPendingSync: Bool
+    @Published public var mongoRevision: Int = 0
 
     private let defaults: UserDefaultsClient
+    private let mongoClient: MongoSyncAPIClient
 
-    public init(defaults: UserDefaultsClient = .shared) {
+    public init(defaults: UserDefaultsClient = .shared, mongoClient: MongoSyncAPIClient = .shared) {
         self.defaults = defaults
+        self.mongoClient = mongoClient
+        let loadedMongoConfig = defaults.loadMongoSyncConfig()
+        self.mongoSyncConfig = loadedMongoConfig
+        self.mongoHasPendingSync = defaults.mongoHasPendingSync
+        if !loadedMongoConfig.isConfigured {
+            self.mongoSyncStatus = .unconfigured
+        } else if let lastSynced = defaults.mongoLastSyncedAt {
+            self.mongoSyncStatus = .synced(lastSynced)
+        } else {
+            self.mongoSyncStatus = .idle
+        }
+
         if let data = defaults.data(forKey: .persistedSessionState),
            let decoded = try? JSONDecoder().decode(PersistedSessionSnapshot.self, from: data) {
             self.isAuthenticated = decoded.isAuthenticated
@@ -308,8 +383,8 @@ public final class SessionStore: ObservableObject {
         }
     }
 
-    public func persist() {
-        let snapshot = PersistedSessionSnapshot(
+    public func currentSnapshot() -> PersistedSessionSnapshot {
+        PersistedSessionSnapshot(
             isAuthenticated: isAuthenticated,
             hasCompletedOnboarding: hasCompletedOnboarding,
             user: user,
@@ -325,8 +400,37 @@ public final class SessionStore: ObservableObject {
             subjectStats: subjectStats,
             bestCombo: bestCombo
         )
+    }
+
+    public func applySnapshot(_ snapshot: PersistedSessionSnapshot, markDirty: Bool = false) {
+        isAuthenticated = snapshot.isAuthenticated
+        hasCompletedOnboarding = snapshot.hasCompletedOnboarding
+        user = snapshot.user
+        nuxChoices = snapshot.nuxChoices
+        streakStats = snapshot.streakStats
+        meteringState = snapshot.meteringState
+        courses = snapshot.courses
+        learningPaths = snapshot.learningPaths
+        leagueSummary = snapshot.leagueSummary
+        notificationPreferences = snapshot.notificationPreferences
+        completedLessonsCount = snapshot.completedLessonsCount
+        activeProductIdentifier = snapshot.activeProductIdentifier
+        subjectStats = snapshot.subjectStats
+        bestCombo = snapshot.bestCombo
+        persist(markDirty: markDirty)
+    }
+
+    public func persist(markDirty: Bool = true) {
+        let snapshot = currentSnapshot()
         if let encoded = try? JSONEncoder().encode(snapshot) {
             defaults.setData(encoded, forKey: .persistedSessionState)
+        }
+        if markDirty {
+            defaults.mongoLocalUpdatedAt = MongoSyncMergeEngine.isoTimestamp()
+            if mongoSyncConfig.isConfigured {
+                mongoHasPendingSync = true
+                defaults.mongoHasPendingSync = true
+            }
         }
     }
 
@@ -343,6 +447,7 @@ public final class SessionStore: ObservableObject {
             learningPaths[i].isEnrolled = (learningPaths[i].slug == choices.recommendedLearningPathSlug)
         }
         persist()
+        scheduleBackgroundMongoSync()
     }
 
     public func signInDemoOrRemote(email: String, name: String) {
@@ -352,6 +457,7 @@ public final class SessionStore: ObservableObject {
         isAuthenticated = true
         hasCompletedOnboarding = true
         persist()
+        scheduleBackgroundMongoSync()
     }
 
     public func logOut() {
@@ -371,6 +477,7 @@ public final class SessionStore: ObservableObject {
             learningPaths[i].isEnrolled = (learningPaths[i].slug == slug)
         }
         persist()
+        scheduleBackgroundMongoSync()
     }
 
     public func recordSubjectAnswer(subject: NaturalScienceSubject, isCorrect: Bool) {
@@ -408,6 +515,7 @@ public final class SessionStore: ObservableObject {
             )
         }
         persist()
+        scheduleBackgroundMongoSync()
         showToast("Đã đổi tên thành \(trimmed)!", isError: false)
     }
 
@@ -428,6 +536,11 @@ public final class SessionStore: ObservableObject {
         subjectStats = [:]
         bestCombo = 0
         persist()
+        if mongoSyncConfig.isConfigured && mongoSyncConfig.autoSyncEnabled {
+            Task { [weak self] in
+                await self?.pushForceResetToMongoDB()
+            }
+        }
         showToast("Đã đặt lại dữ liệu luyện tập", isError: false)
     }
 
@@ -621,6 +734,7 @@ public final class SessionStore: ObservableObject {
         }
 
         persist()
+        scheduleBackgroundMongoSync()
         return CompletedLessonResult(
             courseSlug: courseSlug,
             courseTitle: courseTitle,
@@ -654,6 +768,7 @@ public final class SessionStore: ObservableObject {
         }
         courses[cIdx].percentComplete = 0
         persist()
+        scheduleBackgroundMongoSync()
         showToast("Đã đặt lại tiến độ chủ đề", isError: false)
     }
 
@@ -662,6 +777,7 @@ public final class SessionStore: ObservableObject {
         defaults.enableSoundEffects = enabled
         SoundEngine.shared.play(enabled ? .toggleOn : .toggleOff)
         persist()
+        scheduleBackgroundMongoSync()
     }
 
     public func toggleHaptics(_ enabled: Bool) {
@@ -669,6 +785,222 @@ public final class SessionStore: ObservableObject {
         defaults.enableHaptics = enabled
         if enabled { HapticClient.shared.play(.tabControlToggle) }
         persist()
+        scheduleBackgroundMongoSync()
+    }
+
+    // MARK: - MongoDB Synchronization
+    public func updateMongoSyncConfig(
+        serverURL: String,
+        apiKey: String,
+        syncUserId: String,
+        autoSyncEnabled: Bool
+    ) {
+        let trimmedURL = serverURL.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedKey = apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedId = syncUserId.trimmingCharacters(in: .whitespacesAndNewlines)
+        let effectiveId = trimmedId.isEmpty ? defaults.deviceId : trimmedId
+
+        let updated = MongoSyncConfig(
+            serverURLString: trimmedURL,
+            apiKey: trimmedKey,
+            syncUserId: effectiveId,
+            autoSyncEnabled: autoSyncEnabled
+        )
+        mongoSyncConfig = updated
+        defaults.saveMongoSyncConfig(updated)
+        if !updated.isConfigured {
+            mongoSyncStatus = .unconfigured
+            mongoHasPendingSync = false
+            defaults.mongoHasPendingSync = false
+        } else {
+            mongoSyncStatus = .idle
+            showToast("Đã lưu cấu hình đồng bộ MongoDB", isError: false)
+        }
+    }
+
+    public func scheduleBackgroundMongoSync() {
+        guard mongoSyncConfig.isConfigured, mongoSyncConfig.autoSyncEnabled else { return }
+        Task { [weak self] in
+            _ = await self?.syncAllWithMongoDB(showToastOnSuccess: false)
+        }
+    }
+
+    @discardableResult
+    public func syncAllWithMongoDB(showToastOnSuccess: Bool = true) async -> Bool {
+        guard mongoSyncConfig.isConfigured else {
+            mongoSyncStatus = .unconfigured
+            if showToastOnSuccess {
+                showToast("Hãy nhập URL máy chủ MongoDB trước", isError: true)
+            }
+            return false
+        }
+
+        mongoSyncStatus = .syncing
+        do {
+            // 1. Pull latest lessons/courses catalog from MongoDB (or seed if empty)
+            let lessonsResp = try await mongoClient.pullLessons(config: mongoSyncConfig)
+            if lessonsResp.courses.isEmpty {
+                _ = try? await mongoClient.pushLessons(courses, config: mongoSyncConfig)
+            } else {
+                courses = MongoSyncMergeEngine.applySyncedCourses(
+                    lessonsResp.courses,
+                    preservingProgressFrom: courses,
+                    completedNodeKeys: []
+                )
+            }
+
+            // 2. Pull remote user progress (if present) and merge locally
+            if let remoteUser = try await mongoClient.pullUser(
+                syncUserId: mongoSyncConfig.syncUserId,
+                config: mongoSyncConfig
+            ) {
+                let mergedSnapshot = MongoSyncMergeEngine.applySyncedUserRecord(
+                    remoteUser,
+                    to: currentSnapshot(),
+                    localUpdatedAt: defaults.mongoLocalUpdatedAt
+                )
+                applySnapshot(mergedSnapshot, markDirty: false)
+            }
+
+            // 3. Push merged user state back to MongoDB
+            let payload = MongoSyncMergeEngine.makeUserSyncPayload(
+                from: currentSnapshot(),
+                syncUserId: mongoSyncConfig.syncUserId,
+                deviceId: defaults.deviceId,
+                clientUpdatedAt: defaults.mongoLocalUpdatedAt ?? MongoSyncMergeEngine.isoTimestamp()
+            )
+            let serverRecord = try await mongoClient.pushUser(payload, config: mongoSyncConfig)
+            let finalSnapshot = MongoSyncMergeEngine.applySyncedUserRecord(
+                serverRecord,
+                to: currentSnapshot(),
+                localUpdatedAt: defaults.mongoLocalUpdatedAt
+            )
+            applySnapshot(finalSnapshot, markDirty: false)
+
+            let now = Date()
+            defaults.mongoLastSyncedAt = now
+            defaults.mongoHasPendingSync = false
+            mongoHasPendingSync = false
+            mongoRevision = serverRecord.revision ?? (mongoRevision + 1)
+            mongoSyncStatus = .synced(now)
+
+            if showToastOnSuccess {
+                showToast("Đồng bộ MongoDB thành công!", isError: false)
+            }
+            return true
+        } catch {
+            if let urlErr = error as? URLError {
+                mongoSyncStatus = .pendingOffline(urlErr.localizedDescription)
+            } else {
+                mongoSyncStatus = .error(error.localizedDescription)
+            }
+            mongoHasPendingSync = true
+            defaults.mongoHasPendingSync = true
+            if showToastOnSuccess {
+                showToast("Đồng bộ thất bại: \(error.localizedDescription)", isError: true)
+            }
+            return false
+        }
+    }
+
+    @discardableResult
+    public func pullLessonsOnlyFromMongoDB() async -> Bool {
+        guard mongoSyncConfig.isConfigured else {
+            mongoSyncStatus = .unconfigured
+            showToast("Hãy cấu hình URL máy chủ MongoDB trước", isError: true)
+            return false
+        }
+        mongoSyncStatus = .syncing
+        do {
+            let lessonsResp = try await mongoClient.pullLessons(config: mongoSyncConfig)
+            if lessonsResp.courses.isEmpty {
+                mongoSyncStatus = .idle
+                showToast("MongoDB chưa có bài học nào", isError: false)
+                return false
+            }
+            courses = MongoSyncMergeEngine.applySyncedCourses(
+                lessonsResp.courses,
+                preservingProgressFrom: courses,
+                completedNodeKeys: []
+            )
+            persist(markDirty: false)
+            let now = Date()
+            defaults.mongoLastSyncedAt = now
+            mongoSyncStatus = .synced(now)
+            showToast("Đã tải \(lessonsResp.courses.count) chủ đề từ MongoDB!", isError: false)
+            return true
+        } catch {
+            mongoSyncStatus = .error(error.localizedDescription)
+            showToast("Không tải được bài học: \(error.localizedDescription)", isError: true)
+            return false
+        }
+    }
+
+    @discardableResult
+    public func pushSeedCoursesToMongoDB() async -> Bool {
+        guard mongoSyncConfig.isConfigured else {
+            mongoSyncStatus = .unconfigured
+            showToast("Hãy cấu hình URL máy chủ MongoDB trước", isError: true)
+            return false
+        }
+        mongoSyncStatus = .syncing
+        do {
+            let res = try await mongoClient.pushLessons(courses, config: mongoSyncConfig)
+            let now = Date()
+            defaults.mongoLastSyncedAt = now
+            mongoSyncStatus = .synced(now)
+            let total = res.totalCourses ?? courses.count
+            showToast("Đã đẩy \(total) chủ đề bài học lên MongoDB!", isError: false)
+            return true
+        } catch {
+            mongoSyncStatus = .error(error.localizedDescription)
+            showToast("Không đẩy được bài học: \(error.localizedDescription)", isError: true)
+            return false
+        }
+    }
+
+    @discardableResult
+    public func testMongoConnection() async -> Bool {
+        guard mongoSyncConfig.trimmedServerURL != nil else {
+            mongoSyncStatus = .unconfigured
+            showToast("URL máy chủ không hợp lệ", isError: true)
+            return false
+        }
+        mongoSyncStatus = .syncing
+        do {
+            let health = try await mongoClient.testHealth(config: mongoSyncConfig)
+            if health.ok {
+                mongoSyncStatus = .idle
+                let dbName = health.database ?? "mongodb"
+                showToast("Kết nối \(dbName) OK (\(health.courses ?? 0) bài, \(health.users ?? 0) user)", isError: false)
+                return true
+            }
+            mongoSyncStatus = .error("Máy chủ chưa sẵn sàng")
+            showToast("Máy chủ MongoDB chưa sẵn sàng", isError: true)
+            return false
+        } catch {
+            mongoSyncStatus = .error(error.localizedDescription)
+            showToast("Lỗi kết nối: \(error.localizedDescription)", isError: true)
+            return false
+        }
+    }
+
+    private func pushForceResetToMongoDB() async {
+        guard mongoSyncConfig.isConfigured else { return }
+        let payload = MongoSyncMergeEngine.makeUserSyncPayload(
+            from: currentSnapshot(),
+            syncUserId: mongoSyncConfig.syncUserId,
+            deviceId: defaults.deviceId,
+            clientUpdatedAt: MongoSyncMergeEngine.isoTimestamp(),
+            forceReset: true
+        )
+        if let record = try? await mongoClient.pushUser(payload, config: mongoSyncConfig) {
+            defaults.mongoLastSyncedAt = Date()
+            defaults.mongoHasPendingSync = false
+            mongoHasPendingSync = false
+            mongoRevision = record.revision ?? mongoRevision
+            mongoSyncStatus = .synced(Date())
+        }
     }
 
     public func showToast(_ message: String, isError: Bool = false) {

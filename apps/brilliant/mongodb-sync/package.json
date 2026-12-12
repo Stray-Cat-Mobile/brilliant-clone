@@ -1,0 +1,15 @@
+{
+  "name": "sakura-neko-mongodb-sync",
+  "version": "1.0.0",
+  "description": "MongoDB synchronization API for Sakura Neko Brain (lessons & user progress)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/seed.js",
+    "test": "node --test test/sync.test.js"
+  },
+  "dependencies": {
+    "mongodb": "^6.12.0"
+  }
+}

@@ -7,6 +7,7 @@ public struct MoreTabView: View {
     @State private var isEditingName: Bool = false
     @State private var draftName: String = ""
     @State private var showResetConfirm: Bool = false
+    @State private var showMongoConfigSheet: Bool = false
 
     public init() {}
 
@@ -22,6 +23,7 @@ public struct MoreTabView: View {
                     VStack(spacing: 18) {
                         catProfileCard
                         subjectPerformanceCard
+                        mongoSyncCard
                         cozySettingsCard
                         resetProgressCard
                         footerNote
@@ -32,6 +34,10 @@ public struct MoreTabView: View {
                 }
             }
             .navigationTitle("Hồ sơ mèo")
+            .sheet(isPresented: $showMongoConfigSheet) {
+                MongoSyncConfigSheet()
+                    .environmentObject(session)
+            }
             .alert("Đặt lại dữ liệu luyện tập?", isPresented: $showResetConfirm) {
                 Button("Đặt lại", role: .destructive) {
                     SoundEngine.shared.play(.missedScore)
@@ -252,6 +258,140 @@ public struct MoreTabView: View {
         )
     }
 
+    private var mongoSyncCard: some View {
+        let statusColor: Color = {
+            switch session.mongoSyncStatus {
+            case .synced: return SakuraTheme.matchaSage
+            case .syncing: return SakuraTheme.skyPhysics
+            case .pendingOffline: return SakuraTheme.amberChemistry
+            case .error: return BrilliantColors.brandRed
+            case .unconfigured, .idle: return SakuraTheme.sakuraDeep
+            }
+        }()
+
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 10) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(statusColor.opacity(0.14))
+                        .frame(width: 36, height: 36)
+                    Image(systemName: "icloud.and.arrow.up.fill")
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundColor(statusColor)
+                }
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Đồng bộ MongoDB")
+                        .font(.brilliant(.bold, size: 17))
+                        .foregroundColor(SakuraTheme.catCocoa)
+                    Text(session.mongoSyncStatus.label)
+                        .font(.brilliant(.regular, size: 12))
+                        .foregroundColor(statusColor)
+                        .lineLimit(2)
+                }
+
+                Spacer()
+
+                if session.mongoHasPendingSync {
+                    Text("Chờ đẩy")
+                        .font(.brilliant(.bold, size: 11))
+                        .foregroundColor(SakuraTheme.amberChemistry)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(Capsule().fill(SakuraTheme.amberChemistry.opacity(0.14)))
+                }
+            }
+
+            HStack(spacing: 8) {
+                Image(systemName: "person.text.rectangle")
+                    .font(.system(size: 12))
+                    .foregroundColor(BrilliantColors.inkSecondary)
+                Text("Mã đồng bộ: \(session.mongoSyncConfig.syncUserId)")
+                    .font(.brilliant(.medium, size: 12))
+                    .foregroundColor(BrilliantColors.inkSecondary)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .fill(SakuraTheme.creamBackground.opacity(0.9))
+            )
+
+            HStack(spacing: 10) {
+                Button {
+                    SoundEngine.shared.play(.lightweightChoice)
+                    HapticClient.shared.play(.systemImpactLight)
+                    if session.mongoSyncConfig.isConfigured {
+                        Task {
+                            _ = await session.syncAllWithMongoDB(showToastOnSuccess: true)
+                        }
+                    } else {
+                        showMongoConfigSheet = true
+                    }
+                } label: {
+                    HStack(spacing: 6) {
+                        if session.mongoSyncStatus == .syncing {
+                            ProgressView()
+                                .tint(.white)
+                        } else {
+                            Image(systemName: "arrow.triangle.2.circlepath")
+                                .font(.system(size: 13, weight: .bold))
+                        }
+                        Text(session.mongoSyncConfig.isConfigured ? "Đồng bộ ngay" : "Thiết lập")
+                            .font(.brilliant(.bold, size: 14))
+                    }
+                    .foregroundColor(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 11)
+                    .background(
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .fill(SakuraTheme.sakuraDeep)
+                    )
+                }
+                .buttonStyle(WarmBouncyButtonStyle())
+                .disabled(session.mongoSyncStatus == .syncing)
+
+                Button {
+                    SoundEngine.shared.play(.lightweightChoice)
+                    HapticClient.shared.play(.systemImpactLight)
+                    showMongoConfigSheet = true
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: "slider.horizontal.3")
+                            .font(.system(size: 13, weight: .bold))
+                        Text("Cài đặt")
+                            .font(.brilliant(.bold, size: 14))
+                    }
+                    .foregroundColor(SakuraTheme.catCocoa)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 11)
+                    .background(
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .fill(SakuraTheme.sakuraBlush.opacity(0.65))
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.2)
+                    )
+                }
+                .buttonStyle(WarmBouncyButtonStyle())
+            }
+        }
+        .padding(18)
+        .background(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(Color.white.opacity(0.96))
+                .shadow(color: SakuraTheme.catCocoa.opacity(0.06), radius: 10, y: 4)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.5)
+        )
+    }
+
     private var cozySettingsCard: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Cài đặt nhẹ nhàng")
@@ -386,3 +526,195 @@ public struct MoreTabView: View {
         }
     }
 }
+
+// MARK: - MongoDB Sync Configuration Sheet
+public struct MongoSyncConfigSheet: View {
+    @EnvironmentObject private var session: SessionStore
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var serverURL: String = ""
+    @State private var apiKey: String = ""
+    @State private var syncUserId: String = ""
+    @State private var autoSyncEnabled: Bool = true
+    @State private var isBusy: Bool = false
+
+    public init() {}
+
+    public var body: some View {
+        NavigationStack {
+            ZStack {
+                SakuraTheme.creamBackground.ignoresSafeArea()
+
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 16) {
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("Máy chủ đồng bộ MongoDB")
+                                .font(.brilliant(.bold, size: 16))
+                                .foregroundColor(SakuraTheme.catCocoa)
+
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text("URL máy chủ Sync API")
+                                    .font(.brilliant(.medium, size: 12))
+                                    .foregroundColor(BrilliantColors.inkSecondary)
+                                TextField("https://sync.example.com hoặc http://192.168.1.10:3000", text: $serverURL)
+                                    .keyboardType(.URL)
+                                    .textInputAutocapitalization(.never)
+                                    .autocorrectionDisabled()
+                                    .font(.brilliant(.medium, size: 14))
+                                    .padding(12)
+                                    .background(RoundedRectangle(cornerRadius: 12).fill(SakuraTheme.creamBackground))
+                                    .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.2))
+                            }
+
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text("API Key (tuỳ chọn)")
+                                    .font(.brilliant(.medium, size: 12))
+                                    .foregroundColor(BrilliantColors.inkSecondary)
+                                SecureField("Để trống nếu máy chủ không bật SYNC_API_KEY", text: $apiKey)
+                                    .textInputAutocapitalization(.never)
+                                    .autocorrectionDisabled()
+                                    .font(.brilliant(.medium, size: 14))
+                                    .padding(12)
+                                    .background(RoundedRectangle(cornerRadius: 12).fill(SakuraTheme.creamBackground))
+                                    .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.2))
+                            }
+
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text("Mã đồng bộ tài khoản (dùng chung giữa các thiết bị)")
+                                    .font(.brilliant(.medium, size: 12))
+                                    .foregroundColor(BrilliantColors.inkSecondary)
+                                TextField("Ví dụ: meo-sakura-01", text: $syncUserId)
+                                    .textInputAutocapitalization(.never)
+                                    .autocorrectionDisabled()
+                                    .font(.brilliant(.medium, size: 14))
+                                    .padding(12)
+                                    .background(RoundedRectangle(cornerRadius: 12).fill(SakuraTheme.creamBackground))
+                                    .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.2))
+                            }
+
+                            Toggle(isOn: $autoSyncEnabled) {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Tự động đồng bộ nền")
+                                        .font(.brilliant(.bold, size: 14))
+                                        .foregroundColor(SakuraTheme.catCocoa)
+                                    Text("Đồng bộ khi mở app và sau mỗi bài học")
+                                        .font(.brilliant(.regular, size: 12))
+                                        .foregroundColor(BrilliantColors.inkSecondary)
+                                }
+                            }
+                            .tint(SakuraTheme.sakuraDeep)
+                        }
+                        .padding(16)
+                        .background(RoundedRectangle(cornerRadius: 20).fill(Color.white))
+                        .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.5))
+
+                        VStack(spacing: 10) {
+                            Button {
+                                applyDraftToSession()
+                                Task {
+                                    isBusy = true
+                                    _ = await session.syncAllWithMongoDB(showToastOnSuccess: true)
+                                    isBusy = false
+                                }
+                            } label: {
+                                Label("Lưu & Đồng bộ toàn bộ ngay", systemImage: "arrow.triangle.2.circlepath")
+                                    .font(.brilliant(.bold, size: 15))
+                                    .foregroundColor(.white)
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 13)
+                                    .background(RoundedRectangle(cornerRadius: 14).fill(SakuraTheme.sakuraDeep))
+                            }
+                            .buttonStyle(WarmBouncyButtonStyle())
+                            .disabled(isBusy)
+
+                            HStack(spacing: 10) {
+                                Button {
+                                    applyDraftToSession()
+                                    Task {
+                                        isBusy = true
+                                        _ = await session.testMongoConnection()
+                                        isBusy = false
+                                    }
+                                } label: {
+                                    Label("Kiểm tra kết nối", systemImage: "checkmark.shield")
+                                        .font(.brilliant(.bold, size: 13))
+                                        .foregroundColor(SakuraTheme.catCocoa)
+                                        .frame(maxWidth: .infinity)
+                                        .padding(.vertical, 11)
+                                        .background(RoundedRectangle(cornerRadius: 12).fill(Color.white))
+                                        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.2))
+                                }
+                                .disabled(isBusy)
+
+                                Button {
+                                    applyDraftToSession()
+                                    Task {
+                                        isBusy = true
+                                        _ = await session.pullLessonsOnlyFromMongoDB()
+                                        isBusy = false
+                                    }
+                                } label: {
+                                    Label("Tải bài học", systemImage: "arrow.down.circle")
+                                        .font(.brilliant(.bold, size: 13))
+                                        .foregroundColor(SakuraTheme.skyPhysics)
+                                        .frame(maxWidth: .infinity)
+                                        .padding(.vertical, 11)
+                                        .background(RoundedRectangle(cornerRadius: 12).fill(Color.white))
+                                        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(SakuraTheme.skyPhysics.opacity(0.35), lineWidth: 1.2))
+                                }
+                                .disabled(isBusy)
+                            }
+
+                            Button {
+                                applyDraftToSession()
+                                Task {
+                                    isBusy = true
+                                    _ = await session.pushSeedCoursesToMongoDB()
+                                    isBusy = false
+                                }
+                            } label: {
+                                Label("Đẩy bộ bài học hiện tại lên MongoDB", systemImage: "tray.and.arrow.up")
+                                    .font(.brilliant(.bold, size: 13))
+                                    .foregroundColor(SakuraTheme.catCaramel)
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 11)
+                                    .background(RoundedRectangle(cornerRadius: 12).fill(Color.white))
+                                    .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(SakuraTheme.catCaramel.opacity(0.4), lineWidth: 1.2))
+                            }
+                            .disabled(isBusy)
+                        }
+                    }
+                    .padding(18)
+                }
+            }
+            .navigationTitle("Cài đặt MongoDB")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Xong") {
+                        applyDraftToSession()
+                        dismiss()
+                    }
+                    .font(.brilliant(.bold, size: 15))
+                    .foregroundColor(SakuraTheme.sakuraDeep)
+                }
+            }
+            .onAppear {
+                serverURL = session.mongoSyncConfig.serverURLString
+                apiKey = session.mongoSyncConfig.apiKey
+                syncUserId = session.mongoSyncConfig.syncUserId
+                autoSyncEnabled = session.mongoSyncConfig.autoSyncEnabled
+            }
+        }
+    }
+
+    private func applyDraftToSession() {
+        session.updateMongoSyncConfig(
+            serverURL: serverURL,
+            apiKey: apiKey,
+            syncUserId: syncUserId,
+            autoSyncEnabled: autoSyncEnabled
+        )
+    }
+}
+

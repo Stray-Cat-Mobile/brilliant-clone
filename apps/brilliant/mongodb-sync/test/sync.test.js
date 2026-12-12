@@ -1,0 +1,175 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createSyncServer } from "../src/server.js";
+import { InMemorySyncStore } from "../src/store.js";
+import { mergeUserSyncRecord } from "../src/merge.js";
+
+async function startTestServer(apiKey = "") {
+  const store = new InMemorySyncStore();
+  const server = createSyncServer({ store, apiKey });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const addr = server.address();
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+  return { server, store, baseUrl };
+}
+
+test("mergeUserSyncRecord merges XP, completed nodes, subjectStats, and streaks without data loss", () => {
+  const existing = {
+    syncUserId: "meo-sakura-01",
+    deviceId: "ios-a",
+    user: { firstName: "Mèo A", totalXP: 120, hasUnlockedLeagues: true, xpNeededToJoinLeagues: 0 },
+    streakStats: {
+      currentStreakLength: 3,
+      longestStreakDays: 5,
+      historicLongestStreakDays: 5,
+      problemsAttemptedToday: 4,
+      numAvailableStreakCharges: 1,
+      canIncreaseStreak: false,
+      recentDays: [{ id: "d1", shortLabel: "T2", completed: true, isFreezeUsed: false, isToday: false }],
+    },
+    completedLessonsCount: 2,
+    completedNodeKeys: ["toan-tu-duy-nhanh/logic-so-hoc/can-bang-an-so"],
+    courseProgress: {
+      "toan-tu-duy-nhanh": { percentComplete: 0.25, completedNodeSlugs: ["can-bang-an-so"] },
+    },
+    subjectStats: {
+      "Toán học": { correctCount: 4, totalAnswered: 5 },
+      "Vật lý": { correctCount: 1, totalAnswered: 2 },
+    },
+    bestCombo: 4,
+    clientUpdatedAt: "2026-12-12T10:00:00.000Z",
+    revision: 1,
+  };
+
+  const incoming = {
+    syncUserId: "meo-sakura-01",
+    deviceId: "ios-b",
+    user: { firstName: "Mèo Sakura", totalXP: 80, hasUnlockedLeagues: false, xpNeededToJoinLeagues: 10 },
+    streakStats: {
+      currentStreakLength: 4,
+      longestStreakDays: 4,
+      historicLongestStreakDays: 6,
+      problemsAttemptedToday: 8,
+      numAvailableStreakCharges: 2,
+      canIncreaseStreak: true,
+      recentDays: [
+        { id: "d1", shortLabel: "T2", completed: false, isFreezeUsed: false, isToday: false },
+        { id: "d2", shortLabel: "T3", completed: true, isFreezeUsed: false, isToday: true },
+      ],
+    },
+    completedLessonsCount: 3,
+    completedNodeKeys: ["vat-ly-vui/co-hoc/chuyen-dong-thang"],
+    courseProgress: {
+      "vat-ly-vui": { percentComplete: 0.5, completedNodeSlugs: ["chuyen-dong-thang"] },
+    },
+    subjectStats: {
+      "Toán học": { correctCount: 2, totalAnswered: 3 },
+      "Hoá học": { correctCount: 3, totalAnswered: 3 },
+    },
+    bestCombo: 6,
+    clientUpdatedAt: "2026-12-12T12:00:00.000Z",
+  };
+
+  const merged = mergeUserSyncRecord(existing, incoming, "2026-12-12T12:01:00.000Z");
+
+  assert.equal(merged.user.firstName, "Mèo Sakura"); // newer clientUpdatedAt wins profile
+  assert.equal(merged.user.totalXP, 120); // max XP preserved
+  assert.equal(merged.bestCombo, 6);
+  assert.equal(merged.completedLessonsCount, 3);
+  assert.deepEqual(merged.completedNodeKeys, [
+    "toan-tu-duy-nhanh/logic-so-hoc/can-bang-an-so",
+    "vat-ly-vui/co-hoc/chuyen-dong-thang",
+  ]);
+  assert.equal(merged.streakStats.currentStreakLength, 4);
+  assert.equal(merged.streakStats.historicLongestStreakDays, 6);
+  assert.equal(merged.streakStats.recentDays[0].completed, true);
+  assert.equal(merged.streakStats.recentDays[1].completed, true);
+  assert.deepEqual(merged.subjectStats["Toán học"], { correctCount: 4, totalAnswered: 5 });
+  assert.deepEqual(merged.subjectStats["Hoá học"], { correctCount: 3, totalAnswered: 3 });
+  assert.equal(merged.revision, 2);
+});
+
+test("HTTP API syncs lessons and user progress end-to-end with optional API key", async (t) => {
+  const { server, baseUrl } = await startTestServer("secret-neko-key");
+  t.after(() => server.close());
+
+  // 1. Health check does not leak auth failure
+  const healthRes = await fetch(`${baseUrl}/health`);
+  assert.equal(healthRes.status, 200);
+  const healthJson = await healthRes.json();
+  assert.equal(healthJson.ok, true);
+
+  // 2. Unauthorized sync fails
+  const unauthRes = await fetch(`${baseUrl}/api/v1/lessons/sync`);
+  assert.equal(unauthRes.status, 401);
+
+  const authHeaders = {
+    "Content-Type": "application/json",
+    Authorization: "Bearer secret-neko-key",
+  };
+
+  // 3. Seed courses
+  const seedRes = await fetch(`${baseUrl}/api/v1/lessons/sync`, {
+    method: "POST",
+    headers: authHeaders,
+    body: JSON.stringify({
+      courses: [
+        {
+          id: "course-toan",
+          slug: "toan-tu-duy-nhanh",
+          title: "Toán Tư Duy Nhanh",
+          category: "Toán học",
+          chapters: [{ id: "ch1", number: 1, slug: "ch1", title: "Logic", description: "", nodes: [] }],
+        },
+      ],
+    }),
+  });
+  assert.equal(seedRes.status, 200);
+  const seedJson = await seedRes.json();
+  assert.equal(seedJson.totalCourses, 1);
+
+  // 4. Pull courses
+  const pullRes = await fetch(`${baseUrl}/api/v1/lessons/sync`, { headers: authHeaders });
+  assert.equal(pullRes.status, 200);
+  const pullJson = await pullRes.json();
+  assert.equal(pullJson.courses.length, 1);
+  assert.equal(pullJson.courses[0].slug, "toan-tu-duy-nhanh");
+
+  // 5. User sync missing -> 404
+  const missingUser = await fetch(`${baseUrl}/api/v1/users/user-123/sync`, { headers: authHeaders });
+  assert.equal(missingUser.status, 404);
+
+  // 6. PUT user sync -> merges and persists
+  const putRes = await fetch(`${baseUrl}/api/v1/users/user-123/sync`, {
+    method: "PUT",
+    headers: authHeaders,
+    body: JSON.stringify({
+      deviceId: "iphone-xs-max",
+      user: { firstName: "Mèo Con", totalXP: 250 },
+      completedLessonsCount: 4,
+      completedNodeKeys: ["toan-tu-duy-nhanh/ch1/node-1"],
+      bestCombo: 5,
+      clientUpdatedAt: "2026-12-12T14:00:00.000Z",
+    }),
+  });
+  assert.equal(putRes.status, 200);
+  const putJson = await putRes.json();
+  assert.equal(putJson.record.user.totalXP, 250);
+  assert.equal(putJson.record.revision, 1);
+
+  // 7. GET user sync -> returns persisted state
+  const getRes = await fetch(`${baseUrl}/api/v1/users/user-123/sync`, { headers: authHeaders });
+  assert.equal(getRes.status, 200);
+  const getJson = await getRes.json();
+  assert.equal(getJson.found, true);
+  assert.equal(getJson.record.bestCombo, 5);
+
+  // 8. DELETE user sync -> removes user record
+  const delRes = await fetch(`${baseUrl}/api/v1/users/user-123/sync`, {
+    method: "DELETE",
+    headers: authHeaders,
+  });
+  assert.equal(delRes.status, 200);
+  const afterDel = await fetch(`${baseUrl}/api/v1/users/user-123/sync`, { headers: authHeaders });
+  assert.equal(afterDel.status, 404);
+});

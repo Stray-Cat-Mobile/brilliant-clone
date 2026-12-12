@@ -25,3 +25,6 @@ apps/*/ios-app/*.xcodeproj/
 apps/*/ios-app/DerivedData/
 apps/*/ios-app/build/
 apps/*/ios-app/.build/
+node_modules/
+.env
+

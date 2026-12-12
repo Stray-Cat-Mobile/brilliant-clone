@@ -4,5 +4,9 @@
 <dict>
 	<key>base_url</key>
 	<string>https://brilliant.org</string>
+	<key>mongodb_sync_url</key>
+	<string></string>
+	<key>mongodb_sync_api_key</key>
+	<string></string>
 </dict>
 </plist>

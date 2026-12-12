@@ -304,4 +304,236 @@ final class BrilliantTests: XCTestCase {
         XCTAssertFalse(client.deviceId.isEmpty)
         ud.removePersistentDomain(forName: suiteName)
     }
+
+    func testMongoSyncConfigAndMergeEngine() {
+        let invalid = MongoSyncConfig(serverURLString: "ftp://invalid", apiKey: "", syncUserId: "u1")
+        XCTAssertFalse(invalid.isConfigured)
+
+        let valid = MongoSyncConfig(serverURLString: " https://sync.sakuraneko.dev/ ", apiKey: "k1", syncUserId: "meo-01")
+        XCTAssertTrue(valid.isConfigured)
+        XCTAssertEqual(valid.trimmedServerURL?.absoluteString, "https://sync.sakuraneko.dev/")
+
+        let suiteName = "BrilliantTests.MongoMerge.\(UUID().uuidString)"
+        let testDefaults = UserDefaults(suiteName: suiteName)!
+        let defaultsClient = UserDefaultsClient(defaults: testDefaults)
+        var localSnapshot = OfflineFixtures.makeInitialSnapshot(defaults: defaultsClient)
+        localSnapshot.user.totalXP = 150
+        localSnapshot.bestCombo = 5
+        localSnapshot.completedLessonsCount = 2
+        localSnapshot.subjectStats["Toán học"] = SubjectPracticeStats(correctCount: 4, totalAnswered: 5)
+
+        let completedKey = MongoSyncMergeEngine.nodeKey(
+            courseSlug: "toan-tu-duy-nhanh",
+            chapterSlug: "logic-so-hoc",
+            nodeSlug: "can-bang-an-so"
+        )
+        var remoteUser = localSnapshot.user
+        remoteUser.firstName = "Mèo Đám Mây"
+        remoteUser.totalXP = 90
+
+        let remotePayload = MongoUserSyncPayload(
+            syncUserId: "meo-01",
+            deviceId: "other-iphone",
+            user: remoteUser,
+            nuxChoices: localSnapshot.nuxChoices,
+            streakStats: StreakStats(
+                currentStreakLength: 4,
+                longestStreakDays: 6,
+                historicLongestStreakDays: 6,
+                canIncreaseStreak: false,
+                canShowStreakAnimation: false,
+                numAvailableStreakCharges: 1,
+                maxNumStreakCharges: 3,
+                streakGoalLength: 3,
+                problemsAttemptedToday: 8,
+                problemsRequiredToday: 4,
+                streakChargeEndstateDisplay: false,
+                recentDays: localSnapshot.streakStats.recentDays
+            ),
+            completedLessonsCount: 4,
+            completedNodeKeys: [completedKey],
+            courseProgress: [
+                "toan-tu-duy-nhanh": MongoCourseProgressRecord(percentComplete: 0.25, completedNodeSlugs: ["can-bang-an-so"])
+            ],
+            enrolledLearningPathSlug: "vat-ly",
+            subjectStats: [
+                "Toán học": SubjectPracticeStats(correctCount: 2, totalAnswered: 3),
+                "Vật lý": SubjectPracticeStats(correctCount: 3, totalAnswered: 4)
+            ],
+            bestCombo: 3,
+            notificationPreferences: localSnapshot.notificationPreferences,
+            clientUpdatedAt: MongoSyncMergeEngine.isoTimestamp(from: Date().addingTimeInterval(60))
+        )
+
+        let merged = MongoSyncMergeEngine.applySyncedUserRecord(
+            remotePayload,
+            to: localSnapshot,
+            localUpdatedAt: MongoSyncMergeEngine.isoTimestamp(from: Date())
+        )
+
+        XCTAssertEqual(merged.user.firstName, "Mèo Đám Mây")
+        XCTAssertEqual(merged.user.totalXP, 150)
+        XCTAssertEqual(merged.bestCombo, 5)
+        XCTAssertEqual(merged.completedLessonsCount, 4)
+        XCTAssertEqual(merged.streakStats.currentStreakLength, 4)
+        XCTAssertEqual(merged.subjectStats["Toán học"], SubjectPracticeStats(correctCount: 4, totalAnswered: 5))
+        XCTAssertEqual(merged.subjectStats["Vật lý"], SubjectPracticeStats(correctCount: 3, totalAnswered: 4))
+        XCTAssertTrue(merged.learningPaths.first(where: { $0.slug == "vat-ly" })?.isEnrolled ?? false)
+
+        let syncedCourse = merged.courses.first(where: { $0.slug == "toan-tu-duy-nhanh" })
+        XCTAssertEqual(syncedCourse?.chapters.first?.nodes.first?.state, .completed)
+        XCTAssertEqual(syncedCourse?.chapters.first?.nodes.dropFirst().first?.state, .current)
+
+        testDefaults.removePersistentDomain(forName: suiteName)
+    }
+
+    func testSessionSyncAllWithMongoDBRoundTrip() async throws {
+        let suiteName = "BrilliantTests.MongoSession.\(UUID().uuidString)"
+        let testDefaults = UserDefaults(suiteName: suiteName)!
+        let defaultsClient = UserDefaultsClient(defaults: testDefaults)
+
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [MockMongoURLProtocol.self]
+        let mockSession = URLSession(configuration: config)
+        let mongoClient = MongoSyncAPIClient(session: mockSession)
+        let session = SessionStore(defaults: defaultsClient, mongoClient: mongoClient)
+
+        var remoteCourse = OfflineFixtures.makeSeededCourses()[0]
+        remoteCourse = CourseSummary(
+            id: remoteCourse.id,
+            slug: remoteCourse.slug,
+            title: "Toán Tư Duy (MongoDB)",
+            subtitle: remoteCourse.subtitle,
+            category: remoteCourse.category,
+            difficultyAndCategoryName: remoteCourse.difficultyAndCategoryName,
+            colorScheme: remoteCourse.colorScheme,
+            imageName: remoteCourse.imageName,
+            percentComplete: 0,
+            courseLengthDescription: remoteCourse.courseLengthDescription,
+            isPremium: remoteCourse.isPremium,
+            isNew: remoteCourse.isNew,
+            isPopular: remoteCourse.isPopular,
+            isFeatured: remoteCourse.isFeatured,
+            isElective: remoteCourse.isElective,
+            chapters: remoteCourse.chapters
+        )
+
+        let encoder = JSONEncoder()
+        MockMongoURLProtocol.setHandler { request in
+            let path = request.url?.path ?? ""
+            XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer test-secret")
+
+            if request.httpMethod == "GET" && path == "/api/v1/lessons/sync" {
+                let payload = MongoLessonsSyncResponse(
+                    ok: true,
+                    courses: [remoteCourse],
+                    total: 1,
+                    updatedAt: "2026-12-12T14:00:00Z"
+                )
+                return (200, try encoder.encode(payload))
+            }
+
+            if request.httpMethod == "GET" && path == "/api/v1/users/meo-sync-1/sync" {
+                return (404, Data("{\"found\":false}".utf8))
+            }
+
+            if request.httpMethod == "PUT" && path == "/api/v1/users/meo-sync-1/sync" {
+                let bodyData = MockMongoURLProtocol.readBody(from: request)
+                var decoded = try JSONDecoder().decode(MongoUserSyncPayload.self, from: bodyData)
+                decoded.revision = 7
+                let resp = MongoUserSyncResponse(ok: true, found: true, merged: true, record: decoded)
+                return (200, try encoder.encode(resp))
+            }
+
+            return (404, Data())
+        }
+
+        session.updateMongoSyncConfig(
+            serverURL: "https://mongo-sync.test",
+            apiKey: "test-secret",
+            syncUserId: "meo-sync-1",
+            autoSyncEnabled: false
+        )
+        session.user.totalXP = 88
+        session.persist()
+
+        let ok = await session.syncAllWithMongoDB(showToastOnSuccess: false)
+        XCTAssertTrue(ok)
+        XCTAssertEqual(session.mongoRevision, 7)
+        XCTAssertFalse(session.mongoHasPendingSync)
+        XCTAssertEqual(session.courses.first(where: { $0.slug == remoteCourse.slug })?.title, "Toán Tư Duy (MongoDB)")
+        if case .synced = session.mongoSyncStatus {
+            // Expected synced status
+        } else {
+            XCTFail("Expected synced status, got \(session.mongoSyncStatus)")
+        }
+
+        MockMongoURLProtocol.setHandler(nil)
+        testDefaults.removePersistentDomain(forName: suiteName)
+    }
 }
+
+private final class MockMongoURLProtocol: URLProtocol {
+    private static let lock = NSLock()
+    private static var handler: ((URLRequest) throws -> (Int, Data))?
+
+    static func setHandler(_ newHandler: ((URLRequest) throws -> (Int, Data))?) {
+        lock.lock()
+        handler = newHandler
+        lock.unlock()
+    }
+
+    static func readBody(from request: URLRequest) -> Data {
+        if let body = request.httpBody {
+            return body
+        }
+        guard let stream = request.httpBodyStream else { return Data() }
+        stream.open()
+        defer { stream.close() }
+        var data = Data()
+        let bufferSize = 4096
+        let buffer = UnsafeMutablePointer<UInt8>.allocate(capacity: bufferSize)
+        defer { buffer.deallocate() }
+        while stream.hasBytesAvailable {
+            let read = stream.read(buffer, maxLength: bufferSize)
+            if read > 0 {
+                data.append(buffer, count: read)
+            } else {
+                break
+            }
+        }
+        return data
+    }
+
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+
+    override func startLoading() {
+        Self.lock.lock()
+        let currentHandler = Self.handler
+        Self.lock.unlock()
+
+        guard let currentHandler else {
+            client?.urlProtocol(self, didFailWithError: URLError(.badServerResponse))
+            return
+        }
+
+        do {
+            let (status, data) = try currentHandler(request)
+            let response = HTTPURLResponse(
+                url: request.url ?? URL(string: "https://mongo-sync.test")!,
+                statusCode: status,
+                httpVersion: "HTTP/1.1",
+                headerFields: ["Content-Type": "application/json"]
+            )!
+            client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+            client?.urlProtocol(self, didLoad: data)
+            client?.urlProtocolDidFinishLoading(self)
+        } catch {
+            client?.urlProtocol(self, didFailWithError: error)
+        }
+    }
+
+    override func stopLoading() {}
+}
+

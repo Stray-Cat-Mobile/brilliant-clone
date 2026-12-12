@@ -48,6 +48,7 @@ public final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificat
 @main
 public struct BrilliantApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @Environment(\.scenePhase) private var scenePhase
     @StateObject private var session = SessionStore.shared
     @State private var showLaunchSplash: Bool = true
 
@@ -81,6 +82,14 @@ public struct BrilliantApp: App {
             }
             .animation(.easeInOut(duration: 0.25), value: session.isAuthenticated)
             .animation(.easeInOut(duration: 0.2), value: session.activeToast?.message)
+            .task {
+                session.scheduleBackgroundMongoSync()
+            }
+            .onChange(of: scenePhase) { newPhase in
+                if newPhase == .active {
+                    session.scheduleBackgroundMongoSync()
+                }
+            }
             .onAppear {
                 guard showLaunchSplash else { return }
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.85) {
