@@ -140,6 +140,45 @@ jobs:
           fi
           xcodegen --version
 
+      - name: Inject CI Runtime Configuration (MongoDB Sync & Gemini AI)
+        env:
+          APP_SLUG: ${{ matrix.slug }}
+          MONGODB_SYNC_URL: ${{ secrets.MONGODB_SYNC_URL || vars.MONGODB_SYNC_URL }}
+          MONGODB_SYNC_API_KEY: ${{ secrets.MONGODB_SYNC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || vars.GEMINI_MODEL }}
+          GEMINI_BASE_URL: ${{ secrets.GEMINI_BASE_URL || vars.GEMINI_BASE_URL }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, plistlib
+
+          plist_path = pathlib.Path("apps") / os.environ["APP_SLUG"] / "ios-app" / "Sources" / "Resources" / "Brilliant-URL.plist"
+          if not plist_path.is_file():
+              print("No Brilliant-URL.plist found; skipping runtime config injection.")
+              raise SystemExit(0)
+
+          with plist_path.open("rb") as fh:
+              data = plistlib.load(fh)
+
+          mappings = {
+              "MONGODB_SYNC_URL": "mongodb_sync_url",
+              "MONGODB_SYNC_API_KEY": "mongodb_sync_api_key",
+              "GEMINI_API_KEY": "gemini_api_key",
+              "GEMINI_MODEL": "gemini_model",
+              "GEMINI_BASE_URL": "gemini_base_url",
+          }
+          configured = []
+          for env_key, plist_key in mappings.items():
+              val = (os.environ.get(env_key) or "").strip()
+              if val:
+                  data[plist_key] = val
+                  configured.append(plist_key)
+
+          with plist_path.open("wb") as fh:
+              plistlib.dump(data, fh)
+          print("Injected plist keys:", configured if configured else ["none"])
+          PY
+
       - name: Generate Xcode project from project.yml
         id: gen
         env:

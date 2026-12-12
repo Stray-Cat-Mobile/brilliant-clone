@@ -173,3 +173,74 @@ test("HTTP API syncs lessons and user progress end-to-end with optional API key"
   const afterDel = await fetch(`${baseUrl}/api/v1/users/user-123/sync`, { headers: authHeaders });
   assert.equal(afterDel.status, 404);
 });
+
+test("Gemini AI explain and generate-quiz routes work with mocked Gemini fetcher", async (t) => {
+  const store = new InMemorySyncStore();
+  const mockFetcher = async (url, init) => {
+    const body = JSON.parse(init.body);
+    const isJson = body.generationConfig?.responseMimeType === "application/json";
+    const text = isJson
+      ? JSON.stringify([
+          {
+            id: "ai-q1",
+            title: "Phép nhân nhanh",
+            prompt: "12 x 15 bằng bao nhiêu?",
+            visualDiagramText: null,
+            hint: "Tách 15 = 10 + 5",
+            explanation: "12 x 10 + 12 x 5 = 120 + 60 = 180.",
+            options: [
+              { id: "a", text: "160", isCorrect: false },
+              { id: "b", text: "180", isCorrect: true },
+              { id: "c", text: "175", isCorrect: false },
+              { id: "d", text: "190", isCorrect: false },
+            ],
+          },
+        ])
+      : "Meo~ Bạn lấy 12 x 10 = 120 rồi cộng thêm 12 x 5 = 60 nhé!";
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({
+        candidates: [{ content: { parts: [{ text }] } }],
+      }),
+    };
+  };
+
+  const server = createSyncServer({
+    store,
+    geminiApiKey: "mock-gemini-key",
+    geminiModel: "gemini-2.5-flash",
+    geminiFetcher: mockFetcher,
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+
+  const addr = server.address();
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  const explainRes = await fetch(`${baseUrl}/api/v1/ai/explain`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      subject: "Toán học",
+      title: "Nhân nhẩm",
+      prompt: "12 x 15 = ?",
+      correctAnswer: "180",
+    }),
+  });
+  assert.equal(explainRes.status, 200);
+  const explainJson = await explainRes.json();
+  assert.equal(explainJson.ok, true);
+  assert.match(explainJson.answer, /180|120/);
+
+  const quizRes = await fetch(`${baseUrl}/api/v1/ai/generate-quiz`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ subject: "Toán học", count: 1 }),
+  });
+  assert.equal(quizRes.status, 200);
+  const quizJson = await quizRes.json();
+  assert.equal(quizJson.ok, true);
+  assert.equal(quizJson.steps.length, 1);
+  assert.equal(quizJson.steps[0].options.filter((o) => o.isCorrect).length, 1);
+});

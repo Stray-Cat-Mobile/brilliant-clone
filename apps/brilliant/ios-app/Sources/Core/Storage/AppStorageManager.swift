@@ -99,24 +99,31 @@ public final class UserDefaultsClient {
     }
 
     public func loadMongoSyncConfig(bundle: Bundle = .main) -> MongoSyncConfig {
+        var plistURLString = ""
+        var plistAPIKey = ""
+        if let plistURL = bundle.url(forResource: "Brilliant-URL", withExtension: "plist"),
+           let dict = NSDictionary(contentsOf: plistURL) as? [String: Any] {
+            plistURLString = (dict["mongodb_sync_url"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            plistAPIKey = (dict["mongodb_sync_api_key"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+
         if let data = defaults.data(forKey: BrilliantDefaultsKey.mongoSyncConfig.rawValue),
            var decoded = try? JSONDecoder().decode(MongoSyncConfig.self, from: data) {
+            if decoded.serverURLString.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, !plistURLString.isEmpty {
+                decoded.serverURLString = plistURLString
+            }
+            if decoded.apiKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, !plistAPIKey.isEmpty {
+                decoded.apiKey = plistAPIKey
+            }
             if decoded.syncUserId.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 decoded.syncUserId = deviceId
             }
             return decoded
         }
 
-        var defaultURL = ""
-        var defaultKey = ""
-        if let plistURL = bundle.url(forResource: "Brilliant-URL", withExtension: "plist"),
-           let dict = NSDictionary(contentsOf: plistURL) as? [String: Any] {
-            defaultURL = (dict["mongodb_sync_url"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-            defaultKey = (dict["mongodb_sync_api_key"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        }
         return MongoSyncConfig(
-            serverURLString: defaultURL,
-            apiKey: defaultKey,
+            serverURLString: plistURLString,
+            apiKey: plistAPIKey,
             syncUserId: deviceId,
             autoSyncEnabled: true
         )
@@ -635,6 +642,55 @@ public final class SessionStore: ObservableObject {
             chapters: [chapter]
         )
 
+        return (course: course, chapterSlug: chapterSlug, node: node)
+    }
+
+    public func makeAIGeneratedBrainCourse(
+        steps: [InteractiveLessonStep],
+        subjectLabel: String = "Toán · Lý · Hoá · Sinh"
+    ) -> (course: CourseSummary, chapterSlug: String, node: ICPLessonNode) {
+        let validSteps = steps.isEmpty ? makeQuickBrainMixCourse().node.interactiveSteps : steps
+        let node = ICPLessonNode(
+            id: "ai-brain-node-\(UUID().uuidString.prefix(8))",
+            slug: "ai-sakura-round",
+            title: "Thử thách AI cùng Mèo Sakura",
+            subtitle: "\(validSteps.count) câu hỏi mới từ Gemini AI",
+            type: .practice,
+            state: .current,
+            isPremiumOnly: false,
+            xpReward: validSteps.count * 15,
+            horizontalOffset: 0.0,
+            interactiveSteps: validSteps
+        )
+
+        let chapterSlug = "ai-sakura-chapter"
+        let chapter = ICPChapter(
+            id: "ai-sakura-ch",
+            number: 1,
+            slug: chapterSlug,
+            title: "Đề luyện AI mới",
+            description: "Câu hỏi luyện trí não được tạo bởi Mèo Sakura AI",
+            nodes: [node]
+        )
+
+        let course = CourseSummary(
+            id: "course-ai-sakura-brain",
+            slug: "quick-brain-mix",
+            title: "Thử thách AI Mèo Sakura",
+            subtitle: subjectLabel,
+            category: "Toán học",
+            difficultyAndCategoryName: "AI Gemini · 4 môn Tự nhiên",
+            colorScheme: .pink,
+            imageName: "sparkles",
+            percentComplete: 0.0,
+            courseLengthDescription: "\(validSteps.count) câu hỏi AI mới",
+            isPremium: false,
+            isNew: true,
+            isPopular: true,
+            isFeatured: true,
+            isElective: false,
+            chapters: [chapter]
+        )
         return (course: course, chapterSlug: chapterSlug, node: node)
     }
 

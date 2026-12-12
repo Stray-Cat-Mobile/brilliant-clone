@@ -9,6 +9,7 @@ public struct HomeScreen: View {
     @State private var activeLessonSelection: LessonLaunchSelection?
     @State private var showStreakSheet: Bool = false
     @State private var tipIndex: Int = 0
+    @State private var isGeneratingAIQuiz: Bool = false
 
     private let catTips: [String] = [
         "Meow~ Mỗi ngày 5 phút giúp não bộ nhạy bén hơn đấy!",
@@ -215,6 +216,36 @@ public struct HomeScreen: View {
                 .shadow(color: SakuraTheme.sakuraDeep.opacity(0.28), radius: 6, y: 3)
             }
             .buttonStyle(WarmBouncyButtonStyle())
+
+            Button {
+                SoundEngine.shared.play(.lightweightChoice)
+                HapticClient.shared.play(.systemImpactLight)
+                launchAIGeneratedQuiz()
+            } label: {
+                HStack(spacing: 8) {
+                    if isGeneratingAIQuiz {
+                        ProgressView()
+                            .tint(SakuraTheme.sakuraDeep)
+                    } else {
+                        Image(systemName: "wand.and.stars")
+                    }
+                    Text(isGeneratingAIQuiz ? "Mèo Sakura AI đang soạn đề..." : "Tạo đề mới với Mèo Sakura AI")
+                }
+                .font(.brilliant(.bold, size: 14))
+                .foregroundColor(SakuraTheme.sakuraDeep)
+                .frame(maxWidth: .infinity)
+                .frame(height: 44)
+                .background(
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(Color.white.opacity(0.92))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .strokeBorder(SakuraTheme.sakuraPink.opacity(0.65), lineWidth: 1.4)
+                )
+            }
+            .buttonStyle(WarmBouncyButtonStyle())
+            .disabled(isGeneratingAIQuiz)
         }
         .padding(18)
         .background(
@@ -342,6 +373,38 @@ public struct HomeScreen: View {
             .shadow(color: accent.opacity(0.12), radius: 6, y: 3)
         }
         .buttonStyle(WarmBouncyButtonStyle())
+    }
+
+    private func launchAIGeneratedQuiz() {
+        guard !isGeneratingAIQuiz else { return }
+        isGeneratingAIQuiz = true
+        let mongoCfg = session.mongoSyncConfig
+        Task {
+            do {
+                let steps = try await GeminiCoachService.shared.generateQuizSteps(
+                    subjectLabel: "Tổng hợp Toán, Vật lý, Hoá học, Sinh học",
+                    count: 4,
+                    mongoConfig: mongoCfg
+                )
+                let aiQuiz = session.makeAIGeneratedBrainCourse(steps: steps)
+                isGeneratingAIQuiz = false
+                SoundEngine.shared.play(.startLesson)
+                activeLessonSelection = LessonLaunchSelection(
+                    course: aiQuiz.course,
+                    chapterSlug: aiQuiz.chapterSlug,
+                    node: aiQuiz.node
+                )
+            } catch {
+                isGeneratingAIQuiz = false
+                let fallback = session.makeQuickBrainMixCourse()
+                session.showToast("Dùng bộ câu hỏi tổng hợp sẵn trên máy nhé!", isError: false)
+                activeLessonSelection = LessonLaunchSelection(
+                    course: fallback.course,
+                    chapterSlug: fallback.chapterSlug,
+                    node: fallback.node
+                )
+            }
+        }
     }
 }
 

@@ -42,7 +42,55 @@ function isAuthorized(req, requiredApiKey) {
   return headerKey === requiredApiKey || bearer === requiredApiKey;
 }
 
-export function createSyncServer({ store, apiKey = "" }) {
+async function callGemini({
+  apiKey,
+  model = "gemini-2.5-flash",
+  prompt,
+  expectJson = false,
+  fetcher = fetch,
+}) {
+  if (!apiKey) {
+    throw Object.assign(new Error("GEMINI_API_KEY is not configured on server"), {
+      statusCode: 503,
+    });
+  }
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const body = {
+    contents: [{ role: "user", parts: [{ text: prompt }] }],
+    generationConfig: expectJson
+      ? { responseMimeType: "application/json", temperature: 0.7 }
+      : { temperature: 0.6, maxOutputTokens: 600 },
+  };
+  const resp = await fetcher(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok) {
+    throw Object.assign(
+      new Error(data?.error?.message || `Gemini HTTP ${resp.status}`),
+      { statusCode: 502 }
+    );
+  }
+  const text =
+    data?.candidates?.[0]?.content?.parts
+      ?.map((p) => p.text || "")
+      .join("")
+      .trim() || "";
+  if (!text) {
+    throw Object.assign(new Error("Empty response from Gemini"), { statusCode: 502 });
+  }
+  return text;
+}
+
+export function createSyncServer({
+  store,
+  apiKey = "",
+  geminiApiKey = "",
+  geminiModel = "gemini-2.5-flash",
+  geminiFetcher = fetch,
+}) {
   return http.createServer(async (req, res) => {
     try {
       if (req.method === "OPTIONS") {
@@ -55,12 +103,77 @@ export function createSyncServer({ store, apiKey = "" }) {
 
       if (req.method === "GET" && pathname === "/health") {
         const status = await store.health();
-        sendJson(res, status.ok ? 200 : 503, status);
+        sendJson(res, status.ok ? 200 : 503, {
+          ...status,
+          geminiConfigured: Boolean(geminiApiKey),
+        });
         return;
       }
 
       if (!isAuthorized(req, apiKey)) {
         sendJson(res, 401, { error: "Unauthorized: invalid or missing API key" });
+        return;
+      }
+
+      // POST /api/v1/ai/explain -> Gemini AI step-by-step explanation
+      if (req.method === "POST" && pathname === "/api/v1/ai/explain") {
+        const body = await readJsonBody(req);
+        const subject = String(body.subject || "Khoa học Tự nhiên");
+        const title = String(body.title || "");
+        const questionPrompt = String(body.prompt || "");
+        const baseExplanation = String(body.explanation || "");
+        const userAnswer = String(body.userAnswer || "");
+        const correctAnswer = String(body.correctAnswer || "");
+
+        const aiPrompt = [
+          "Bạn là Mèo Sakura — gia sư luyện trí não thân thiện, vui tươi bằng tiếng Việt.",
+          `Môn: ${subject}. Bài: ${title}.`,
+          `Câu hỏi: ${questionPrompt}`,
+          userAnswer ? `Đáp án học viên chọn: ${userAnswer}` : "",
+          correctAnswer ? `Đáp án đúng: ${correctAnswer}` : "",
+          baseExplanation ? `Gợi ý gốc: ${baseExplanation}` : "",
+          "Hãy giải thích ngắn gọn (3-5 câu), dễ hiểu, từng bước logic và khích lệ nhẹ nhàng bằng tiếng Việt.",
+        ]
+          .filter(Boolean)
+          .join("\n");
+
+        const answer = await callGemini({
+          apiKey: geminiApiKey,
+          model: geminiModel,
+          prompt: aiPrompt,
+          expectJson: false,
+          fetcher: geminiFetcher,
+        });
+        sendJson(res, 200, { ok: true, answer });
+        return;
+      }
+
+      // POST /api/v1/ai/generate-quiz -> Gemini AI generates fresh STEM brain-training steps
+      if (req.method === "POST" && pathname === "/api/v1/ai/generate-quiz") {
+        const body = await readJsonBody(req);
+        const subject = String(body.subject || "Tổng hợp Toán Lý Hoá Sinh");
+        const count = Math.min(6, Math.max(1, Number(body.count || 4)));
+
+        const aiPrompt = [
+          `Tạo đúng ${count} câu hỏi trắc nghiệm luyện trí não ngắn gọn bằng tiếng Việt cho chủ đề: ${subject}.`,
+          "Trả về JSON array hợp lệ theo schema:",
+          '[{"id":"ai-1","title":"Tiêu đề ngắn","prompt":"Nội dung câu hỏi","visualDiagramText":null,"hint":"Gợi ý ngắn","explanation":"Giải thích đáp án đúng","options":[{"id":"a","text":"Lựa chọn A","isCorrect":false},{"id":"b","text":"Lựa chọn B","isCorrect":true},{"id":"c","text":"Lựa chọn C","isCorrect":false},{"id":"d","text":"Lựa chọn D","isCorrect":false}]}]',
+          "Mỗi câu phải có đúng 4 options và đúng 1 option có isCorrect=true.",
+        ].join("\n");
+
+        const rawJson = await callGemini({
+          apiKey: geminiApiKey,
+          model: geminiModel,
+          prompt: aiPrompt,
+          expectJson: true,
+          fetcher: geminiFetcher,
+        });
+        const steps = JSON.parse(rawJson);
+        if (!Array.isArray(steps) || steps.length === 0) {
+          sendJson(res, 502, { error: "Invalid quiz steps returned by Gemini" });
+          return;
+        }
+        sendJson(res, 200, { ok: true, steps });
         return;
       }
 
@@ -152,12 +265,14 @@ async function main() {
   const port = Number(process.env.PORT || 3000);
   const host = process.env.HOST || "0.0.0.0";
   const apiKey = (process.env.SYNC_API_KEY || "").trim();
+  const geminiApiKey = (process.env.GEMINI_API_KEY || "").trim();
+  const geminiModel = (process.env.GEMINI_MODEL || "gemini-2.5-flash").trim();
 
   const store = new MongoSyncStore({ uri, dbName });
   await store.connect();
   console.log(`[mongodb-sync] Connected to MongoDB database '${dbName}'`);
 
-  const server = createSyncServer({ store, apiKey });
+  const server = createSyncServer({ store, apiKey, geminiApiKey, geminiModel });
   server.listen(port, host, () => {
     console.log(`[mongodb-sync] Listening on http://${host}:${port}`);
   });

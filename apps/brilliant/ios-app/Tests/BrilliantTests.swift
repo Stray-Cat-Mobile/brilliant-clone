@@ -471,6 +471,76 @@ final class BrilliantTests: XCTestCase {
         MockMongoURLProtocol.setHandler(nil)
         testDefaults.removePersistentDomain(forName: suiteName)
     }
+
+    func testGeminiCoachExplainAndQuizGeneration() async throws {
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [MockMongoURLProtocol.self]
+        let mockSession = URLSession(configuration: config)
+
+        let geminiCfg = GeminiConfig(
+            apiKey: "mock-ci-gemini-key",
+            model: "gemini-2.5-flash",
+            baseURLString: "https://gemini.mock.local"
+        )
+        let coach = GeminiCoachService(session: mockSession, configOverride: geminiCfg)
+
+        let sampleSteps = OfflineFixtures.makeSeededCourses()[0].chapters[0].nodes[0].interactiveSteps
+        let sampleStep = sampleSteps[0]
+
+        MockMongoURLProtocol.setHandler { request in
+            let urlStr = request.url?.absoluteString ?? ""
+            XCTAssertTrue(urlStr.contains("gemini-2.5-flash:generateContent"))
+            XCTAssertTrue(urlStr.contains("key=mock-ci-gemini-key"))
+
+            let bodyData = MockMongoURLProtocol.readBody(from: request)
+            let bodyObj = (try? JSONSerialization.jsonObject(with: bodyData) as? [String: Any]) ?? [:]
+            let genCfg = bodyObj["generationConfig"] as? [String: Any]
+            let isJSON = (genCfg?["responseMimeType"] as? String) == "application/json"
+
+            let responseText: String
+            if isJSON {
+                responseText = """
+                [{"id":"ai-1","title":"Tính nhẩm Sakura","prompt":"25 x 4 bằng bao nhiêu?","visualDiagramText":null,"hint":"25 x 2 = 50","explanation":"25 x 4 = 100.","options":[{"id":"a","text":"80","isCorrect":false},{"id":"b","text":"100","isCorrect":true},{"id":"c","text":"120","isCorrect":false},{"id":"d","text":"90","isCorrect":false}]}]
+                """
+            } else {
+                responseText = "Meo~ Bạn tách từng bước phép tính rồi kiểm tra lại nhé, bạn làm tốt lắm!"
+            }
+
+            let json = [
+                "candidates": [
+                    ["content": ["parts": [["text": responseText]]]]
+                ]
+            ]
+            return (200, try JSONSerialization.data(withJSONObject: json))
+        }
+
+        let explanation = try await coach.explainStep(
+            subject: .math,
+            step: sampleStep,
+            selectedOptionText: sampleStep.options.first?.text,
+            correctOptionText: sampleStep.options.first(where: \.isCorrect)?.text,
+            mongoConfig: MongoSyncConfig()
+        )
+        XCTAssertTrue(explanation.contains("Meo~"))
+
+        let generated = try await coach.generateQuizSteps(
+            subjectLabel: "Toán học",
+            count: 1,
+            mongoConfig: MongoSyncConfig()
+        )
+        XCTAssertEqual(generated.count, 1)
+        XCTAssertEqual(generated[0].options.filter(\.isCorrect).count, 1)
+
+        let suiteName = "BrilliantTests.GeminiQuiz.\(UUID().uuidString)"
+        let testDefaults = UserDefaults(suiteName: suiteName)!
+        let session = SessionStore(defaults: UserDefaultsClient(defaults: testDefaults))
+        let aiCourse = session.makeAIGeneratedBrainCourse(steps: generated)
+        XCTAssertEqual(aiCourse.node.interactiveSteps.count, 1)
+        XCTAssertEqual(aiCourse.node.xpReward, 15)
+
+        MockMongoURLProtocol.setHandler(nil)
+        testDefaults.removePersistentDomain(forName: suiteName)
+    }
 }
 
 private final class MockMongoURLProtocol: URLProtocol {

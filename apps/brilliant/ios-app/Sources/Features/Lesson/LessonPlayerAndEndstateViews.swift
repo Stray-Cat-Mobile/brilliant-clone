@@ -185,6 +185,9 @@ public struct LessonContainerSheet: View {
     @State private var startedAt: Date = Date()
     @State private var completedResult: CompletedLessonResult?
     @State private var showExitConfirm: Bool = false
+    @State private var aiExplanation: String?
+    @State private var isLoadingAI: Bool = false
+    @State private var aiError: String?
 
     public init(course: CourseSummary, chapterSlug: String, node: ICPLessonNode) {
         self.course = course
@@ -681,6 +684,70 @@ public struct LessonContainerSheet: View {
                 .font(.brilliant(.regular, size: 14))
                 .foregroundColor(SakuraTheme.catCocoa)
                 .lineSpacing(3)
+
+            if let aiExplanation {
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: 6) {
+                        Image(systemName: "wand.and.stars")
+                            .font(.system(size: 12, weight: .bold))
+                            .foregroundColor(SakuraTheme.sakuraDeep)
+                        Text("Mèo Sakura AI giải thích thêm")
+                            .font(.brilliant(.bold, size: 13))
+                            .foregroundColor(SakuraTheme.sakuraDeep)
+                    }
+                    Text(aiExplanation)
+                        .font(.brilliant(.regular, size: 13))
+                        .foregroundColor(SakuraTheme.catCocoa)
+                        .lineSpacing(3)
+                }
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(Color.white.opacity(0.92))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .strokeBorder(SakuraTheme.sakuraPink.opacity(0.45), lineWidth: 1)
+                )
+            } else {
+                Button {
+                    SoundEngine.shared.play(.lightweightChoice)
+                    HapticClient.shared.play(.systemImpactLight)
+                    requestAIExplanation(for: step)
+                } label: {
+                    HStack(spacing: 6) {
+                        if isLoadingAI {
+                            ProgressView()
+                                .tint(SakuraTheme.sakuraDeep)
+                        } else {
+                            Image(systemName: "wand.and.stars")
+                                .font(.system(size: 12, weight: .bold))
+                        }
+                        Text(isLoadingAI ? "Mèo AI đang suy nghĩ..." : "Hỏi Mèo Sakura AI giải thích dễ hiểu hơn")
+                            .font(.brilliant(.bold, size: 13))
+                    }
+                    .foregroundColor(SakuraTheme.sakuraDeep)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .fill(Color.white.opacity(0.9))
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .strokeBorder(SakuraTheme.sakuraPink.opacity(0.5), lineWidth: 1)
+                    )
+                }
+                .buttonStyle(WarmBouncyButtonStyle())
+                .disabled(isLoadingAI)
+
+                if let aiError {
+                    Text(aiError)
+                        .font(.brilliant(.regular, size: 12))
+                        .foregroundColor(BrilliantColors.inkSecondary)
+                }
+            }
         }
         .padding(15)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -791,6 +858,9 @@ public struct LessonContainerSheet: View {
             showHint = false
             showBurst = false
             showFloatingXP = false
+            aiExplanation = nil
+            isLoadingAI = false
+            aiError = nil
         }
     }
 
@@ -829,7 +899,38 @@ public struct LessonContainerSheet: View {
         wrongShakeCount = 0
         showBurst = false
         showFloatingXP = false
+        aiExplanation = nil
+        isLoadingAI = false
+        aiError = nil
         startedAt = Date()
+    }
+
+    private func requestAIExplanation(for step: InteractiveLessonStep) {
+        guard !isLoadingAI else { return }
+        isLoadingAI = true
+        aiError = nil
+        let selectedText = step.options.first(where: { $0.id == selectedOptionId })?.text
+        let correctText = step.options.first(where: { $0.isCorrect })?.text
+        let currentSubject = subject
+        let mongoCfg = session.mongoSyncConfig
+        Task {
+            do {
+                let answer = try await GeminiCoachService.shared.explainStep(
+                    subject: currentSubject,
+                    step: step,
+                    selectedOptionText: selectedText,
+                    correctOptionText: correctText,
+                    mongoConfig: mongoCfg
+                )
+                isLoadingAI = false
+                withAnimation(.easeInOut(duration: 0.2)) {
+                    aiExplanation = answer
+                }
+            } catch {
+                isLoadingAI = false
+                aiError = "Meo~ Chưa kết nối được Gemini AI lúc này, bạn xem giải thích phía trên nhé!"
+            }
+        }
     }
 }
 

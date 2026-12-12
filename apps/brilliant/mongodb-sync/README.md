@@ -24,6 +24,8 @@ npm start
 - `GET /api/v1/users/:syncUserId/sync` — Pull user progress & profile from MongoDB
 - `PUT /api/v1/users/:syncUserId/sync` — Merge & persist user progress & profile to MongoDB
 - `DELETE /api/v1/users/:syncUserId/sync` — Reset user progress in MongoDB
+- `POST /api/v1/ai/explain` — Step-by-step Vietnamese explanation via Gemini (`GEMINI_API_KEY`)
+- `POST /api/v1/ai/generate-quiz` — Generate fresh STEM quiz steps via Gemini (`GEMINI_API_KEY`)
 
 ## Tests
 ```bash

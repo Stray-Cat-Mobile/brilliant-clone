@@ -324,12 +324,8 @@ public struct MoreTabView: View {
                 Button {
                     SoundEngine.shared.play(.lightweightChoice)
                     HapticClient.shared.play(.systemImpactLight)
-                    if session.mongoSyncConfig.isConfigured {
-                        Task {
-                            _ = await session.syncAllWithMongoDB(showToastOnSuccess: true)
-                        }
-                    } else {
-                        showMongoConfigSheet = true
+                    Task {
+                        _ = await session.syncAllWithMongoDB(showToastOnSuccess: true)
                     }
                 } label: {
                     HStack(spacing: 6) {
@@ -340,7 +336,7 @@ public struct MoreTabView: View {
                             Image(systemName: "arrow.triangle.2.circlepath")
                                 .font(.system(size: 13, weight: .bold))
                         }
-                        Text(session.mongoSyncConfig.isConfigured ? "Đồng bộ ngay" : "Thiết lập")
+                        Text("Đồng bộ ngay")
                             .font(.brilliant(.bold, size: 14))
                     }
                     .foregroundColor(.white)
@@ -360,9 +356,9 @@ public struct MoreTabView: View {
                     showMongoConfigSheet = true
                 } label: {
                     HStack(spacing: 6) {
-                        Image(systemName: "slider.horizontal.3")
+                        Image(systemName: "person.badge.key.fill")
                             .font(.system(size: 13, weight: .bold))
-                        Text("Cài đặt")
+                        Text("Mã đồng bộ")
                             .font(.brilliant(.bold, size: 14))
                     }
                     .foregroundColor(SakuraTheme.catCocoa)
@@ -536,6 +532,7 @@ public struct MongoSyncConfigSheet: View {
     @State private var apiKey: String = ""
     @State private var syncUserId: String = ""
     @State private var autoSyncEnabled: Bool = true
+    @State private var showAdvancedServer: Bool = false
     @State private var isBusy: Bool = false
 
     public init() {}
@@ -548,36 +545,9 @@ public struct MongoSyncConfigSheet: View {
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 16) {
                         VStack(alignment: .leading, spacing: 12) {
-                            Text("Máy chủ đồng bộ MongoDB")
+                            Text("Đồng bộ tài khoản đa thiết bị")
                                 .font(.brilliant(.bold, size: 16))
                                 .foregroundColor(SakuraTheme.catCocoa)
-
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text("URL máy chủ Sync API")
-                                    .font(.brilliant(.medium, size: 12))
-                                    .foregroundColor(BrilliantColors.inkSecondary)
-                                TextField("https://sync.example.com hoặc http://192.168.1.10:3000", text: $serverURL)
-                                    .keyboardType(.URL)
-                                    .textInputAutocapitalization(.never)
-                                    .autocorrectionDisabled()
-                                    .font(.brilliant(.medium, size: 14))
-                                    .padding(12)
-                                    .background(RoundedRectangle(cornerRadius: 12).fill(SakuraTheme.creamBackground))
-                                    .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.2))
-                            }
-
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text("API Key (tuỳ chọn)")
-                                    .font(.brilliant(.medium, size: 12))
-                                    .foregroundColor(BrilliantColors.inkSecondary)
-                                SecureField("Để trống nếu máy chủ không bật SYNC_API_KEY", text: $apiKey)
-                                    .textInputAutocapitalization(.never)
-                                    .autocorrectionDisabled()
-                                    .font(.brilliant(.medium, size: 14))
-                                    .padding(12)
-                                    .background(RoundedRectangle(cornerRadius: 12).fill(SakuraTheme.creamBackground))
-                                    .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.2))
-                            }
 
                             VStack(alignment: .leading, spacing: 6) {
                                 Text("Mã đồng bộ tài khoản (dùng chung giữa các thiết bị)")
@@ -597,12 +567,46 @@ public struct MongoSyncConfigSheet: View {
                                     Text("Tự động đồng bộ nền")
                                         .font(.brilliant(.bold, size: 14))
                                         .foregroundColor(SakuraTheme.catCocoa)
-                                    Text("Đồng bộ khi mở app và sau mỗi bài học")
+                                    Text("Tự động lưu tiến độ và tải bài học mới từ MongoDB")
                                         .font(.brilliant(.regular, size: 12))
                                         .foregroundColor(BrilliantColors.inkSecondary)
                                 }
                             }
                             .tint(SakuraTheme.sakuraDeep)
+
+                            DisclosureGroup("Tuỳ chỉnh máy chủ riêng (tuỳ chọn)", isExpanded: $showAdvancedServer) {
+                                VStack(alignment: .leading, spacing: 10) {
+                                    VStack(alignment: .leading, spacing: 6) {
+                                        Text("URL máy chủ Sync API")
+                                            .font(.brilliant(.medium, size: 12))
+                                            .foregroundColor(BrilliantColors.inkSecondary)
+                                        TextField("Mặc định lấy từ cấu hình build", text: $serverURL)
+                                            .keyboardType(.URL)
+                                            .textInputAutocapitalization(.never)
+                                            .autocorrectionDisabled()
+                                            .font(.brilliant(.medium, size: 14))
+                                            .padding(12)
+                                            .background(RoundedRectangle(cornerRadius: 12).fill(SakuraTheme.creamBackground))
+                                            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.2))
+                                    }
+
+                                    VStack(alignment: .leading, spacing: 6) {
+                                        Text("API Key")
+                                            .font(.brilliant(.medium, size: 12))
+                                            .foregroundColor(BrilliantColors.inkSecondary)
+                                        SecureField("Mặc định lấy từ cấu hình build", text: $apiKey)
+                                            .textInputAutocapitalization(.never)
+                                            .autocorrectionDisabled()
+                                            .font(.brilliant(.medium, size: 14))
+                                            .padding(12)
+                                            .background(RoundedRectangle(cornerRadius: 12).fill(SakuraTheme.creamBackground))
+                                            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.2))
+                                    }
+                                }
+                                .padding(.top, 8)
+                            }
+                            .font(.brilliant(.medium, size: 13))
+                            .foregroundColor(BrilliantColors.inkSecondary)
                         }
                         .padding(16)
                         .background(RoundedRectangle(cornerRadius: 20).fill(Color.white))
