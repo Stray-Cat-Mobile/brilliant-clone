@@ -5,6 +5,12 @@ public struct LessonLaunchSelection: Identifiable, Equatable {
     public let course: CourseSummary
     public let chapterSlug: String
     public let node: ICPLessonNode
+
+    public init(course: CourseSummary, chapterSlug: String, node: ICPLessonNode) {
+        self.course = course
+        self.chapterSlug = chapterSlug
+        self.node = node
+    }
 }
 
 // MARK: - Course Directory Screen
@@ -12,37 +18,48 @@ public struct LessonLaunchSelection: Identifiable, Equatable {
 public struct CourseDirectoryScreen: View {
     @EnvironmentObject private var session: SessionStore
     @State private var searchText: String = ""
-    @State private var selectedFilter: String = "All"
+    @State private var selectedFilter: String = "Tất cả"
     @State private var selectedCourseSlug: String?
     @State private var showCourseICP: Bool = false
 
-    private let filters = ["All", "Foundational Math", "Computer Science", "Data & AI", "Science", "Electives"]
+    private let filters = ["Tất cả", "Toán học", "Vật lý", "Hoá học", "Sinh học"]
 
     public init() {}
 
     private var filteredCourses: [CourseSummary] {
         session.courses.filter { course in
-            let matchesFilter = selectedFilter == "All" || course.category == selectedFilter || (selectedFilter == "Electives" && course.isElective)
+            let matchesFilter = selectedFilter == "Tất cả"
+                || course.naturalSubject.title == selectedFilter
+                || course.category == selectedFilter
             let q = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-            let matchesSearch = q.isEmpty || course.title.lowercased().contains(q) || course.subtitle.lowercased().contains(q)
+            let matchesSearch = q.isEmpty
+                || course.title.lowercased().contains(q)
+                || course.subtitle.lowercased().contains(q)
+                || course.naturalSubject.title.lowercased().contains(q)
+                || course.naturalSubject.shortName.lowercased().contains(q)
             return matchesFilter && matchesSearch
         }
     }
 
     public var body: some View {
         NavigationStack {
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 20) {
-                    llpDirectorySection
-                    filterPillsRow
-                    coursesListSection
+            ZStack {
+                SakuraTheme.creamBackground.ignoresSafeArea()
+                SakuraPetalsBackgroundView(petalCount: 8, opacity: 0.30)
+                    .ignoresSafeArea()
+
+                ScrollView(showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 18) {
+                        learningPathsSection
+                        filterPillsRow
+                        coursesListSection
+                    }
+                    .padding(.horizontal, XSMaxMetrics.compactHorizontalPadding)
+                    .padding(.vertical, 12)
                 }
-                .padding(.horizontal, XSMaxMetrics.compactHorizontalPadding)
-                .padding(.vertical, 12)
             }
-            .background(BrilliantColors.backgroundSecondary.ignoresSafeArea())
-            .navigationTitle("Courses")
-            .searchable(text: $searchText, prompt: "Search courses, AI, math, physics...")
+            .navigationTitle("Môn Tự Nhiên")
+            .searchable(text: $searchText, prompt: "Tìm bài luyện Toán, Lý, Hoá, Sinh...")
             .navigationDestination(isPresented: $showCourseICP) {
                 if let slug = selectedCourseSlug {
                     GameICPScreen(courseSlug: slug)
@@ -58,38 +75,46 @@ public struct CourseDirectoryScreen: View {
         }
     }
 
-    private var llpDirectorySection: some View {
+    private var learningPathsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Learning Paths")
+            Text("Lộ trình gợi ý")
                 .font(.brilliant(.bold, size: 18))
-                .foregroundColor(BrilliantColors.inkPrimary)
+                .foregroundColor(SakuraTheme.catCocoa)
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
                     ForEach(session.learningPaths) { path in
+                        let accent = path.colorScheme.color
                         Button {
                             SoundEngine.shared.play(.lightweightChoice)
                             HapticClient.shared.play(.systemImpactLight)
                             session.enrollInLearningPath(slug: path.slug)
-                            session.showToast("Switched active path to \(path.title)")
+                            session.showToast("Đã chọn lộ trình: \(path.title)")
                         } label: {
                             VStack(alignment: .leading, spacing: 8) {
                                 HStack {
-                                    BrilliantAssetImage(path.iconName, fallbackSystemName: "map.fill")
-                                        .frame(width: 34, height: 34)
+                                    ZStack {
+                                        Circle()
+                                            .fill(accent.opacity(0.16))
+                                            .frame(width: 34, height: 34)
+                                        Image(systemName: "pawprint.fill")
+                                            .font(.system(size: 14, weight: .bold))
+                                            .foregroundColor(accent)
+                                    }
                                     Spacer()
                                     if path.isEnrolled {
-                                        Text("ACTIVE")
+                                        Text("ĐANG CHỌN")
                                             .font(.brilliant(.bold, size: 10))
                                             .foregroundColor(.white)
-                                            .padding(.horizontal, 7)
+                                            .padding(.horizontal, 8)
                                             .padding(.vertical, 3)
-                                            .background(Capsule().fill(path.colorScheme.color))
+                                            .background(Capsule().fill(SakuraTheme.sakuraDeep))
                                     }
                                 }
                                 Text(path.title)
                                     .font(.brilliant(.bold, size: 16))
-                                    .foregroundColor(BrilliantColors.inkPrimary)
+                                    .foregroundColor(SakuraTheme.catCocoa)
+                                    .lineLimit(1)
                                 Text(path.subtitle)
                                     .font(.brilliant(.regular, size: 12))
                                     .foregroundColor(BrilliantColors.inkSecondary)
@@ -97,13 +122,18 @@ public struct CourseDirectoryScreen: View {
                                     .multilineTextAlignment(.leading)
                             }
                             .padding(14)
-                            .frame(width: 224, alignment: .topLeading)
-                            .cardWithShadow(
-                                cornerRadius: 16,
-                                borderColor: path.isEnrolled ? path.colorScheme.color : BrilliantColors.borderSubtle,
-                                shadowOffset: 3
+                            .frame(width: 220, alignment: .topLeading)
+                            .background(
+                                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                    .fill(Color.white.opacity(0.95))
                             )
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                    .strokeBorder(path.isEnrolled ? SakuraTheme.sakuraDeep : SakuraTheme.warmBorder, lineWidth: path.isEnrolled ? 2 : 1.5)
+                            )
+                            .shadow(color: SakuraTheme.sakuraPink.opacity(0.12), radius: 5, y: 2)
                         }
+                        .buttonStyle(WarmBouncyButtonStyle())
                     }
                 }
                 .padding(.vertical, 2)
@@ -115,12 +145,29 @@ public struct CourseDirectoryScreen: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 ForEach(filters, id: \.self) { category in
-                    Button(category) {
+                    let isSelected = selectedFilter == category
+                    Button {
                         SoundEngine.shared.play(.lightweightChoice)
                         HapticClient.shared.play(.tabControlButton)
-                        selectedFilter = category
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+                            selectedFilter = category
+                        }
+                    } label: {
+                        Text(category)
+                            .font(.brilliant(.bold, size: 13))
+                            .foregroundColor(isSelected ? .white : SakuraTheme.catCocoa)
+                            .padding(.horizontal, 15)
+                            .padding(.vertical, 9)
+                            .background(
+                                Capsule()
+                                    .fill(isSelected ? SakuraTheme.sakuraDeep : Color.white.opacity(0.92))
+                            )
+                            .overlay(
+                                Capsule()
+                                    .strokeBorder(isSelected ? SakuraTheme.sakuraDeep : SakuraTheme.warmBorder, lineWidth: 1.5)
+                            )
                     }
-                    .buttonStyle(PillButtonStyle(isSelected: selectedFilter == category, accentColor: BrilliantColors.inkPrimary))
+                    .buttonStyle(WarmBouncyButtonStyle())
                 }
             }
         }
@@ -128,65 +175,112 @@ public struct CourseDirectoryScreen: View {
 
     private var coursesListSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("\(filteredCourses.count) Courses")
-                .font(.brilliant(.bold, size: 16))
+            Text("\(filteredCourses.count) chủ đề luyện tập")
+                .font(.brilliant(.bold, size: 15))
                 .foregroundColor(BrilliantColors.inkSecondary)
 
-            ForEach(filteredCourses) { course in
-                Button {
-                    SoundEngine.shared.play(.lightweightChoice)
-                    HapticClient.shared.play(.systemImpactLight)
-                    selectedCourseSlug = course.slug
-                    showCourseICP = true
-                } label: {
-                    HStack(spacing: 14) {
-                        BrilliantAssetImage(course.imageName, fallbackSystemName: "book.closed.fill")
-                            .frame(width: 54, height: 54)
-                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            if filteredCourses.isEmpty {
+                VStack(spacing: 12) {
+                    AnimatedCatMascotView(mood: .thinking, size: 80, showSakuraFlower: true)
+                    Text("Mèo chưa tìm thấy bài luyện phù hợp")
+                        .font(.brilliant(.bold, size: 16))
+                        .foregroundColor(SakuraTheme.catCocoa)
+                    Text("Hãy thử từ khoá khác hoặc chọn mục \"Tất cả\" nhé!")
+                        .font(.brilliant(.regular, size: 13))
+                        .foregroundColor(BrilliantColors.inkSecondary)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(24)
+                .background(
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .fill(Color.white.opacity(0.94))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.5)
+                )
+            } else {
+                ForEach(filteredCourses) { course in
+                    let subject = course.naturalSubject
+                    let accent = Color(hex: subject.accentHex)
 
-                        VStack(alignment: .leading, spacing: 4) {
-                            HStack(spacing: 6) {
+                    Button {
+                        SoundEngine.shared.play(.lightweightChoice)
+                        HapticClient.shared.play(.systemImpactLight)
+                        selectedCourseSlug = course.slug
+                        showCourseICP = true
+                    } label: {
+                        HStack(spacing: 14) {
+                            ZStack {
+                                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                    .fill(accent.opacity(0.16))
+                                    .frame(width: 54, height: 54)
+                                Image(systemName: subject.systemIcon)
+                                    .font(.system(size: 22, weight: .bold))
+                                    .foregroundColor(accent)
+                            }
+
+                            VStack(alignment: .leading, spacing: 5) {
+                                HStack(spacing: 6) {
+                                    Text(subject.shortName.uppercased())
+                                        .font(.brilliant(.bold, size: 10))
+                                        .foregroundColor(accent)
+                                        .padding(.horizontal, 7)
+                                        .padding(.vertical, 2)
+                                        .background(Capsule().fill(accent.opacity(0.13)))
+
+                                    if course.isNew {
+                                        Text("MỚI")
+                                            .font(.brilliant(.bold, size: 10))
+                                            .foregroundColor(.white)
+                                            .padding(.horizontal, 7)
+                                            .padding(.vertical, 2)
+                                            .background(Capsule().fill(SakuraTheme.matchaSage))
+                                    }
+                                }
+
                                 Text(course.title)
                                     .font(.brilliant(.bold, size: 16))
-                                    .foregroundColor(BrilliantColors.inkPrimary)
-                                if course.isNew {
-                                    Text("NEW")
-                                        .font(.brilliant(.bold, size: 10))
-                                        .foregroundColor(.white)
-                                        .padding(.horizontal, 6)
-                                        .padding(.vertical, 2)
-                                        .background(Capsule().fill(BrilliantColors.brandGreen))
-                                }
-                            }
-                            Text(course.subtitle)
-                                .font(.brilliant(.regular, size: 13))
-                                .foregroundColor(BrilliantColors.inkSecondary)
-                                .lineLimit(2)
-                                .multilineTextAlignment(.leading)
+                                    .foregroundColor(SakuraTheme.catCocoa)
+                                    .multilineTextAlignment(.leading)
 
-                            HStack(spacing: 8) {
-                                Text(course.courseLengthDescription)
-                                    .font(.brilliant(.medium, size: 12))
-                                    .foregroundColor(course.colorScheme.color)
-                                if course.isInProgress {
-                                    Text("· \(Int(round(course.percentComplete * 100)))% complete")
+                                Text(course.subtitle)
+                                    .font(.brilliant(.regular, size: 13))
+                                    .foregroundColor(BrilliantColors.inkSecondary)
+                                    .lineLimit(2)
+                                    .multilineTextAlignment(.leading)
+
+                                CatPawProgressBar(progress: course.percentComplete, accentColor: accent)
+                                    .padding(.top, 2)
+
+                                HStack(spacing: 8) {
+                                    Text(course.courseLengthDescription)
+                                        .font(.brilliant(.medium, size: 12))
+                                        .foregroundColor(accent)
+                                    Text("· \(Int(round(course.percentComplete * 100)))% hoàn thành")
                                         .font(.brilliant(.medium, size: 12))
                                         .foregroundColor(BrilliantColors.inkSecondary)
                                 }
                             }
-                        }
 
-                        Spacer()
-                        if course.isPremium && !session.user.isPremium {
-                            BrilliantAssetImage("padlock", fallbackSystemName: "lock.fill")
-                                .frame(width: 18, height: 18)
-                        } else {
+                            Spacer(minLength: 4)
+
                             Image(systemName: "chevron.right")
-                                .foregroundColor(BrilliantColors.inkSecondary)
+                                .font(.system(size: 14, weight: .bold))
+                                .foregroundColor(SakuraTheme.sakuraDeep)
                         }
+                        .padding(14)
+                        .background(
+                            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                .fill(Color.white.opacity(0.95))
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                .strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.5)
+                        )
+                        .shadow(color: SakuraTheme.sakuraPink.opacity(0.12), radius: 6, y: 3)
                     }
-                    .padding(14)
-                    .cardWithShadow(cornerRadius: 16, shadowOffset: 3)
+                    .buttonStyle(WarmBouncyButtonStyle())
                 }
             }
         }
@@ -201,6 +295,7 @@ public struct GameICPScreen: View {
     @State private var selectedNode: LessonLaunchSelection?
     @State private var showCourseInfo = false
     @State private var showRestartConfirm = false
+    @State private var pulseCurrent = false
 
     public init(courseSlug: String) {
         self.courseSlug = courseSlug
@@ -210,145 +305,179 @@ public struct GameICPScreen: View {
         session.courses.first(where: { $0.slug == courseSlug }) ?? session.courses[0]
     }
 
+    private var subjectColor: Color {
+        Color(hex: course.naturalSubject.accentHex)
+    }
+
     public var body: some View {
         ZStack(alignment: .bottom) {
+            SakuraTheme.creamBackground.ignoresSafeArea()
+            SakuraPetalsBackgroundView(petalCount: 8, opacity: 0.28)
+                .ignoresSafeArea()
+
             ScrollView(showsIndicators: false) {
-                VStack(spacing: 22) {
+                VStack(spacing: 20) {
                     // Header Banner
                     VStack(spacing: 12) {
-                        BrilliantAssetImage(course.imageName, fallbackSystemName: "sparkles")
-                            .frame(width: 72, height: 72)
-                        Text(course.difficultyAndCategoryName)
-                            .font(.brilliant(.bold, size: 12))
-                            .foregroundColor(course.colorScheme.color)
+                        AnimatedCatMascotView(mood: .happy, size: 68, showSakuraFlower: true)
+
+                        HStack(spacing: 6) {
+                            Image(systemName: course.naturalSubject.systemIcon)
+                                .font(.system(size: 12, weight: .bold))
+                            Text(course.naturalSubject.title)
+                                .font(.brilliant(.bold, size: 12))
+                        }
+                        .foregroundColor(subjectColor)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 4)
+                        .background(Capsule().fill(subjectColor.opacity(0.14)))
+
                         Text(course.title)
-                            .font(.brilliant(.bold, size: 24))
-                            .foregroundColor(BrilliantColors.inkPrimary)
+                            .font(.brilliant(.bold, size: 23))
+                            .foregroundColor(SakuraTheme.catCocoa)
                             .multilineTextAlignment(.center)
+
                         Text(course.subtitle)
                             .font(.brilliant(.regular, size: 14))
                             .foregroundColor(BrilliantColors.inkSecondary)
                             .multilineTextAlignment(.center)
-                        CustomProgressView(progress: course.percentComplete, fillColor: course.colorScheme.color, height: 8)
-                            .padding(.horizontal, 36)
+
+                        CatPawProgressBar(progress: course.percentComplete, accentColor: subjectColor)
+                            .padding(.horizontal, 28)
                     }
                     .padding(18)
                     .frame(maxWidth: .infinity)
-                    .cardWithShadow(cornerRadius: 20, shadowOffset: 3)
+                    .background(
+                        RoundedRectangle(cornerRadius: 22, style: .continuous)
+                            .fill(Color.white.opacity(0.96))
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 22, style: .continuous)
+                            .strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.5)
+                    )
+                    .shadow(color: SakuraTheme.sakuraPink.opacity(0.14), radius: 8, y: 3)
 
-                    // Serpentine GameBoard per chapter
+                    // Serpentine Sakura Stepping-Stone Map per Chapter
                     ForEach(course.chapters) { chapter in
-                        VStack(spacing: 18) {
+                        VStack(spacing: 16) {
                             HStack {
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text("CHAPTER \(chapter.number)")
+                                    Text("CHƯƠNG \(chapter.number)")
                                         .font(.brilliant(.bold, size: 11))
-                                        .foregroundColor(course.colorScheme.color)
+                                        .foregroundColor(subjectColor)
                                     Text(chapter.title)
                                         .font(.brilliant(.bold, size: 18))
-                                        .foregroundColor(BrilliantColors.inkPrimary)
+                                        .foregroundColor(SakuraTheme.catCocoa)
                                 }
                                 Spacer()
                                 Text("\(chapter.completedCount)/\(chapter.nodes.count)")
                                     .font(.brilliant(.bold, size: 13))
-                                    .foregroundColor(BrilliantColors.inkSecondary)
+                                    .foregroundColor(SakuraTheme.sakuraDeep)
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 4)
+                                    .background(Capsule().fill(SakuraTheme.sakuraBlush.opacity(0.7)))
                             }
-                            .padding(.horizontal, 4)
 
                             ForEach(Array(chapter.nodes.enumerated()), id: \.element.id) { idx, node in
                                 VStack(spacing: 10) {
                                     if idx > 0 {
-                                        Rectangle()
-                                            .fill(node.state == .completed ? course.colorScheme.color : BrilliantColors.borderSubtle)
-                                            .frame(width: 4, height: 26)
-                                            .offset(x: CGFloat(node.horizontalOffset * 44))
+                                        RoundedRectangle(cornerRadius: 2)
+                                            .fill(node.state == .completed ? subjectColor : SakuraTheme.warmBorder)
+                                            .frame(width: 4, height: 24)
+                                            .offset(x: CGFloat(node.horizontalOffset * 42))
                                     }
 
-                                    Button {
-                                        handleTapNode(node, chapter: chapter)
-                                    } label: {
-                                        VStack(spacing: 8) {
-                                            ZStack {
-                                                BrilliantAssetImage(nodeAssetName(for: node), fallbackSystemName: "circle.fill")
-                                                    .frame(width: 82, height: 92)
-                                                if node.state == .completed {
-                                                    Image(systemName: "checkmark")
-                                                        .font(.system(size: 22, weight: .bold))
-                                                        .foregroundColor(.white)
-                                                        .offset(y: -6)
-                                                } else if node.state == .premiumLocked && !session.user.isPremium {
-                                                    Image(systemName: "lock.fill")
-                                                        .font(.system(size: 20, weight: .bold))
-                                                        .foregroundColor(.white)
-                                                        .offset(y: -6)
-                                                } else {
-                                                    Image(systemName: node.type == .practice ? "bolt.fill" : "play.fill")
-                                                        .font(.system(size: 20, weight: .bold))
-                                                        .foregroundColor(.white)
-                                                        .offset(y: -6)
-                                                }
-                                            }
-
-                                            Text(node.title)
-                                                .font(.brilliant(.bold, size: 14))
-                                                .foregroundColor(BrilliantColors.inkPrimary)
-                                            Text("+\(node.xpReward) XP")
-                                                .font(.brilliant(.medium, size: 11))
-                                                .foregroundColor(BrilliantColors.inkSecondary)
-                                        }
-                                        .offset(x: CGFloat(node.horizontalOffset * 58))
-                                    }
+                                    steppingStoneButton(node: node, chapter: chapter)
                                 }
                             }
                         }
                         .padding(16)
                         .frame(maxWidth: .infinity)
-                        .cardWithShadow(cornerRadius: 20, shadowOffset: 3)
+                        .background(
+                            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                                .fill(Color.white.opacity(0.95))
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                                .strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.5)
+                        )
+                        .shadow(color: SakuraTheme.sakuraPink.opacity(0.12), radius: 6, y: 3)
                     }
 
-                    Spacer(minLength: 78)
+                    Spacer(minLength: 82)
                 }
                 .padding(.horizontal, XSMaxMetrics.compactHorizontalPadding)
                 .padding(.top, 12)
             }
-            .background(BrilliantColors.backgroundSecondary.ignoresSafeArea())
 
-            if let nextNode = course.firstIncompleteNode, let firstCh = course.chapters.first {
-                Button("Start \(nextNode.title)") {
-                    handleTapNode(nextNode, chapter: firstCh)
+            if let nextNode = course.firstIncompleteNode {
+                let targetChapter = course.chapters.first(where: { ch in
+                    ch.nodes.contains(where: { $0.slug == nextNode.slug })
+                }) ?? course.chapters.first
+
+                if let targetChapter {
+                    Button {
+                        handleTapNode(nextNode, chapter: targetChapter)
+                    } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: "pawprint.fill")
+                            Text("Bắt đầu: \(nextNode.title)")
+                        }
+                        .font(.brilliant(.bold, size: 16))
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 52)
+                        .background(
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .fill(
+                                    LinearGradient(
+                                        colors: [subjectColor, SakuraTheme.sakuraDeep],
+                                        startPoint: .leading,
+                                        endPoint: .trailing
+                                    )
+                                )
+                        )
+                        .shadow(color: SakuraTheme.sakuraDeep.opacity(0.28), radius: 8, y: 4)
+                    }
+                    .buttonStyle(WarmBouncyButtonStyle())
+                    .padding(.horizontal, XSMaxMetrics.standardHorizontalPadding)
+                    .padding(.bottom, 12)
                 }
-                .buttonStyle(OffsetButtonStyle(backgroundColor: course.colorScheme.color, lipColor: course.colorScheme.shadowColor))
-                .padding(.horizontal, XSMaxMetrics.standardHorizontalPadding)
-                .padding(.bottom, 12)
             }
         }
         .navigationTitle(course.title)
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            withAnimation(.easeInOut(duration: 1.05).repeatForever(autoreverses: true)) {
+                pulseCurrent = true
+            }
+        }
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Menu {
                     Button {
                         showCourseInfo = true
                     } label: {
-                        Label("Course info", systemImage: "info.circle")
+                        Label("Thông tin chủ đề", systemImage: "info.circle")
                     }
                     Button(role: .destructive) {
                         showRestartConfirm = true
                     } label: {
-                        Label("Restart course", systemImage: "arrow.counterclockwise")
+                        Label("Học lại từ đầu", systemImage: "arrow.counterclockwise")
                     }
                 } label: {
                     Image(systemName: "ellipsis.circle")
+                        .foregroundColor(SakuraTheme.sakuraDeep)
                 }
             }
         }
-        .alert("Start over?", isPresented: $showRestartConfirm) {
-            Button("Restart", role: .destructive) {
+        .alert("Học lại từ đầu?", isPresented: $showRestartConfirm) {
+            Button("Bắt đầu lại", role: .destructive) {
                 session.restartCourse(slug: course.slug)
             }
-            Button("Cancel", role: .cancel) {}
+            Button("Huỷ", role: .cancel) {}
         } message: {
-            Text(NSLocalizedString("alertConfirmRestartMsg", comment: "Confirm restart"))
+            Text("Tiến trình các bài trong chủ đề này sẽ được đặt lại về ban đầu.")
         }
         .sheet(isPresented: $showCourseInfo) {
             CourseInfoSectionSheet(course: course)
@@ -358,35 +487,76 @@ public struct GameICPScreen: View {
         }
     }
 
-    private func handleTapNode(_ node: ICPLessonNode, chapter: ICPChapter) {
-        if node.isPremiumOnly && !session.user.isPremium {
-            SoundEngine.shared.play(.missedScore)
-            HapticClient.shared.play(.lessonError)
-            session.showToast("This is a Premium-only lesson")
-            session.shouldPresentPaywallSheet = true
-            return
+    private func steppingStoneButton(node: ICPLessonNode, chapter: ICPChapter) -> some View {
+        let isCompleted = node.state == .completed
+        let isCurrent = node.state == .current
+
+        return Button {
+            handleTapNode(node, chapter: chapter)
+        } label: {
+            VStack(spacing: 8) {
+                ZStack {
+                    if isCurrent {
+                        Circle()
+                            .fill(SakuraTheme.sakuraPink.opacity(0.25))
+                            .frame(width: 90, height: 90)
+                            .scaleEffect(pulseCurrent ? 1.09 : 0.96)
+                    }
+
+                    Circle()
+                        .fill(
+                            isCompleted
+                                ? LinearGradient(colors: [SakuraTheme.matchaSage, subjectColor], startPoint: .topLeading, endPoint: .bottomTrailing)
+                                : isCurrent
+                                    ? LinearGradient(colors: [SakuraTheme.sakuraDeep, SakuraTheme.sakuraPink], startPoint: .topLeading, endPoint: .bottomTrailing)
+                                    : LinearGradient(colors: [SakuraTheme.sakuraBlush, Color.white], startPoint: .topLeading, endPoint: .bottomTrailing)
+                        )
+                        .frame(width: 74, height: 74)
+                        .overlay(
+                            Circle()
+                                .strokeBorder(
+                                    isCompleted || isCurrent ? Color.white.opacity(0.85) : SakuraTheme.warmBorder,
+                                    lineWidth: 2.5
+                                )
+                        )
+                        .shadow(color: (isCurrent ? SakuraTheme.sakuraDeep : subjectColor).opacity(0.22), radius: 6, y: 3)
+
+                    if isCompleted {
+                        Image(systemName: "checkmark")
+                            .font(.system(size: 24, weight: .bold))
+                            .foregroundColor(.white)
+                    } else if isCurrent {
+                        Image(systemName: "pawprint.fill")
+                            .font(.system(size: 24, weight: .bold))
+                            .foregroundColor(.white)
+                    } else {
+                        Image(systemName: node.type == .practice ? "bolt.fill" : "sparkles")
+                            .font(.system(size: 22, weight: .bold))
+                            .foregroundColor(SakuraTheme.sakuraDeep)
+                    }
+                }
+
+                Text(node.title)
+                    .font(.brilliant(.bold, size: 14))
+                    .foregroundColor(SakuraTheme.catCocoa)
+                    .multilineTextAlignment(.center)
+
+                Text("+\(node.xpReward) XP")
+                    .font(.brilliant(.bold, size: 11))
+                    .foregroundColor(isCurrent ? SakuraTheme.sakuraDeep : BrilliantColors.inkSecondary)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 2)
+                    .background(Capsule().fill(SakuraTheme.sakuraBlush.opacity(0.55)))
+            }
+            .offset(x: CGFloat(node.horizontalOffset * 52))
         }
+        .buttonStyle(WarmBouncyButtonStyle())
+    }
+
+    private func handleTapNode(_ node: ICPLessonNode, chapter: ICPChapter) {
         SoundEngine.shared.play(.startLesson)
         HapticClient.shared.play(.gameboardICPBlorbStartLesson)
         selectedNode = LessonLaunchSelection(course: course, chapterSlug: chapter.slug, node: node)
-    }
-
-    private func nodeAssetName(for node: ICPLessonNode) -> String {
-        if node.state == .premiumLocked && !session.user.isPremium {
-            return "node_premium_iri_padlock"
-        }
-        if node.state == .completed {
-            switch course.colorScheme {
-            case .green: return "node_complete_0_green"
-            case .blue: return "node_complete_1_blue"
-            case .red: return "node_complete_2_red"
-            case .orange: return "node_complete_3_orange"
-            case .yellow: return "node_complete_4_yellow"
-            case .purple: return "node_complete_5_purple"
-            default: return "node_complete_0_green"
-            }
-        }
-        return "node_incomplete"
     }
 }
 
@@ -394,40 +564,60 @@ public struct CourseInfoSectionSheet: View {
     @Environment(\.dismiss) private var dismiss
     public let course: CourseSummary
 
+    public init(course: CourseSummary) {
+        self.course = course
+    }
+
     public var body: some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: 16) {
-                HStack(spacing: 12) {
-                    BrilliantAssetImage(course.imageName, fallbackSystemName: "book.fill")
-                        .frame(width: 56, height: 56)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(course.title)
-                            .font(.brilliant(.bold, size: 20))
-                        Text(course.difficultyAndCategoryName)
-                            .font(.brilliant(.medium, size: 13))
-                            .foregroundColor(BrilliantColors.inkSecondary)
+            ZStack {
+                SakuraTheme.creamBackground.ignoresSafeArea()
+                VStack(alignment: .leading, spacing: 16) {
+                    HStack(spacing: 12) {
+                        ZStack {
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .fill(Color(hex: course.naturalSubject.accentHex).opacity(0.16))
+                                .frame(width: 56, height: 56)
+                            Image(systemName: course.naturalSubject.systemIcon)
+                                .font(.system(size: 24, weight: .bold))
+                                .foregroundColor(Color(hex: course.naturalSubject.accentHex))
+                        }
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(course.title)
+                                .font(.brilliant(.bold, size: 20))
+                                .foregroundColor(SakuraTheme.catCocoa)
+                            Text(course.naturalSubject.title)
+                                .font(.brilliant(.medium, size: 13))
+                                .foregroundColor(Color(hex: course.naturalSubject.accentHex))
+                        }
                     }
-                }
-                Text(course.subtitle)
-                    .font(.brilliant(.regular, size: 15))
-                Divider()
-                ForEach(course.chapters) { chapter in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Chapter \(chapter.number): \(chapter.title)")
-                            .font(.brilliant(.bold, size: 16))
-                        Text(chapter.description)
-                            .font(.brilliant(.regular, size: 14))
-                            .foregroundColor(BrilliantColors.inkSecondary)
+
+                    Text(course.subtitle)
+                        .font(.brilliant(.regular, size: 15))
+                        .foregroundColor(SakuraTheme.catCocoa.opacity(0.85))
+
+                    Divider()
+
+                    ForEach(course.chapters) { chapter in
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Chương \(chapter.number): \(chapter.title)")
+                                .font(.brilliant(.bold, size: 16))
+                                .foregroundColor(SakuraTheme.catCocoa)
+                            Text(chapter.description)
+                                .font(.brilliant(.regular, size: 14))
+                                .foregroundColor(BrilliantColors.inkSecondary)
+                        }
                     }
+                    Spacer()
                 }
-                Spacer()
+                .padding(20)
             }
-            .padding(20)
-            .navigationTitle("About Course")
+            .navigationTitle("Giới thiệu chủ đề")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button("Xong") { dismiss() }
+                        .foregroundColor(SakuraTheme.sakuraDeep)
                 }
             }
         }

@@ -175,6 +175,75 @@ public struct PersistedSessionSnapshot: Codable, Equatable {
     public var notificationPreferences: NotificationPreferences
     public var completedLessonsCount: Int
     public var activeProductIdentifier: String?
+    public var subjectStats: [String: SubjectPracticeStats]
+    public var bestCombo: Int
+
+    public init(
+        isAuthenticated: Bool,
+        hasCompletedOnboarding: Bool,
+        user: BrilliantUser,
+        nuxChoices: NuxUserChoices,
+        streakStats: StreakStats,
+        meteringState: ContentMeteringState,
+        courses: [CourseSummary],
+        learningPaths: [LearningPath],
+        leagueSummary: LeagueWeekSummary,
+        notificationPreferences: NotificationPreferences,
+        completedLessonsCount: Int,
+        activeProductIdentifier: String?,
+        subjectStats: [String: SubjectPracticeStats] = [:],
+        bestCombo: Int = 0
+    ) {
+        self.isAuthenticated = isAuthenticated
+        self.hasCompletedOnboarding = hasCompletedOnboarding
+        self.user = user
+        self.nuxChoices = nuxChoices
+        self.streakStats = streakStats
+        self.meteringState = meteringState
+        self.courses = courses
+        self.learningPaths = learningPaths
+        self.leagueSummary = leagueSummary
+        self.notificationPreferences = notificationPreferences
+        self.completedLessonsCount = completedLessonsCount
+        self.activeProductIdentifier = activeProductIdentifier
+        self.subjectStats = subjectStats
+        self.bestCombo = bestCombo
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case isAuthenticated
+        case hasCompletedOnboarding
+        case user
+        case nuxChoices
+        case streakStats
+        case meteringState
+        case courses
+        case learningPaths
+        case leagueSummary
+        case notificationPreferences
+        case completedLessonsCount
+        case activeProductIdentifier
+        case subjectStats
+        case bestCombo
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.isAuthenticated = try c.decode(Bool.self, forKey: .isAuthenticated)
+        self.hasCompletedOnboarding = try c.decode(Bool.self, forKey: .hasCompletedOnboarding)
+        self.user = try c.decode(BrilliantUser.self, forKey: .user)
+        self.nuxChoices = try c.decode(NuxUserChoices.self, forKey: .nuxChoices)
+        self.streakStats = try c.decode(StreakStats.self, forKey: .streakStats)
+        self.meteringState = try c.decode(ContentMeteringState.self, forKey: .meteringState)
+        self.courses = try c.decode([CourseSummary].self, forKey: .courses)
+        self.learningPaths = try c.decode([LearningPath].self, forKey: .learningPaths)
+        self.leagueSummary = try c.decode(LeagueWeekSummary.self, forKey: .leagueSummary)
+        self.notificationPreferences = try c.decode(NotificationPreferences.self, forKey: .notificationPreferences)
+        self.completedLessonsCount = try c.decode(Int.self, forKey: .completedLessonsCount)
+        self.activeProductIdentifier = try c.decodeIfPresent(String.self, forKey: .activeProductIdentifier)
+        self.subjectStats = try c.decodeIfPresent([String: SubjectPracticeStats].self, forKey: .subjectStats) ?? [:]
+        self.bestCombo = try c.decodeIfPresent(Int.self, forKey: .bestCombo) ?? 0
+    }
 }
 
 @MainActor
@@ -193,6 +262,8 @@ public final class SessionStore: ObservableObject {
     @Published public var notificationPreferences: NotificationPreferences
     @Published public var completedLessonsCount: Int
     @Published public var activeProductIdentifier: String?
+    @Published public var subjectStats: [String: SubjectPracticeStats]
+    @Published public var bestCombo: Int
     @Published public var activeToast: (message: String, isError: Bool)?
     @Published public var selectedTabIndex: Int = 0
     @Published public var pendingDeepLinkCourseSlug: String?
@@ -216,6 +287,8 @@ public final class SessionStore: ObservableObject {
             self.notificationPreferences = decoded.notificationPreferences
             self.completedLessonsCount = decoded.completedLessonsCount
             self.activeProductIdentifier = decoded.activeProductIdentifier
+            self.subjectStats = decoded.subjectStats
+            self.bestCombo = decoded.bestCombo
         } else {
             let seed = OfflineFixtures.makeInitialSnapshot(defaults: defaults)
             self.isAuthenticated = seed.isAuthenticated
@@ -230,6 +303,8 @@ public final class SessionStore: ObservableObject {
             self.notificationPreferences = seed.notificationPreferences
             self.completedLessonsCount = seed.completedLessonsCount
             self.activeProductIdentifier = seed.activeProductIdentifier
+            self.subjectStats = seed.subjectStats
+            self.bestCombo = seed.bestCombo
         }
     }
 
@@ -246,7 +321,9 @@ public final class SessionStore: ObservableObject {
             leagueSummary: leagueSummary,
             notificationPreferences: notificationPreferences,
             completedLessonsCount: completedLessonsCount,
-            activeProductIdentifier: activeProductIdentifier
+            activeProductIdentifier: activeProductIdentifier,
+            subjectStats: subjectStats,
+            bestCombo: bestCombo
         )
         if let encoded = try? JSONEncoder().encode(snapshot) {
             defaults.setData(encoded, forKey: .persistedSessionState)
@@ -255,8 +332,9 @@ public final class SessionStore: ObservableObject {
 
     public func completeOnboarding(with choices: NuxUserChoices, firstName: String, email: String, isProvisional: Bool) {
         nuxChoices = choices
-        user.firstName = firstName.isEmpty ? "Learner" : firstName
-        user.email = email
+        let trimmed = firstName.trimmingCharacters(in: .whitespacesAndNewlines)
+        user.firstName = trimmed.isEmpty ? "Mèo Con" : trimmed
+        user.email = email.isEmpty ? "meocon@sakura.brain" : email
         user.isProvisional = isProvisional
         isAuthenticated = true
         hasCompletedOnboarding = true
@@ -280,11 +358,11 @@ public final class SessionStore: ObservableObject {
         isAuthenticated = false
         hasCompletedOnboarding = false
         user.isProvisional = true
-        user.isPremium = false
+        user.isPremium = true
         activeProductIdentifier = nil
         selectedTabIndex = 0
         persist()
-        showToast("Signed out of Brilliant", isError: false)
+        showToast("Đã quay về màn hình chào mừng", isError: false)
     }
 
     public func enrollInLearningPath(slug: String) {
@@ -293,6 +371,158 @@ public final class SessionStore: ObservableObject {
             learningPaths[i].isEnrolled = (learningPaths[i].slug == slug)
         }
         persist()
+    }
+
+    public func recordSubjectAnswer(subject: NaturalScienceSubject, isCorrect: Bool) {
+        var current = subjectStats[subject.rawValue] ?? SubjectPracticeStats()
+        current.totalAnswered += 1
+        if isCorrect {
+            current.correctCount += 1
+        }
+        subjectStats[subject.rawValue] = current
+        persist()
+    }
+
+    public func updateBestCombo(_ combo: Int) {
+        if combo > bestCombo {
+            bestCombo = combo
+            persist()
+        }
+    }
+
+    public func updateLearnerName(_ name: String) {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        user.firstName = trimmed
+        user.lastName = ""
+        if let meIdx = leagueSummary.competitors.firstIndex(where: { $0.isCurrentUser }) {
+            let old = leagueSummary.competitors[meIdx]
+            leagueSummary.competitors[meIdx] = LeagueCompetitor(
+                id: old.id,
+                rank: old.rank,
+                displayName: user.displayName,
+                weeklyXP: old.weeklyXP,
+                avatarColorScheme: old.avatarColorScheme,
+                isCurrentUser: true,
+                streakDays: old.streakDays
+            )
+        }
+        persist()
+        showToast("Đã đổi tên thành \(trimmed)!", isError: false)
+    }
+
+    public func resetAllProgress() {
+        let fresh = OfflineFixtures.makeInitialSnapshot(defaults: defaults)
+        isAuthenticated = true
+        hasCompletedOnboarding = true
+        user = fresh.user
+        nuxChoices = fresh.nuxChoices
+        streakStats = fresh.streakStats
+        meteringState = fresh.meteringState
+        courses = fresh.courses
+        learningPaths = fresh.learningPaths
+        leagueSummary = fresh.leagueSummary
+        notificationPreferences = fresh.notificationPreferences
+        completedLessonsCount = 0
+        activeProductIdentifier = nil
+        subjectStats = [:]
+        bestCombo = 0
+        persist()
+        showToast("Đã đặt lại dữ liệu luyện tập", isError: false)
+    }
+
+    public func makeQuickBrainMixCourse() -> (course: CourseSummary, chapterSlug: String, node: ICPLessonNode) {
+        let sourceCourses = courses.isEmpty ? OfflineFixtures.makeSeededCourses() : courses
+        var pickedSteps: [InteractiveLessonStep] = []
+
+        // Pick 1 question from each of the 4 Natural Science subjects first
+        var poolBySubject: [NaturalScienceSubject: [InteractiveLessonStep]] = [:]
+        for subject in NaturalScienceSubject.allCases {
+            let steps = sourceCourses
+                .filter { $0.naturalSubject == subject }
+                .flatMap { $0.chapters }
+                .flatMap { $0.nodes }
+                .flatMap { $0.interactiveSteps }
+            poolBySubject[subject] = steps
+            if let chosen = steps.randomElement() {
+                let labeled = InteractiveLessonStep(
+                    id: "mix-\(pickedSteps.count + 1)-\(chosen.id)",
+                    title: "[\(subject.shortName)] \(chosen.title)",
+                    prompt: chosen.prompt,
+                    visualDiagramText: chosen.visualDiagramText,
+                    hint: chosen.hint,
+                    explanation: chosen.explanation,
+                    options: chosen.options
+                )
+                pickedSteps.append(labeled)
+            }
+        }
+
+        // Add 2 more varied questions from rotating subjects for a 6-question mix
+        let subjects = NaturalScienceSubject.allCases
+        let offset = completedLessonsCount % max(1, subjects.count)
+        for i in 0..<2 {
+            let extraSubject = subjects[(offset + i) % subjects.count]
+            let candidates = (poolBySubject[extraSubject] ?? []).filter { step in
+                !pickedSteps.contains(where: { $0.prompt == step.prompt })
+            }
+            if let extra = candidates.randomElement() ?? poolBySubject[extraSubject]?.first {
+                let labeled = InteractiveLessonStep(
+                    id: "mix-\(pickedSteps.count + 1)-\(extra.id)",
+                    title: "[\(extraSubject.shortName)] \(extra.title)",
+                    prompt: extra.prompt,
+                    visualDiagramText: extra.visualDiagramText,
+                    hint: extra.hint,
+                    explanation: extra.explanation,
+                    options: extra.options
+                )
+                pickedSteps.append(labeled)
+            }
+        }
+
+        let node = ICPLessonNode(
+            id: "quick-mix-node",
+            slug: "quick-mix-round",
+            title: "Luyện trí não tổng hợp",
+            subtitle: "6 câu hỏi nhanh Toán · Lý · Hoá · Sinh",
+            type: .practice,
+            state: .current,
+            isPremiumOnly: false,
+            xpReward: 60,
+            horizontalOffset: 0.0,
+            interactiveSteps: pickedSteps
+        )
+
+        let chapterSlug = "quick-mix-chapter"
+        let chapter = ICPChapter(
+            id: "quick-mix-ch",
+            number: 1,
+            slug: chapterSlug,
+            title: "Thử thách tổng hợp",
+            description: "Tổng hợp nhanh 4 môn Khoa học Tự nhiên",
+            nodes: [node]
+        )
+
+        let course = CourseSummary(
+            id: "course-quick-brain-mix",
+            slug: "quick-brain-mix",
+            title: "Luyện trí não tổng hợp",
+            subtitle: "6 câu hỏi nhanh Toán · Lý · Hoá · Sinh cùng Mèo Sakura",
+            category: "Toán học",
+            difficultyAndCategoryName: "Tổng hợp · 4 môn Tự nhiên",
+            colorScheme: .pink,
+            imageName: "sparkles",
+            percentComplete: 0.0,
+            courseLengthDescription: "\(pickedSteps.count) câu hỏi tổng hợp",
+            isPremium: false,
+            isNew: true,
+            isPopular: true,
+            isFeatured: true,
+            isElective: false,
+            chapters: [chapter]
+        )
+
+        return (course: course, chapterSlug: chapterSlug, node: node)
     }
 
     public func recordLessonCompletion(
@@ -424,7 +654,7 @@ public final class SessionStore: ObservableObject {
         }
         courses[cIdx].percentComplete = 0
         persist()
-        showToast("Course progress reset", isError: false)
+        showToast("Đã đặt lại tiến độ chủ đề", isError: false)
     }
 
     public func toggleSoundEffects(_ enabled: Bool) {

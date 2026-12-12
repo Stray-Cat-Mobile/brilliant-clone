@@ -230,7 +230,7 @@ public struct BrilliantUser: Codable, Equatable, Sendable {
 
     public var displayName: String {
         let full = [firstName, lastName].filter { !$0.isEmpty }.joined(separator: " ")
-        return full.isEmpty ? (username.isEmpty ? "Brilliant Learner" : username) : full
+        return full.isEmpty ? (username.isEmpty ? "Mèo Con" : username) : full
     }
 
     public var initials: String {
@@ -486,3 +486,97 @@ public struct BrilliantSubscriptionProduct: Identifiable, Codable, Equatable, Se
     public let trialDescription: String?
     public let isAnnual: Bool
 }
+
+// MARK: - Natural Sciences Brain-Training Models
+// Port of Brilliant NaturalSciences domain adaptation (iOS 16.0+ / Swift 5.0)
+public enum NaturalScienceSubject: String, Codable, CaseIterable, Identifiable, Sendable {
+    case math = "Toán học"
+    case physics = "Vật lý"
+    case chemistry = "Hoá học"
+    case biology = "Sinh học"
+
+    public var id: String { rawValue }
+
+    public var shortName: String {
+        switch self {
+        case .math: return "Toán"
+        case .physics: return "Lý"
+        case .chemistry: return "Hoá"
+        case .biology: return "Sinh"
+        }
+    }
+
+    public var title: String {
+        rawValue
+    }
+
+    public var tagline: String {
+        switch self {
+        case .math: return "Số học, hình học & tư duy logic sắc bén"
+        case .physics: return "Lực, chuyển động, ánh sáng & điện năng"
+        case .chemistry: return "Nguyên tử, phân tử & phản ứng kỳ thú"
+        case .biology: return "Tế bào, di truyền & thế giới tự nhiên"
+        }
+    }
+
+    public var systemIcon: String {
+        switch self {
+        case .math: return "x.squareroot"
+        case .physics: return "atom"
+        case .chemistry: return "flask.fill"
+        case .biology: return "leaf.fill"
+        }
+    }
+
+    public var colorScheme: BrilliantColorScheme {
+        switch self {
+        case .math: return .pink
+        case .physics: return .blue
+        case .chemistry: return .orange
+        case .biology: return .green
+        }
+    }
+
+    public var accentHex: String {
+        switch self {
+        case .math: return "#E66C95"
+        case .physics: return "#5B9BD5"
+        case .chemistry: return "#F09B45"
+        case .biology: return "#5EB582"
+        }
+    }
+}
+
+public struct SubjectPracticeStats: Codable, Equatable, Sendable {
+    public var correctCount: Int
+    public var totalAnswered: Int
+
+    public init(correctCount: Int = 0, totalAnswered: Int = 0) {
+        self.correctCount = correctCount
+        self.totalAnswered = totalAnswered
+    }
+
+    public var accuracyPercent: Int {
+        guard totalAnswered > 0 else { return 0 }
+        return Int((Double(correctCount) / Double(totalAnswered) * 100.0).rounded())
+    }
+}
+
+public extension CourseSummary {
+    var naturalSubject: NaturalScienceSubject {
+        let cat = category.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+        let sl = slug.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+
+        if cat.contains("vat ly") || sl.contains("vat-ly") || sl.contains("physics") {
+            return .physics
+        }
+        if cat.contains("hoa hoc") || sl.contains("hoa-hoc") || sl.contains("chemistry") {
+            return .chemistry
+        }
+        if cat.contains("sinh hoc") || sl.contains("sinh-hoc") || sl.contains("biology") {
+            return .biology
+        }
+        return .math
+    }
+}
+

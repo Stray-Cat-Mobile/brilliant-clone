@@ -1,66 +1,48 @@
 import SwiftUI
 
-// MARK: - Home Screen (HomeV3 + Streaks + Content Metering)
+// MARK: - Home Screen (Luyện nhanh & 4 Môn Tự Nhiên)
 // Port of HomeScreen, HomeV3CardCarousel, HomeStreakCalendarView, HomeStreakDetailSheet
 public struct HomeScreen: View {
     @EnvironmentObject private var session: SessionStore
     @State private var selectedCourseSlug: String?
     @State private var showCourseICP: Bool = false
     @State private var activeLessonSelection: LessonLaunchSelection?
-    @State private var showStreakSheet = false
+    @State private var showStreakSheet: Bool = false
+    @State private var tipIndex: Int = 0
+
+    private let catTips: [String] = [
+        "Meow~ Mỗi ngày 5 phút giúp não bộ nhạy bén hơn đấy!",
+        "Hoa anh đào nở rồi, cùng giải vài câu Toán Lý Hoá Sinh nhé!",
+        "Giữ chuỗi ngày học đều đặn, mèo sẽ cổ vũ bạn thật nhiệt tình!",
+        "Đừng ngại thử sức nhé, mỗi câu hỏi là một bước tiến bộ!"
+    ]
 
     public init() {}
 
-    private var activeLearningPath: LearningPath {
-        session.learningPaths.first(where: { $0.isEnrolled }) ?? session.learningPaths[0]
-    }
-
-    private var primaryCourse: CourseSummary {
-        if let slug = activeLearningPath.courseSlugs.first,
-           let matched = session.courses.first(where: { $0.slug == slug }) {
-            return matched
-        }
-        return session.courses.first(where: { $0.isInProgress }) ?? session.courses[0]
-    }
-
     public var body: some View {
         NavigationStack {
-            ScrollView(showsIndicators: false) {
-                VStack(spacing: 18) {
-                    topStreakHeader
-                    HomeStreakCalendarView(streak: session.streakStats) {
-                        SoundEngine.shared.play(.whatIsAStreakDropdown)
-                        HapticClient.shared.play(.streakCalendarDayOne)
-                        showStreakSheet = true
-                    }
+            ZStack {
+                SakuraTheme.creamBackground.ignoresSafeArea()
+                SakuraPetalsBackgroundView(petalCount: 12, opacity: 0.45)
+                    .ignoresSafeArea()
 
-                    if !session.user.isPremium {
-                        ContentMeteringBannerView(metering: session.meteringState) {
-                            session.shouldPresentPaywallSheet = true
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 18) {
+                        cozyGreetingHeader
+                        catMotivationCard
+                        HomeStreakCalendarView(streak: session.streakStats) {
+                            SoundEngine.shared.play(.whatIsAStreakDropdown)
+                            HapticClient.shared.play(.streakCalendarDayOne)
+                            showStreakSheet = true
                         }
+                        quickBrainMixHeroCard
+                        subjectQuickGridSection
                     }
-
-                    homePrimaryCourseHero
-                    OnDemandPracticeBanner {
-                        let practiceCourse = session.courses.first(where: { $0.firstIncompleteNode != nil }) ?? session.courses[0]
-                        if let node = practiceCourse.firstIncompleteNode {
-                            activeLessonSelection = LessonLaunchSelection(course: practiceCourse, chapterSlug: practiceCourse.chapters[0].slug, node: node)
-                        }
-                    }
-
-                    if !session.user.isPremium {
-                        SaleBannerView {
-                            session.shouldPresentPaywallSheet = true
-                        }
-                    }
-
-                    recommendedCoursesSection
+                    .padding(.horizontal, XSMaxMetrics.compactHorizontalPadding)
+                    .padding(.top, 10)
+                    .padding(.bottom, 28)
                 }
-                .padding(.horizontal, XSMaxMetrics.compactHorizontalPadding)
-                .padding(.top, 10)
-                .padding(.bottom, 28)
             }
-            .background(BrilliantColors.backgroundSecondary.ignoresSafeArea())
             .navigationBarHidden(true)
             .navigationDestination(isPresented: $showCourseICP) {
                 if let slug = selectedCourseSlug {
@@ -69,6 +51,7 @@ public struct HomeScreen: View {
             }
             .sheet(isPresented: $showStreakSheet) {
                 HomeStreakDetailSheet()
+                    .environmentObject(session)
             }
             .fullScreenCover(item: $activeLessonSelection) { selection in
                 LessonContainerSheet(
@@ -80,182 +63,285 @@ public struct HomeScreen: View {
         }
     }
 
-    private var topStreakHeader: some View {
-        HStack(spacing: 12) {
+    private var cozyGreetingHeader: some View {
+        HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Hi, \(session.user.displayName)")
+                Text("Chào, \(session.user.displayName)!")
                     .font(.brilliant(.bold, size: 22))
-                    .foregroundColor(BrilliantColors.inkPrimary)
-                Text(activeLearningPath.title)
+                    .foregroundColor(SakuraTheme.catCocoa)
+                Text("Hôm nay cùng luyện trí não nhé")
                     .font(.brilliant(.medium, size: 13))
                     .foregroundColor(BrilliantColors.inkSecondary)
             }
 
             Spacer()
 
-            // Streak badge button (0x101557ab0 clicked_streak_counter)
+            // Streak flame pill
             Button {
                 SoundEngine.shared.play(.whatIsAStreakDropdown)
                 HapticClient.shared.play(.systemImpactLight)
                 showStreakSheet = true
             } label: {
-                HStack(spacing: 6) {
+                HStack(spacing: 5) {
                     Image(systemName: "flame.fill")
-                        .foregroundColor(BrilliantColors.brandOrange)
-                    Text("\(session.streakStats.currentStreakLength)")
-                        .font(.brilliant(.bold, size: 15))
-                        .foregroundColor(BrilliantColors.inkPrimary)
+                        .font(.system(size: 14, weight: .bold))
+                        .foregroundColor(SakuraTheme.catCaramel)
+                    Text("\(session.streakStats.currentStreakLength) ngày")
+                        .font(.brilliant(.bold, size: 13))
+                        .foregroundColor(SakuraTheme.catCocoa)
                 }
-                .padding(.horizontal, 12)
+                .padding(.horizontal, 11)
                 .padding(.vertical, 7)
-                .background(Capsule().fill(BrilliantColors.cardSurface))
-                .overlay(Capsule().strokeBorder(BrilliantColors.borderSubtle, lineWidth: 1.5))
+                .background(Capsule().fill(Color.white.opacity(0.95)))
+                .overlay(Capsule().strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.5))
             }
 
-            // Battery streak charges
-            Button {
-                showStreakSheet = true
-            } label: {
-                HStack(spacing: 4) {
-                    BrilliantAssetImage("charge_battery", fallbackSystemName: "bolt.fill")
-                        .frame(width: 22, height: 14)
-                    Text("\(session.streakStats.numAvailableStreakCharges)")
-                        .font(.brilliant(.bold, size: 14))
-                        .foregroundColor(BrilliantColors.inkPrimary)
-                }
-                .padding(.horizontal, 10)
-                .padding(.vertical, 7)
-                .background(Capsule().fill(BrilliantColors.cardSurface))
-                .overlay(Capsule().strokeBorder(BrilliantColors.borderSubtle, lineWidth: 1.5))
+            // Total XP pill
+            HStack(spacing: 5) {
+                Image(systemName: "sparkles")
+                    .font(.system(size: 13, weight: .bold))
+                    .foregroundColor(SakuraTheme.sakuraDeep)
+                Text("\(session.user.totalXP) XP")
+                    .font(.brilliant(.bold, size: 13))
+                    .foregroundColor(SakuraTheme.catCocoa)
             }
+            .padding(.horizontal, 11)
+            .padding(.vertical, 7)
+            .background(Capsule().fill(SakuraTheme.sakuraBlush.opacity(0.75)))
+            .overlay(Capsule().strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.5))
         }
     }
 
-    private var homePrimaryCourseHero: some View {
-        VStack(alignment: .leading, spacing: 16) {
+    private var catMotivationCard: some View {
+        Button {
+            SoundEngine.shared.play(.lightweightChoice)
+            HapticClient.shared.play(.systemImpactLight)
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
+                tipIndex = (tipIndex + 1) % catTips.count
+            }
+        } label: {
             HStack(spacing: 12) {
-                BrilliantAssetImage(primaryCourse.imageName, fallbackSystemName: "function")
-                    .frame(width: 52, height: 52)
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                AnimatedCatMascotView(mood: .happy, size: 74, showSakuraFlower: true)
 
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(primaryCourse.difficultyAndCategoryName.uppercased())
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack(spacing: 6) {
+                        Text("Mèo Sakura")
+                            .font(.brilliant(.bold, size: 13))
+                            .foregroundColor(SakuraTheme.sakuraDeep)
+                        Spacer()
+                        Image(systemName: "pawprint.fill")
+                            .font(.system(size: 11))
+                            .foregroundColor(SakuraTheme.sakuraPink)
+                    }
+                    Text(catTips[tipIndex])
+                        .font(.brilliant(.medium, size: 14))
+                        .foregroundColor(SakuraTheme.catCocoa)
+                        .multilineTextAlignment(.leading)
+                        .lineSpacing(3)
+                }
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .fill(Color.white.opacity(0.94))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.5)
+            )
+            .shadow(color: SakuraTheme.sakuraPink.opacity(0.14), radius: 8, y: 4)
+        }
+        .buttonStyle(WarmBouncyButtonStyle())
+    }
+
+    private var quickBrainMixHeroCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 10) {
+                ZStack {
+                    Circle()
+                        .fill(Color.white.opacity(0.85))
+                        .frame(width: 44, height: 44)
+                    Image(systemName: "brain.head.profile")
+                        .font(.system(size: 20, weight: .bold))
+                        .foregroundColor(SakuraTheme.sakuraDeep)
+                }
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("LUYỆN TỔNG HỢP")
                         .font(.brilliant(.bold, size: 11))
-                        .foregroundColor(primaryCourse.colorScheme.color)
-                    Text(primaryCourse.title)
+                        .foregroundColor(SakuraTheme.sakuraDeep)
+                    Text("Luyện trí não tổng hợp")
                         .font(.brilliant(.bold, size: 20))
-                        .foregroundColor(BrilliantColors.inkPrimary)
+                        .foregroundColor(SakuraTheme.catCocoa)
                 }
 
                 Spacer()
             }
 
-            if let currentNode = primaryCourse.firstIncompleteNode {
-                Text("UP NEXT · \(currentNode.title)")
-                    .font(.brilliant(.bold, size: 12))
-                    .foregroundColor(BrilliantColors.inkSecondary)
+            Text("Thử sức 5-6 câu hỏi nhanh kết hợp Toán · Lý · Hoá · Sinh để đánh thức sự nhạy bén mỗi ngày.")
+                .font(.brilliant(.regular, size: 14))
+                .foregroundColor(SakuraTheme.catCocoa.opacity(0.86))
+                .lineSpacing(3)
 
-                Text(currentNode.subtitle)
-                    .font(.brilliant(.regular, size: 14))
-                    .foregroundColor(BrilliantColors.inkSecondary)
-            }
-
-            CustomProgressView(progress: primaryCourse.percentComplete, fillColor: primaryCourse.colorScheme.color, height: 9)
-
-            HStack(spacing: 10) {
-                Button("Continue learning") {
-                    SoundEngine.shared.play(.startLesson)
-                    HapticClient.shared.play(.gameboardICPBlorbStartLesson)
-                    if let node = primaryCourse.firstIncompleteNode {
-                        activeLessonSelection = LessonLaunchSelection(
-                            course: primaryCourse,
-                            chapterSlug: primaryCourse.chapters.first?.slug ?? "ch1",
-                            node: node
+            Button {
+                SoundEngine.shared.play(.startLesson)
+                HapticClient.shared.play(.gameboardICPBlorbStartLesson)
+                let mix = session.makeQuickBrainMixCourse()
+                activeLessonSelection = LessonLaunchSelection(
+                    course: mix.course,
+                    chapterSlug: mix.chapterSlug,
+                    node: mix.node
+                )
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "sparkles")
+                    Text("Bắt đầu ngay")
+                }
+                .font(.brilliant(.bold, size: 16))
+                .foregroundColor(.white)
+                .frame(maxWidth: .infinity)
+                .frame(height: 50)
+                .background(
+                    RoundedRectangle(cornerRadius: 15, style: .continuous)
+                        .fill(
+                            LinearGradient(
+                                colors: [SakuraTheme.sakuraDeep, SakuraTheme.sakuraPink],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
                         )
-                    }
-                }
-                .buttonStyle(OffsetButtonStyle())
-
-                Button {
-                    SoundEngine.shared.play(.lightweightChoice)
-                    selectedCourseSlug = primaryCourse.slug
-                    showCourseICP = true
-                } label: {
-                    Image(systemName: "map.fill")
-                        .font(.system(size: 18))
-                        .foregroundColor(BrilliantColors.inkPrimary)
-                        .frame(width: 50, height: 50)
-                        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(BrilliantColors.elevatedSurface))
-                }
+                )
+                .shadow(color: SakuraTheme.sakuraDeep.opacity(0.28), radius: 6, y: 3)
             }
+            .buttonStyle(WarmBouncyButtonStyle())
         }
         .padding(18)
-        .cardWithShadow(cornerRadius: 20, shadowOffset: 4)
+        .background(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(
+                    LinearGradient(
+                        colors: [SakuraTheme.sakuraBlush, Color.white],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .strokeBorder(SakuraTheme.sakuraPink.opacity(0.55), lineWidth: 1.5)
+        )
+        .shadow(color: SakuraTheme.sakuraPink.opacity(0.18), radius: 10, y: 4)
     }
 
-    private var recommendedCoursesSection: some View {
+    private var subjectQuickGridSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Jump back in")
+                Text("4 Môn Tự Nhiên")
                     .font(.brilliant(.bold, size: 18))
-                    .foregroundColor(BrilliantColors.inkPrimary)
+                    .foregroundColor(SakuraTheme.catCocoa)
                 Spacer()
-                Button("All courses") {
+                Button("Xem tất cả") {
+                    SoundEngine.shared.play(.lightweightChoice)
                     session.selectedTabIndex = 1
                 }
                 .font(.brilliant(.bold, size: 14))
-                .foregroundColor(BrilliantColors.brandBlue)
+                .foregroundColor(SakuraTheme.sakuraDeep)
             }
 
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 12) {
-                    ForEach(session.courses) { course in
-                        Button {
-                            SoundEngine.shared.play(.lightweightChoice)
-                            selectedCourseSlug = course.slug
-                            showCourseICP = true
-                        } label: {
-                            VStack(alignment: .leading, spacing: 10) {
-                                HStack {
-                                    BrilliantAssetImage(course.imageName, fallbackSystemName: "book.fill")
-                                        .frame(width: 38, height: 38)
-                                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                                    Spacer()
-                                    if course.isNew {
-                                        Text("NEW")
-                                            .font(.brilliant(.bold, size: 10))
-                                            .foregroundColor(.white)
-                                            .padding(.horizontal, 7)
-                                            .padding(.vertical, 3)
-                                            .background(Capsule().fill(BrilliantColors.brandGreen))
-                                    } else if course.isPremium && !session.user.isPremium {
-                                        BrilliantAssetImage("padlock", fallbackSystemName: "lock.fill")
-                                            .frame(width: 14, height: 14)
-                                    }
-                                }
-
-                                Text(course.title)
-                                    .font(.brilliant(.bold, size: 15))
-                                    .foregroundColor(BrilliantColors.inkPrimary)
-                                    .lineLimit(2)
-                                    .multilineTextAlignment(.leading)
-
-                                Text(course.category)
-                                    .font(.brilliant(.regular, size: 12))
-                                    .foregroundColor(BrilliantColors.inkSecondary)
-
-                                Spacer(minLength: 0)
-                                CustomProgressView(progress: course.percentComplete, fillColor: course.colorScheme.color, height: 6)
-                            }
-                            .padding(14)
-                            .frame(width: 175, height: 162, alignment: .topLeading)
-                            .cardWithShadow(cornerRadius: 16, shadowOffset: 3)
-                        }
-                    }
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                ForEach(NaturalScienceSubject.allCases) { subject in
+                    subjectGridCard(for: subject)
                 }
-                .padding(.vertical, 2)
             }
         }
+    }
+
+    private func subjectGridCard(for subject: NaturalScienceSubject) -> some View {
+        let subjectCourses = session.courses.filter { $0.naturalSubject == subject }
+        let avgProgress: Double = {
+            guard !subjectCourses.isEmpty else { return 0 }
+            return subjectCourses.map(\.percentComplete).reduce(0, +) / Double(subjectCourses.count)
+        }()
+        let accent = Color(hex: subject.accentHex)
+        let stats = session.subjectStats[subject.rawValue]
+
+        return Button {
+            SoundEngine.shared.play(.startLesson)
+            HapticClient.shared.play(.gameboardICPBlorbStartLesson)
+            if let nextCourse = subjectCourses.first(where: { $0.firstIncompleteNode != nil }) ?? subjectCourses.first,
+               let node = nextCourse.firstIncompleteNode {
+                let chapterSlug = nextCourse.chapters.first(where: { ch in
+                    ch.nodes.contains(where: { $0.slug == node.slug })
+                })?.slug ?? nextCourse.chapters.first?.slug ?? "ch1"
+                activeLessonSelection = LessonLaunchSelection(
+                    course: nextCourse,
+                    chapterSlug: chapterSlug,
+                    node: node
+                )
+            } else {
+                session.selectedTabIndex = 1
+            }
+        } label: {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 11, style: .continuous)
+                            .fill(accent.opacity(0.18))
+                            .frame(width: 38, height: 38)
+                        Image(systemName: subject.systemIcon)
+                            .font(.system(size: 17, weight: .bold))
+                            .foregroundColor(accent)
+                    }
+                    Spacer()
+                    if let stats, stats.totalAnswered > 0 {
+                        Text("\(stats.accuracyPercent)%")
+                            .font(.brilliant(.bold, size: 11))
+                            .foregroundColor(accent)
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 3)
+                            .background(Capsule().fill(accent.opacity(0.14)))
+                    } else {
+                        Text("\(subjectCourses.count) bài")
+                            .font(.brilliant(.bold, size: 11))
+                            .foregroundColor(SakuraTheme.catCocoa.opacity(0.75))
+                    }
+                }
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(subject.title)
+                        .font(.brilliant(.bold, size: 16))
+                        .foregroundColor(SakuraTheme.catCocoa)
+                    Text(subject.tagline)
+                        .font(.brilliant(.regular, size: 12))
+                        .foregroundColor(BrilliantColors.inkSecondary)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
+                }
+
+                Spacer(minLength: 0)
+
+                CatPawProgressBar(progress: avgProgress, accentColor: accent)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, minHeight: 152, alignment: .topLeading)
+            .background(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(
+                        LinearGradient(
+                            colors: [Color.white, accent.opacity(0.08)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .strokeBorder(accent.opacity(0.32), lineWidth: 1.5)
+            )
+            .shadow(color: accent.opacity(0.12), radius: 6, y: 3)
+        }
+        .buttonStyle(WarmBouncyButtonStyle())
     }
 }
 
@@ -265,105 +351,138 @@ public struct HomeStreakCalendarView: View {
     public let streak: StreakStats
     public let onTap: () -> Void
 
+    public init(streak: StreakStats, onTap: @escaping () -> Void) {
+        self.streak = streak
+        self.onTap = onTap
+    }
+
     public var body: some View {
         Button(action: onTap) {
             VStack(spacing: 12) {
                 HStack {
-                    Text(streak.currentStreakLength > 0 ? "\(streak.currentStreakLength)-day streak" : "Start your streak today")
-                        .font(.brilliant(.bold, size: 16))
-                        .foregroundColor(BrilliantColors.inkPrimary)
+                    HStack(spacing: 6) {
+                        Image(systemName: "pawprint.fill")
+                            .font(.system(size: 13))
+                            .foregroundColor(SakuraTheme.sakuraDeep)
+                        Text(streak.currentStreakLength > 0 ? "Chuỗi \(streak.currentStreakLength) ngày liên tiếp" : "Bắt đầu chuỗi hôm nay")
+                            .font(.brilliant(.bold, size: 15))
+                            .foregroundColor(SakuraTheme.catCocoa)
+                    }
                     Spacer()
-                    Text("\(streak.problemsAttemptedToday)/\(streak.problemsRequiredToday) daily goal")
+                    Text("\(streak.problemsAttemptedToday)/\(streak.problemsRequiredToday) mục tiêu")
                         .font(.brilliant(.medium, size: 12))
                         .foregroundColor(BrilliantColors.inkSecondary)
                 }
 
-                HStack(spacing: 8) {
+                HStack(spacing: 6) {
                     ForEach(streak.recentDays) { day in
                         VStack(spacing: 6) {
                             ZStack {
-                                Circle()
-                                    .fill(day.completed ? BrilliantColors.brandOrange : BrilliantColors.elevatedSurface)
-                                    .frame(width: 36, height: 36)
                                 if day.completed {
-                                    Image(systemName: "flame.fill")
-                                        .font(.system(size: 16))
-                                        .foregroundColor(.white)
-                                } else if day.isToday {
                                     Circle()
-                                        .strokeBorder(BrilliantColors.brandOrange, lineWidth: 2)
-                                        .frame(width: 36, height: 36)
+                                        .fill(
+                                            LinearGradient(
+                                                colors: [SakuraTheme.sakuraDeep, SakuraTheme.sakuraPink],
+                                                startPoint: .topLeading,
+                                                endPoint: .bottomTrailing
+                                            )
+                                        )
+                                        .frame(width: 34, height: 34)
+                                    Image(systemName: "pawprint.fill")
+                                        .font(.system(size: 14, weight: .bold))
+                                        .foregroundColor(.white)
+                                } else {
+                                    Circle()
+                                        .fill(SakuraTheme.sakuraBlush.opacity(0.55))
+                                        .frame(width: 34, height: 34)
+                                    if day.isToday {
+                                        Circle()
+                                            .strokeBorder(SakuraTheme.sakuraDeep, lineWidth: 2)
+                                            .frame(width: 34, height: 34)
+                                        Image(systemName: "sparkles")
+                                            .font(.system(size: 13, weight: .bold))
+                                            .foregroundColor(SakuraTheme.sakuraDeep)
+                                    }
                                 }
                             }
                             Text(day.shortLabel)
                                 .font(.brilliant(day.isToday ? .bold : .medium, size: 12))
-                                .foregroundColor(day.isToday ? BrilliantColors.brandOrange : BrilliantColors.inkSecondary)
+                                .foregroundColor(day.isToday ? SakuraTheme.sakuraDeep : BrilliantColors.inkSecondary)
                         }
                         .frame(maxWidth: .infinity)
                     }
                 }
             }
             .padding(16)
-            .cardWithShadow(cornerRadius: 18, shadowOffset: 3)
+            .background(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .fill(Color.white.opacity(0.95))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.5)
+            )
+            .shadow(color: SakuraTheme.sakuraPink.opacity(0.12), radius: 6, y: 3)
         }
+        .buttonStyle(WarmBouncyButtonStyle())
     }
 }
 
 public struct HomeStreakDetailSheet: View {
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var session: SessionStore
-    @State private var showShareSheet = false
 
     public init() {}
 
     public var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(spacing: 20) {
-                    BrilliantAssetImage("KojiHoldingStreak", fallbackSystemName: "flame.fill")
-                        .frame(width: 96, height: 96)
-                        .padding(.top, 10)
+            ZStack {
+                SakuraTheme.creamBackground.ignoresSafeArea()
+                SakuraPetalsBackgroundView(petalCount: 10, opacity: 0.35)
+                    .ignoresSafeArea()
 
-                    Text("\(session.streakStats.currentStreakLength)-Day Streak")
-                        .font(.brilliant(.bold, size: 28))
-                        .foregroundColor(BrilliantColors.inkPrimary)
+                ScrollView {
+                    VStack(spacing: 20) {
+                        AnimatedCatMascotView(mood: .cheering, size: 96, showSakuraFlower: true)
+                            .padding(.top, 10)
 
-                    Text("People with a 3-day streak are 12x more likely to complete a course.")
-                        .font(.brilliant(.regular, size: 15))
-                        .foregroundColor(BrilliantColors.inkSecondary)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 24)
+                        Text("Chuỗi \(session.streakStats.currentStreakLength) ngày")
+                            .font(.brilliant(.bold, size: 28))
+                            .foregroundColor(SakuraTheme.catCocoa)
 
-                    HomeStreakCalendarView(streak: session.streakStats) {}
+                        Text("Duy trì luyện tập mỗi ngày giúp trí não ghi nhớ sâu và phản xạ nhanh hơn gấp nhiều lần!")
+                            .font(.brilliant(.regular, size: 15))
+                            .foregroundColor(BrilliantColors.inkSecondary)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 20)
 
-                    HStack(spacing: 12) {
-                        statCard(title: "Best Streak", value: "\(session.streakStats.historicLongestStreakDays) days", icon: "crown.fill", color: BrilliantColors.brandYellow)
-                        statCard(title: "Streak Charges", value: "\(session.streakStats.numAvailableStreakCharges) / \(session.streakStats.maxNumStreakCharges)", icon: "bolt.fill", color: BrilliantColors.brandBlue)
-                    }
+                        HomeStreakCalendarView(streak: session.streakStats) {}
 
-                    Button {
-                        SoundEngine.shared.play(.streakCelebration)
-                        showShareSheet = true
-                    } label: {
-                        HStack {
-                            BrilliantAssetImage("HomeStreakSheetShareIcon", fallbackSystemName: "square.and.arrow.up")
-                                .frame(width: 22, height: 22)
-                            Text("Share streak")
+                        HStack(spacing: 12) {
+                            statCard(
+                                title: "Chuỗi dài nhất",
+                                value: "\(session.streakStats.historicLongestStreakDays) ngày",
+                                icon: "crown.fill",
+                                color: SakuraTheme.catCaramel
+                            )
+                            statCard(
+                                title: "Lá chắn chuỗi",
+                                value: "\(session.streakStats.numAvailableStreakCharges) / \(session.streakStats.maxNumStreakCharges)",
+                                icon: "bolt.fill",
+                                color: SakuraTheme.sakuraDeep
+                            )
                         }
                     }
-                    .buttonStyle(OffsetButtonStyle())
+                    .padding(XSMaxMetrics.standardHorizontalPadding)
                 }
-                .padding(XSMaxMetrics.standardHorizontalPadding)
             }
-            .navigationTitle("Your Streak")
+            .navigationTitle("Chi tiết chuỗi")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button("Đóng") { dismiss() }
+                        .foregroundColor(SakuraTheme.sakuraDeep)
                 }
-            }
-            .sheet(isPresented: $showShareSheet) {
-                ShareScreen(streakCount: session.streakStats.currentStreakLength)
             }
         }
     }
@@ -375,98 +494,20 @@ public struct HomeStreakDetailSheet: View {
                 .foregroundColor(color)
             Text(value)
                 .font(.brilliant(.bold, size: 18))
-                .foregroundColor(BrilliantColors.inkPrimary)
+                .foregroundColor(SakuraTheme.catCocoa)
             Text(title)
                 .font(.brilliant(.regular, size: 12))
                 .foregroundColor(BrilliantColors.inkSecondary)
         }
         .frame(maxWidth: .infinity)
         .padding(14)
-        .cardWithShadow(cornerRadius: 16, shadowOffset: 2)
-    }
-}
-
-// MARK: - Banners (Metering, On-Demand Practice, Sale)
-// Port of ContentMeteringBannerView.swift, OnDemandPracticeBanner, SaleBannerView
-public struct ContentMeteringBannerView: View {
-    public let metering: ContentMeteringState
-    public let onUpgrade: () -> Void
-
-    public var body: some View {
-        Button(action: onUpgrade) {
-            HStack(spacing: 12) {
-                BrilliantAssetImage("banner_key_rainbow", fallbackSystemName: "key.fill")
-                    .frame(width: 36, height: 36)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("\(metering.quotaRemaining) of \(metering.quota) free lessons remaining")
-                        .font(.brilliant(.bold, size: 14))
-                        .foregroundColor(BrilliantColors.inkPrimary)
-                    Text("Go Premium for unlimited courses & practice")
-                        .font(.brilliant(.regular, size: 12))
-                        .foregroundColor(BrilliantColors.inkSecondary)
-                }
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .foregroundColor(BrilliantColors.inkSecondary)
-            }
-            .padding(12)
-            .cardWithShadow(cornerRadius: 14, borderColor: BrilliantColors.brandPurple.opacity(0.4), shadowOffset: 2)
-        }
-    }
-}
-
-public struct OnDemandPracticeBanner: View {
-    public let action: () -> Void
-
-    public var body: some View {
-        Button(action: action) {
-            HStack(spacing: 12) {
-                BrilliantAssetImage("odp_lightning", fallbackSystemName: "bolt.circle.fill")
-                    .frame(width: 34, height: 34)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Daily Practice Challenge")
-                        .font(.brilliant(.bold, size: 15))
-                        .foregroundColor(BrilliantColors.inkPrimary)
-                    Text("Keep problem-solving instincts sharp in 5 min")
-                        .font(.brilliant(.regular, size: 12))
-                        .foregroundColor(BrilliantColors.inkSecondary)
-                }
-                Spacer()
-                BrilliantAssetImage("OnDemandPracticeCaretRight", fallbackSystemName: "chevron.right")
-                    .frame(width: 10, height: 16)
-            }
-            .padding(14)
-            .cardWithShadow(cornerRadius: 16, shadowOffset: 2)
-        }
-    }
-}
-
-public struct SaleBannerView: View {
-    public let action: () -> Void
-
-    public var body: some View {
-        Button(action: action) {
-            HStack(spacing: 12) {
-                BrilliantAssetImage("holiday_banner", fallbackSystemName: "sparkles")
-                    .frame(width: 64, height: 32)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Unlock Brilliant Premium")
-                        .font(.brilliant(.bold, size: 15))
-                        .foregroundColor(.white)
-                    Text("Try 7 days free · 100+ guided courses")
-                        .font(.brilliant(.regular, size: 12))
-                        .foregroundColor(.white.opacity(0.88))
-                }
-                Spacer()
-                Image(systemName: "arrow.right.circle.fill")
-                    .font(.system(size: 20))
-                    .foregroundColor(.white)
-            }
-            .padding(14)
-            .background(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(LinearGradient(colors: [Color(hex: "#1B1B1F"), Color(hex: "#31364A")], startPoint: .leading, endPoint: .trailing))
-            )
-        }
+        .background(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(Color.white.opacity(0.95))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.5)
+        )
     }
 }

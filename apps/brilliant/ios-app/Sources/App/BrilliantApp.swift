@@ -19,15 +19,20 @@ public final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificat
 
     private func configureNavigationAppearance() {
         let navAppearance = UINavigationBarAppearance()
-        navAppearance.configureWithDefaultBackground()
+        navAppearance.configureWithOpaqueBackground()
+        navAppearance.backgroundColor = UIColor(SakuraTheme.creamBackground)
+        navAppearance.shadowColor = UIColor(SakuraTheme.warmBorder).withAlphaComponent(0.6)
         navAppearance.titleTextAttributes = [
-            .font: BrilliantTypography.uiFont(.bold, size: 17)
+            .font: BrilliantTypography.uiFont(.bold, size: 17),
+            .foregroundColor: UIColor(SakuraTheme.catCocoa)
         ]
         navAppearance.largeTitleTextAttributes = [
-            .font: BrilliantTypography.uiFont(.bold, size: 30)
+            .font: BrilliantTypography.uiFont(.bold, size: 30),
+            .foregroundColor: UIColor(SakuraTheme.catCocoa)
         ]
         UINavigationBar.appearance().standardAppearance = navAppearance
         UINavigationBar.appearance().scrollEdgeAppearance = navAppearance
+        UINavigationBar.appearance().tintColor = UIColor(SakuraTheme.sakuraDeep)
     }
 
     public func userNotificationCenter(
@@ -44,8 +49,7 @@ public final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificat
 public struct BrilliantApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var session = SessionStore.shared
-    @State private var showLaunchSplash: Bool = false
-    @State private var webDestination: WebSheetDestination?
+    @State private var showLaunchSplash: Bool = true
 
     public init() {}
 
@@ -64,6 +68,7 @@ public struct BrilliantApp: App {
                 if showLaunchSplash {
                     LaunchScreenSplashView()
                         .transition(.opacity)
+                        .zIndex(2)
                 }
 
                 if let toast = session.activeToast {
@@ -71,16 +76,18 @@ public struct BrilliantApp: App {
                         .padding(.horizontal, 16)
                         .padding(.top, 10)
                         .transition(.move(edge: .top).combined(with: .opacity))
+                        .zIndex(3)
                 }
             }
             .animation(.easeInOut(duration: 0.25), value: session.isAuthenticated)
             .animation(.easeInOut(duration: 0.2), value: session.activeToast?.message)
-            .sheet(isPresented: $session.shouldPresentPaywallSheet) {
-                TrialPaywallScreen(isModal: true)
-                    .environmentObject(session)
-            }
-            .sheet(item: $webDestination) { dest in
-                WebViewSheet(destination: dest)
+            .onAppear {
+                guard showLaunchSplash else { return }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.85) {
+                    withAnimation(.easeOut(duration: 0.35)) {
+                        showLaunchSplash = false
+                    }
+                }
             }
             .onOpenURL { url in
                 handleIncomingURL(url)
@@ -92,38 +99,54 @@ public struct BrilliantApp: App {
     private func handleIncomingURL(_ url: URL) {
         let dest = UrlRouter.resolve(url)
         switch dest {
-        case .home:
+        case .home, .lesson, .login, .passwordReset, .confirmEmail, .leagues, .paywall, .paywallGroupPlans, .paywallSuccess:
             session.selectedTabIndex = 0
         case .courses:
             session.selectedTabIndex = 1
         case .course(let slug):
             session.pendingDeepLinkCourseSlug = slug
             session.selectedTabIndex = 1
-        case .lesson:
-            session.selectedTabIndex = 0
-        case .leagues:
-            session.selectedTabIndex = 2
-        case .paywall, .paywallGroupPlans, .paywallSuccess:
-            session.shouldPresentPaywallSheet = true
         case .accountSettings, .notificationPreferences:
-            session.selectedTabIndex = session.user.isPremium ? 3 : 4
+            session.selectedTabIndex = 2
         case .logout:
             session.logOut()
-        case .login, .passwordReset, .confirmEmail:
+        case .externalWeb:
             session.selectedTabIndex = 0
-        case .externalWeb(let webURL):
-            webDestination = WebSheetDestination(url: webURL, title: "Brilliant")
         }
+        session.selectedTabIndex = min(max(0, session.selectedTabIndex), 2)
     }
 }
 
 public struct LaunchScreenSplashView: View {
+    @State private var appearScale: CGFloat = 0.92
+
+    public init() {}
+
     public var body: some View {
         ZStack {
-            BrilliantColors.backgroundPrimary.ignoresSafeArea()
-            VStack(spacing: 14) {
-                BrilliantAssetImage("nux_logo", fallbackSystemName: "circle.hexagongrid.fill")
-                    .frame(height: 36)
+            SakuraTheme.creamBackground.ignoresSafeArea()
+            SakuraPetalsBackgroundView(petalCount: 14, opacity: 0.5)
+                .ignoresSafeArea()
+
+            VStack(spacing: 16) {
+                AnimatedCatMascotView(mood: .happy, size: 110, showSakuraFlower: true)
+                    .scaleEffect(appearScale)
+
+                VStack(spacing: 6) {
+                    Text("Sakura Neko Brain")
+                        .font(.brilliant(.bold, size: 28))
+                        .foregroundColor(SakuraTheme.sakuraDeep)
+
+                    Text("Luyện trí não Toán · Lý · Hoá · Sinh")
+                        .font(.brilliant(.medium, size: 15))
+                        .foregroundColor(SakuraTheme.catCocoa.opacity(0.8))
+                }
+            }
+            .padding(24)
+        }
+        .onAppear {
+            withAnimation(.spring(response: 0.55, dampingFraction: 0.72)) {
+                appearScale = 1.0
             }
         }
     }

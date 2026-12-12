@@ -1,22 +1,18 @@
 import SwiftUI
 import UIKit
 
-// MARK: - Brilliant Root TabBarController
+// MARK: - Sakura Neko Root TabBarController
 // Port of TabBarController.swift (0x1000c4068..0x1000c67b0)
-// Exact tabs verified from ARM64:
-//   0: Home ("tab_home" @ 0x1002785cc)
-//   1: Courses ("tab_courses" @ 0x1000c99a4)
-//   2: Leagues ("tab_leagues" @ 0x1002c9a54)
-//   3: Premium ("tab_premium" @ 0x10045053c, visible for non-premium)
-//   4: Settings ("tab_settings" @ 0x100398058)
+// Simplified 3-tab Vietnamese Natural Sciences brain-training layout:
+//   0: Luyện nhanh (HomeScreen)
+//   1: Môn học (CourseDirectoryScreen)
+//   2: Hồ sơ mèo (MoreTabView)
 public final class BrilliantTabBarController: UITabBarController, UITabBarControllerDelegate {
     private let session: SessionStore
-    private var lastIsPremium: Bool
     private var onSelectIndex: (Int) -> Void
 
     public init(session: SessionStore, onSelectIndex: @escaping (Int) -> Void) {
         self.session = session
-        self.lastIsPremium = session.user.isPremium
         self.onSelectIndex = onSelectIndex
         super.init(nibName: nil, bundle: nil)
     }
@@ -29,72 +25,63 @@ public final class BrilliantTabBarController: UITabBarController, UITabBarContro
         super.viewDidLoad()
         delegate = self
         configureAppearance()
-        rebuildTabs(isPremium: session.user.isPremium)
+        rebuildTabs()
     }
 
     private func configureAppearance() {
         let appearance = UITabBarAppearance()
         appearance.configureWithOpaqueBackground()
         appearance.backgroundColor = BrilliantColors.tabBarBackgroundUI
+        appearance.shadowColor = UIColor(SakuraTheme.warmBorder).withAlphaComponent(0.75)
+
+        let normalAttrs: [NSAttributedString.Key: Any] = [
+            .foregroundColor: BrilliantColors.tabBarUnselectedUI,
+            .font: BrilliantTypography.uiFont(.medium, size: 11)
+        ]
+        let selectedAttrs: [NSAttributedString.Key: Any] = [
+            .foregroundColor: BrilliantColors.tabBarTintUI,
+            .font: BrilliantTypography.uiFont(.bold, size: 11)
+        ]
+
+        [appearance.stackedLayoutAppearance, appearance.inlineLayoutAppearance, appearance.compactInlineLayoutAppearance].forEach { itemAppearance in
+            itemAppearance.normal.iconColor = BrilliantColors.tabBarUnselectedUI
+            itemAppearance.normal.titleTextAttributes = normalAttrs
+            itemAppearance.selected.iconColor = BrilliantColors.tabBarTintUI
+            itemAppearance.selected.titleTextAttributes = selectedAttrs
+        }
+
         tabBar.standardAppearance = appearance
         tabBar.scrollEdgeAppearance = appearance
         tabBar.tintColor = BrilliantColors.tabBarTintUI
         tabBar.unselectedItemTintColor = BrilliantColors.tabBarUnselectedUI
     }
 
-    public func rebuildTabs(isPremium: Bool) {
-        lastIsPremium = isPremium
-
+    public func rebuildTabs() {
         let homeVC = makeHostedController(
             rootView: AnyView(HomeScreen().environmentObject(session)),
-            title: "Home",
-            assetName: "tab_home",
-            fallbackSystemName: "house.fill",
+            title: "Luyện nhanh",
+            systemName: "sparkles",
             tag: 0
         )
 
         let coursesVC = makeHostedController(
             rootView: AnyView(CourseDirectoryScreen().environmentObject(session)),
-            title: "Courses",
-            assetName: "tab_courses",
-            fallbackSystemName: "books.vertical.fill",
+            title: "Môn học",
+            systemName: "books.vertical.fill",
             tag: 1
         )
 
-        let leaguesVC = makeHostedController(
-            rootView: AnyView(LeaderboardTabView().environmentObject(session)),
-            title: "Leagues",
-            assetName: "tab_leagues",
-            fallbackSystemName: "shield.fill",
+        let profileVC = makeHostedController(
+            rootView: AnyView(MoreTabView().environmentObject(session)),
+            title: "Hồ sơ mèo",
+            systemName: "pawprint.fill",
             tag: 2
         )
 
-        let settingsVC = makeHostedController(
-            rootView: AnyView(MoreTabView().environmentObject(session)),
-            title: "Settings",
-            assetName: "tab_settings",
-            fallbackSystemName: "gearshape.fill",
-            tag: 4
-        )
-
-        if isPremium {
-            setViewControllers([homeVC, coursesVC, leaguesVC, settingsVC], animated: false)
-        } else {
-            let paywallVC = makeHostedController(
-                rootView: AnyView(PaywallContainerScreen(isModal: false).environmentObject(session)),
-                title: "Premium",
-                assetName: "tab_premium",
-                fallbackSystemName: "key.fill",
-                tag: 3
-            )
-            setViewControllers([homeVC, coursesVC, leaguesVC, paywallVC, settingsVC], animated: false)
-        }
+        setViewControllers([homeVC, coursesVC, profileVC], animated: false)
     }
 
-    public func syncIfNeeded(selectedIndex: Int, isPremium: Bool) {
-        if lastIsPremium != isPremium {
-            rebuildTabs(isPremium: isPremium)
-        }
+    public func syncIfNeeded(selectedIndex: Int) {
         guard let count = viewControllers?.count, count > 0 else { return }
         let clamped = min(max(0, selectedIndex), count - 1)
         if self.selectedIndex != clamped {
@@ -105,14 +92,12 @@ public final class BrilliantTabBarController: UITabBarController, UITabBarContro
     private func makeHostedController(
         rootView: AnyView,
         title: String,
-        assetName: String,
-        fallbackSystemName: String,
+        systemName: String,
         tag: Int
     ) -> UIHostingController<AnyView> {
         let controller = UIHostingController(rootView: rootView)
-        let image = UIImage(named: assetName) ?? UIImage(systemName: fallbackSystemName)
-        let tabImage = image?.withRenderingMode(.alwaysOriginal)
-        let item = UITabBarItem(title: title, image: tabImage, selectedImage: tabImage)
+        let image = UIImage(systemName: systemName)?.withRenderingMode(.alwaysTemplate)
+        let item = UITabBarItem(title: title, image: image, selectedImage: image)
         item.tag = tag
         controller.tabBarItem = item
         return controller
@@ -143,6 +128,6 @@ public struct TabBarControllerRepresentable: UIViewControllerRepresentable {
     }
 
     public func updateUIViewController(_ uiViewController: BrilliantTabBarController, context: Context) {
-        uiViewController.syncIfNeeded(selectedIndex: session.selectedTabIndex, isPremium: session.user.isPremium)
+        uiViewController.syncIfNeeded(selectedIndex: session.selectedTabIndex)
     }
 }

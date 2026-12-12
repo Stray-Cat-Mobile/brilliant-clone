@@ -1,3 +1,4 @@
+import SwiftUI
 import XCTest
 @testable import Brilliant
 
@@ -29,6 +30,99 @@ final class BrilliantTests: XCTestCase {
         }
     }
 
+    func testSakuraThemeAndCatMoodTokens() {
+        let sakuraPalette: [Color] = [
+            SakuraTheme.sakuraPink,
+            SakuraTheme.sakuraDeep,
+            SakuraTheme.sakuraBlush,
+            SakuraTheme.creamBackground,
+            SakuraTheme.catCaramel,
+            SakuraTheme.catCocoa,
+            SakuraTheme.matchaSage,
+            SakuraTheme.skyPhysics,
+            SakuraTheme.amberChemistry,
+            SakuraTheme.roseMath,
+            SakuraTheme.warmBorder
+        ]
+        XCTAssertEqual(sakuraPalette.count, 11)
+
+        // Verify expected RGB conversion for key SakuraTheme colors
+        var r: CGFloat = 0
+        var g: CGFloat = 0
+        var b: CGFloat = 0
+        var a: CGFloat = 0
+        XCTAssertTrue(UIColor(SakuraTheme.sakuraPink).getRed(&r, green: &g, blue: &b, alpha: &a))
+        XCTAssertEqual(r, 244.0 / 255.0, accuracy: 0.01)
+        XCTAssertEqual(g, 143.0 / 255.0, accuracy: 0.01)
+        XCTAssertEqual(b, 177.0 / 255.0, accuracy: 0.01)
+
+        XCTAssertTrue(UIColor(SakuraTheme.creamBackground).getRed(&r, green: &g, blue: &b, alpha: &a))
+        XCTAssertEqual(r, 255.0 / 255.0, accuracy: 0.01)
+        XCTAssertEqual(g, 249.0 / 255.0, accuracy: 0.01)
+        XCTAssertEqual(b, 245.0 / 255.0, accuracy: 0.01)
+
+        // Verify adaptive BrilliantColors & gradients compile cleanly
+        _ = SakuraTheme.sakuraHeroGradient
+        _ = SakuraTheme.softCardGradient
+        _ = BrilliantColors.sakuraAccent
+        _ = BrilliantColors.tabBarBackgroundUI
+        _ = BrilliantColors.tabBarTintUI
+        _ = BrilliantColors.tabBarUnselectedUI
+
+        let moods: [CatMood] = [.happy, .cheering, .thinking, .oops, .sleepy]
+        XCTAssertEqual(moods.count, 5)
+    }
+
+    func testNaturalScienceSubjectsAndSeededCourses() {
+        let subjects = NaturalScienceSubject.allCases
+        XCTAssertEqual(subjects, [.math, .physics, .chemistry, .biology])
+        XCTAssertEqual(subjects.map(\.shortName), ["Toán", "Lý", "Hoá", "Sinh"])
+        XCTAssertEqual(subjects.map(\.title), ["Toán học", "Vật lý", "Hoá học", "Sinh học"])
+
+        for subject in subjects {
+            XCTAssertFalse(subject.tagline.isEmpty)
+            XCTAssertFalse(subject.systemIcon.isEmpty)
+            XCTAssertNotEqual(subject.systemIcon, "cat.fill")
+            XCTAssertTrue(subject.accentHex.hasPrefix("#"))
+        }
+
+        let courses = OfflineFixtures.makeSeededCourses()
+        XCTAssertEqual(courses.count, 8)
+
+        // All 4 subjects are covered with 2 courses each
+        for subject in subjects {
+            let matching = courses.filter { $0.naturalSubject == subject }
+            XCTAssertEqual(matching.count, 2, "Expected 2 seeded courses for \(subject.title)")
+        }
+
+        // Verify every course, node, and step is free & valid
+        for course in courses {
+            XCTAssertFalse(course.isPremium, "Course \(course.slug) should be free (isPremium == false)")
+            XCTAssertFalse(course.chapters.isEmpty)
+
+            for chapter in course.chapters {
+                XCTAssertFalse(chapter.nodes.isEmpty)
+                for node in chapter.nodes {
+                    XCTAssertFalse(node.isPremiumOnly, "Node \(node.slug) should not be premium-locked")
+                    XCTAssertFalse(node.interactiveSteps.isEmpty, "Node \(node.slug) must have steps")
+
+                    for step in node.interactiveSteps {
+                        XCTAssertFalse(step.title.isEmpty)
+                        XCTAssertFalse(step.prompt.isEmpty)
+                        XCTAssertFalse(step.hint.isEmpty)
+                        XCTAssertFalse(step.explanation.isEmpty)
+                        XCTAssertEqual(step.options.count, 4, "Step \(step.id) should have 4 options")
+                        XCTAssertGreaterThanOrEqual(
+                            step.options.filter(\.isCorrect).count,
+                            1,
+                            "Step \(step.id) must have at least 1 correct answer"
+                        )
+                    }
+                }
+            }
+        }
+    }
+
     func testCustomFontAndSoundEventInventoriesMatchBinary() {
         XCTAssertEqual(BrilliantFontWeight.allCases.count, 8)
         XCTAssertEqual(Sounds.Event.allCases.count, 39)
@@ -57,8 +151,8 @@ final class BrilliantTests: XCTestCase {
             .notificationPreferences
         )
         XCTAssertEqual(
-            UrlRouter.resolve(URL(string: "brilliant://courses/solving-equations")!),
-            .course(slug: "solving-equations")
+            UrlRouter.resolve(URL(string: "brilliant://courses/toan-tu-duy-nhanh")!),
+            .course(slug: "toan-tu-duy-nhanh")
         )
         XCTAssertEqual(
             UrlRouter.resolve(URL(string: "brilliant://leagues")!),
@@ -76,59 +170,132 @@ final class BrilliantTests: XCTestCase {
         XCTAssertNil(thirdParty.value(forHTTPHeaderField: "X-b-app-version"))
     }
 
-    func testSessionOnboardingAndLessonCompletionFlow() {
-        let suiteName = "BrilliantTests.\(UUID().uuidString)"
+    func testSessionQuickBrainMixStatsComboAndResetFlow() {
+        let suiteName = "BrilliantTests.QuickMix.\(UUID().uuidString)"
+        let testDefaults = UserDefaults(suiteName: suiteName)!
+        let defaultsClient = UserDefaultsClient(defaults: testDefaults)
+        let session = SessionStore(defaults: defaultsClient)
+
+        // Default Vietnamese instant-entry state
+        XCTAssertTrue(session.isAuthenticated)
+        XCTAssertTrue(session.hasCompletedOnboarding)
+        XCTAssertEqual(session.user.displayName, "Mèo Con")
+        XCTAssertTrue(session.user.isPremium)
+        XCTAssertEqual(session.meteringState.quota, 0)
+        XCTAssertEqual(session.streakStats.recentDays.map(\.shortLabel), ["T2", "T3", "T4", "T5", "T6", "T7", "CN"])
+
+        // Quick Brain Mix generation across all 4 subjects
+        let mix = session.makeQuickBrainMixCourse()
+        XCTAssertEqual(mix.course.slug, "quick-brain-mix")
+        XCTAssertFalse(mix.course.isPremium)
+        XCTAssertFalse(mix.node.isPremiumOnly)
+        XCTAssertEqual(mix.node.interactiveSteps.count, 6)
+
+        let mixTitles = mix.node.interactiveSteps.map(\.title)
+        for subject in NaturalScienceSubject.allCases {
+            XCTAssertTrue(
+                mixTitles.contains(where: { $0.hasPrefix("[\(subject.shortName)]") }),
+                "Quick brain mix should include a question from \(subject.shortName)"
+            )
+        }
+        for step in mix.node.interactiveSteps {
+            XCTAssertGreaterThanOrEqual(step.options.filter(\.isCorrect).count, 1)
+        }
+
+        // Subject stats tracking
+        session.recordSubjectAnswer(subject: .physics, isCorrect: true)
+        session.recordSubjectAnswer(subject: .physics, isCorrect: true)
+        session.recordSubjectAnswer(subject: .physics, isCorrect: false)
+        let physicsStats = session.subjectStats[NaturalScienceSubject.physics.rawValue]
+        XCTAssertEqual(physicsStats, SubjectPracticeStats(correctCount: 2, totalAnswered: 3))
+        XCTAssertEqual(physicsStats?.accuracyPercent, 67)
+
+        session.recordSubjectAnswer(subject: .math, isCorrect: true)
+        XCTAssertEqual(session.subjectStats[NaturalScienceSubject.math.rawValue]?.accuracyPercent, 100)
+
+        // Best combo tracking (monotonic max)
+        session.updateBestCombo(4)
+        XCTAssertEqual(session.bestCombo, 4)
+        session.updateBestCombo(2)
+        XCTAssertEqual(session.bestCombo, 4)
+        session.updateBestCombo(6)
+        XCTAssertEqual(session.bestCombo, 6)
+
+        // Learner name update (trims whitespace, ignores blank)
+        session.updateLearnerName("  Mèo Mướp  ")
+        XCTAssertEqual(session.user.firstName, "Mèo Mướp")
+        XCTAssertEqual(session.user.displayName, "Mèo Mướp")
+        session.updateLearnerName("   ")
+        XCTAssertEqual(session.user.displayName, "Mèo Mướp")
+
+        // Lesson completion & course progress
+        let initialStreak = session.streakStats.currentStreakLength
+        let initialXP = session.user.totalXP
+        let result = session.recordLessonCompletion(
+            courseSlug: "toan-tu-duy-nhanh",
+            chapterSlug: "logic-so-hoc",
+            lessonSlug: "can-bang-an-so",
+            lessonTitle: "Cân bằng ẩn số",
+            earnedXP: 40,
+            accuracyPercent: 100,
+            durationSeconds: 35
+        )
+        XCTAssertEqual(result.earnedXP, 40)
+        XCTAssertEqual(session.user.totalXP, initialXP + 40)
+        XCTAssertEqual(session.streakStats.currentStreakLength, initialStreak + 1)
+
+        let updatedCourse = session.courses.first(where: { $0.slug == "toan-tu-duy-nhanh" })
+        XCTAssertGreaterThan(updatedCourse?.percentComplete ?? 0, 0)
+        XCTAssertEqual(updatedCourse?.chapters.first?.nodes[0].state, .completed)
+        XCTAssertEqual(updatedCourse?.chapters.first?.nodes[1].state, .current)
+
+        session.restartCourse(slug: "toan-tu-duy-nhanh")
+        let restartedCourse = session.courses.first(where: { $0.slug == "toan-tu-duy-nhanh" })
+        XCTAssertEqual(restartedCourse?.percentComplete ?? -1, 0, accuracy: 0.001)
+
+        // Reset all progress
+        session.resetAllProgress()
+        XCTAssertTrue(session.isAuthenticated)
+        XCTAssertTrue(session.hasCompletedOnboarding)
+        XCTAssertEqual(session.user.totalXP, 0)
+        XCTAssertEqual(session.user.displayName, "Mèo Con")
+        XCTAssertEqual(session.completedLessonsCount, 0)
+        XCTAssertEqual(session.bestCombo, 0)
+        XCTAssertTrue(session.subjectStats.isEmpty)
+        XCTAssertEqual(session.streakStats.currentStreakLength, 0)
+
+        testDefaults.removePersistentDomain(forName: suiteName)
+    }
+
+    func testSessionOnboardingFlow() {
+        let suiteName = "BrilliantTests.Onboarding.\(UUID().uuidString)"
         let testDefaults = UserDefaults(suiteName: suiteName)!
         let defaultsClient = UserDefaultsClient(defaults: testDefaults)
         let session = SessionStore(defaults: defaultsClient)
 
         var choices = NuxUserChoices()
         choices.persona = .student
-        choices.topic = .computerScience
-        choices.recommendedLearningPathSlug = "computer-science"
-        choices.dailyGoalMinutes = .fifteen
+        choices.topic = .science
+        choices.recommendedLearningPathSlug = "vat-ly"
+        choices.dailyGoalMinutes = .ten
 
         session.completeOnboarding(
             with: choices,
-            firstName: "Ada",
-            email: "ada@brilliant.org",
+            firstName: "Bông",
+            email: "",
             isProvisional: false
         )
 
         XCTAssertTrue(session.isAuthenticated)
         XCTAssertTrue(session.hasCompletedOnboarding)
-        XCTAssertEqual(session.user.firstName, "Ada")
-
-        let initialStreak = session.streakStats.currentStreakLength
-        let initialXP = session.user.totalXP
-        let initialQuota = session.meteringState.quotaRemaining
-
-        let result = session.recordLessonCompletion(
-            courseSlug: "thinking-in-code",
-            chapterSlug: "sequencing-and-loops",
-            lessonSlug: "step-by-step-robots",
-            lessonTitle: "Step-by-Step Paths",
-            earnedXP: 50,
-            accuracyPercent: 100,
-            durationSeconds: 45
-        )
-
-        XCTAssertEqual(result.earnedXP, 50)
-        XCTAssertEqual(session.user.totalXP, initialXP + 50)
-        XCTAssertEqual(session.streakStats.currentStreakLength, initialStreak + 1)
-        XCTAssertTrue(session.user.hasUnlockedLeagues)
-        XCTAssertEqual(session.meteringState.quotaRemaining, max(0, initialQuota - 1))
-
-        session.restartCourse(slug: "thinking-in-code")
-        let course = session.courses.first(where: { $0.slug == "thinking-in-code" })
-        XCTAssertEqual(course?.percentComplete ?? -1, 0, accuracy: 0.001)
+        XCTAssertEqual(session.user.firstName, "Bông")
+        XCTAssertEqual(session.user.email, "meocon@sakura.brain")
+        XCTAssertTrue(session.learningPaths.first(where: { $0.slug == "vat-ly" })?.isEnrolled ?? false)
 
         testDefaults.removePersistentDomain(forName: suiteName)
     }
 
     func testBundledResourcesPresentInHostOrTestBundle() {
-        // Assets, fonts, and localization keys are verified statically by verify-ios-parity.py;
-        // verify runtime UserDefaults client defaults here cleanly.
         let suiteName = "BrilliantTests.Defaults.\(UUID().uuidString)"
         let ud = UserDefaults(suiteName: suiteName)!
         let client = UserDefaultsClient(defaults: ud)

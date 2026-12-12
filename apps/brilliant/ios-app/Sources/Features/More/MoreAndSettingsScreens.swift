@@ -1,349 +1,388 @@
 import SwiftUI
-import UIKit
 
-// MARK: - Settings ("More") Tab & Sub-Screens
-// Port of MoreTabView.swift (0x100398058 "Settings"), AccountSettingsScreen.swift, NotificationsScreen.swift, PremiumAccountScreen.swift, LegalScreen.swift
+// MARK: - Cat Profile & Cozy Settings ("Hồ sơ mèo")
+// Port of MoreTabView.swift (0x100398058 "Settings") & AccountSettingsScreen.swift
 public struct MoreTabView: View {
     @EnvironmentObject private var session: SessionStore
-    @State private var webDestination: WebSheetDestination?
-    @State private var showServerPicker = false
+    @State private var isEditingName: Bool = false
+    @State private var draftName: String = ""
+    @State private var showResetConfirm: Bool = false
 
     public init() {}
 
     public var body: some View {
         NavigationStack {
-            List {
-                // Profile Section
-                Section {
-                    HStack(spacing: 14) {
-                        Circle()
-                            .fill(session.user.avatarColorScheme.color)
-                            .frame(width: 52, height: 52)
-                            .overlay(
-                                Text(session.user.initials)
-                                    .font(.brilliant(.bold, size: 20))
-                                    .foregroundColor(.white)
-                            )
+            ZStack {
+                SakuraTheme.creamBackground.ignoresSafeArea()
+                SakuraPetalsBackgroundView(petalCount: 8, opacity: 0.25)
+                    .ignoresSafeArea()
+                    .allowsHitTesting(false)
 
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(session.user.displayName)
-                                .font(.brilliant(.bold, size: 18))
-                                .foregroundColor(BrilliantColors.inkPrimary)
-                            Text(session.user.email)
-                                .font(.brilliant(.regular, size: 13))
-                                .foregroundColor(BrilliantColors.inkSecondary)
-                            Text("\(session.user.totalXP) Total XP · \(session.streakStats.currentStreakLength)d Streak")
-                                .font(.brilliant(.medium, size: 12))
-                                .foregroundColor(BrilliantColors.brandGreen)
-                        }
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 18) {
+                        catProfileCard
+                        subjectPerformanceCard
+                        cozySettingsCard
+                        resetProgressCard
+                        footerNote
                     }
-                    .padding(.vertical, 6)
+                    .padding(.horizontal, XSMaxMetrics.compactHorizontalPadding)
+                    .padding(.top, 12)
+                    .padding(.bottom, 32)
                 }
+            }
+            .navigationTitle("Hồ sơ mèo")
+            .alert("Đặt lại dữ liệu luyện tập?", isPresented: $showResetConfirm) {
+                Button("Đặt lại", role: .destructive) {
+                    SoundEngine.shared.play(.missedScore)
+                    HapticClient.shared.play(.lessonError)
+                    session.resetAllProgress()
+                }
+                Button("Huỷ", role: .cancel) {}
+            } message: {
+                Text("Điểm XP, chuỗi ngày, combo cao nhất và thống kê 4 môn Toán, Lý, Hoá, Sinh sẽ trở về ban đầu.")
+            }
+        }
+    }
 
-                // Subscription Section
-                Section("Subscription") {
-                    NavigationLink {
-                        PremiumAccountScreen()
-                    } label: {
-                        HStack(spacing: 12) {
-                            BrilliantAssetImage("settings_premium", fallbackSystemName: "crown.fill")
-                                .frame(width: 24, height: 24)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Brilliant Premium")
-                                    .font(.brilliant(.bold, size: 15))
-                                Text(session.user.isPremium ? "Active Membership" : "Free Plan · Upgrade anytime")
-                                    .font(.brilliant(.regular, size: 12))
-                                    .foregroundColor(BrilliantColors.inkSecondary)
+    private var catProfileCard: some View {
+        VStack(spacing: 16) {
+            HStack(spacing: 14) {
+                AnimatedCatMascotView(mood: .happy, size: 84, showSakuraFlower: true)
+
+                VStack(alignment: .leading, spacing: 6) {
+                    if isEditingName {
+                        VStack(alignment: .leading, spacing: 8) {
+                            TextField("Tên của bạn", text: $draftName)
+                                .font(.brilliant(.bold, size: 17))
+                                .foregroundColor(SakuraTheme.catCocoa)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 8)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                        .fill(SakuraTheme.creamBackground)
+                                )
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                        .strokeBorder(SakuraTheme.sakuraPink, lineWidth: 1.5)
+                                )
+
+                            HStack(spacing: 8) {
+                                Button("Lưu") {
+                                    saveLearnerName()
+                                }
+                                .font(.brilliant(.bold, size: 13))
+                                .foregroundColor(.white)
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 6)
+                                .background(Capsule().fill(SakuraTheme.sakuraDeep))
+                                .buttonStyle(WarmBouncyButtonStyle())
+
+                                Button("Huỷ") {
+                                    withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+                                        isEditingName = false
+                                    }
+                                }
+                                .font(.brilliant(.medium, size: 13))
+                                .foregroundColor(BrilliantColors.inkSecondary)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
                             }
                         }
+                    } else {
+                        HStack(spacing: 8) {
+                            Text(session.user.displayName)
+                                .font(.brilliant(.bold, size: 21))
+                                .foregroundColor(SakuraTheme.catCocoa)
+                                .lineLimit(1)
+
+                            Button {
+                                SoundEngine.shared.play(.lightweightChoice)
+                                HapticClient.shared.play(.systemImpactLight)
+                                draftName = session.user.displayName
+                                withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+                                    isEditingName = true
+                                }
+                            } label: {
+                                Image(systemName: "pencil.circle.fill")
+                                    .font(.system(size: 19))
+                                    .foregroundColor(SakuraTheme.sakuraDeep)
+                            }
+                            .buttonStyle(WarmBouncyButtonStyle())
+                        }
+
+                        Text("Bạn đồng hành cùng Mèo Sakura")
+                            .font(.brilliant(.regular, size: 13))
+                            .foregroundColor(BrilliantColors.inkSecondary)
                     }
                 }
 
-                // Account & Preferences
-                Section("Account & Audio") {
-                    NavigationLink {
-                        AccountSettingsScreen()
-                    } label: {
-                        Label {
-                            Text("Account settings")
-                        } icon: {
-                            BrilliantAssetImage("settings_person", fallbackSystemName: "person.circle")
-                                .frame(width: 22, height: 22)
-                        }
-                    }
-
-                    NavigationLink {
-                        NotificationsScreen()
-                    } label: {
-                        Label {
-                            Text("Notifications")
-                        } icon: {
-                            BrilliantAssetImage("settings_bell", fallbackSystemName: "bell")
-                                .frame(width: 22, height: 22)
-                        }
-                    }
-
-                    Toggle(isOn: Binding(
-                        get: { session.user.enableSoundEffects },
-                        set: { session.toggleSoundEffects($0) }
-                    )) {
-                        Label {
-                            Text("Sound effects")
-                        } icon: {
-                            BrilliantAssetImage("settings_speaker", fallbackSystemName: "speaker.wave.2")
-                                .frame(width: 22, height: 22)
-                        }
-                    }
-
-                    Toggle(isOn: Binding(
-                        get: { session.user.enableHaptics },
-                        set: { session.toggleHaptics($0) }
-                    )) {
-                        Label {
-                            Text("Haptic feedback")
-                        } icon: {
-                            BrilliantAssetImage("settings_haptics", fallbackSystemName: "iphone.radiowaves.left.and.right")
-                                .frame(width: 22, height: 22)
-                        }
-                    }
-                }
-
-                // Support & Legal
-                Section("Support & Legal") {
-                    Button {
-                        if let url = URL(string: "https://help.brilliant.org") {
-                            webDestination = WebSheetDestination(url: url, title: "Brilliant Help")
-                        }
-                    } label: {
-                        Label {
-                            Text("Help & FAQ")
-                                .foregroundColor(BrilliantColors.inkPrimary)
-                        } icon: {
-                            BrilliantAssetImage("settings_life", fallbackSystemName: "lifepreserver")
-                                .frame(width: 22, height: 22)
-                        }
-                    }
-
-                    NavigationLink {
-                        LegalScreen()
-                    } label: {
-                        Label {
-                            Text("Legal")
-                        } icon: {
-                            BrilliantAssetImage("settings_flag", fallbackSystemName: "doc.text")
-                                .frame(width: 22, height: 22)
-                        }
-                    }
-
-                    Button {
-                        showServerPicker = true
-                    } label: {
-                        Label {
-                            Text("Server Environment")
-                                .foregroundColor(BrilliantColors.inkPrimary)
-                        } icon: {
-                            BrilliantAssetImage("settings_hammer", fallbackSystemName: "hammer")
-                                .frame(width: 22, height: 22)
-                        }
-                    }
-                }
-
-                // Sign Out
-                Section {
-                    Button(role: .destructive) {
-                        session.logOut()
-                    } label: {
-                        HStack {
-                            Spacer()
-                            Text("Log out")
-                                .font(.brilliant(.bold, size: 16))
-                            Spacer()
-                        }
-                    }
-                }
+                Spacer(minLength: 0)
             }
-            .navigationTitle("Settings")
-            .sheet(item: $webDestination) { dest in
-                WebViewSheet(destination: dest)
-            }
-            .sheet(isPresented: $showServerPicker) {
-                ServerPickerView()
+
+            HStack(spacing: 10) {
+                profileStatPill(
+                    title: "Tổng XP",
+                    value: "\(session.user.totalXP)",
+                    icon: "sparkles",
+                    color: SakuraTheme.sakuraDeep
+                )
+                profileStatPill(
+                    title: "Chuỗi ngày",
+                    value: "\(session.streakStats.currentStreakLength) ngày",
+                    icon: "flame.fill",
+                    color: SakuraTheme.amberChemistry
+                )
+                profileStatPill(
+                    title: "Combo đỉnh",
+                    value: "x\(session.bestCombo)",
+                    icon: "bolt.fill",
+                    color: SakuraTheme.catCaramel
+                )
             }
         }
+        .padding(18)
+        .background(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(Color.white.opacity(0.96))
+                .shadow(color: SakuraTheme.catCocoa.opacity(0.06), radius: 10, y: 4)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.5)
+        )
     }
-}
 
-public struct PremiumAccountScreen: View {
-    @EnvironmentObject private var session: SessionStore
-
-    public var body: some View {
-        VStack(spacing: 20) {
-            Spacer()
-            BrilliantAssetImage("Paywall202412_Key", fallbackSystemName: "crown.fill")
-                .frame(height: 140)
-            Text(session.user.isPremium ? "Brilliant Premium Active" : "Free Learner Plan")
-                .font(.brilliant(.bold, size: 24))
-            Text(session.user.isPremium
-                 ? "You have unlimited access to all courses and offline packs."
-                 : "Upgrade to unlock every interactive course, practice drill, and offline download.")
-            .font(.brilliant(.regular, size: 15))
-            .foregroundColor(BrilliantColors.inkSecondary)
-            .multilineTextAlignment(.center)
-            .padding(.horizontal, 28)
-
-            if !session.user.isPremium {
-                Button("View Premium Plans") {
-                    session.shouldPresentPaywallSheet = true
-                }
-                .buttonStyle(OffsetButtonStyle())
-                .padding(.horizontal, XSMaxMetrics.standardHorizontalPadding)
+    private func profileStatPill(title: String, value: String, icon: String, color: Color) -> some View {
+        VStack(spacing: 4) {
+            HStack(spacing: 4) {
+                Image(systemName: icon)
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundColor(color)
+                Text(value)
+                    .font(.brilliant(.bold, size: 16))
+                    .foregroundColor(SakuraTheme.catCocoa)
             }
-            Spacer()
+            Text(title)
+                .font(.brilliant(.medium, size: 11))
+                .foregroundColor(BrilliantColors.inkSecondary)
         }
-        .navigationTitle("Subscription")
-        .navigationBarTitleDisplayMode(.inline)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 10)
+        .background(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(SakuraTheme.sakuraBlush.opacity(0.55))
+        )
     }
-}
 
-public struct AccountSettingsScreen: View {
-    @EnvironmentObject private var session: SessionStore
-    @State private var firstName: String = ""
-    @State private var lastName: String = ""
-    @State private var showExportAlert = false
-    @State private var showDeactivateConfirm = false
-
-    public var body: some View {
-        Form {
-            Section("Name") {
-                TextField("First name", text: $firstName)
-                TextField("Last name", text: $lastName)
-                Button("Save Name") {
-                    session.user.firstName = firstName
-                    session.user.lastName = lastName
-                    session.persist()
-                    session.showToast("Updated profile name")
-                }
+    private var subjectPerformanceCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text("Thành tích 4 môn tự nhiên")
+                    .font(.brilliant(.bold, size: 17))
+                    .foregroundColor(SakuraTheme.catCocoa)
+                Spacer()
+                Image(systemName: "pawprint.fill")
+                    .font(.system(size: 14))
+                    .foregroundColor(SakuraTheme.sakuraPink)
             }
 
-            Section("Email") {
-                HStack {
-                    Text("Primary Email")
-                    Spacer()
-                    Text(session.user.email)
+            VStack(spacing: 12) {
+                ForEach(NaturalScienceSubject.allCases) { subject in
+                    subjectStatRow(for: subject)
+                }
+            }
+        }
+        .padding(18)
+        .background(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(Color.white.opacity(0.96))
+                .shadow(color: SakuraTheme.catCocoa.opacity(0.06), radius: 10, y: 4)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.5)
+        )
+    }
+
+    private func subjectStatRow(for subject: NaturalScienceSubject) -> some View {
+        let stats = statsForSubject(subject)
+        let color = accentColor(for: subject)
+        let accuracyRatio = stats.totalAnswered > 0 ? Double(stats.accuracyPercent) / 100.0 : 0.0
+
+        return VStack(spacing: 7) {
+            HStack(spacing: 10) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(color.opacity(0.14))
+                        .frame(width: 34, height: 34)
+                    Image(systemName: subject.systemIcon)
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundColor(color)
+                }
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(subject.title)
+                        .font(.brilliant(.bold, size: 15))
+                        .foregroundColor(SakuraTheme.catCocoa)
+                    Text(stats.totalAnswered > 0
+                         ? "Đúng \(stats.correctCount)/\(stats.totalAnswered) câu"
+                         : "Chưa có câu luyện nào")
+                        .font(.brilliant(.regular, size: 12))
                         .foregroundColor(BrilliantColors.inkSecondary)
                 }
+
+                Spacer()
+
+                Text(stats.totalAnswered > 0 ? "\(stats.accuracyPercent)%" : "--")
+                    .font(.brilliant(.bold, size: 15))
+                    .foregroundColor(stats.totalAnswered > 0 ? color : BrilliantColors.inkSecondary)
             }
 
-            Section("Account Data") {
-                Button("Export my learning data") {
-                    showExportAlert = true
-                }
-                Button("Deactivate account", role: .destructive) {
-                    showDeactivateConfirm = true
-                }
-            }
+            CatPawProgressBar(progress: accuracyRatio, accentColor: color)
         }
-        .navigationTitle("Account Settings")
-        .onAppear {
-            firstName = session.user.firstName
-            lastName = session.user.lastName
-        }
-        .alert("Export Requested", isPresented: $showExportAlert) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text("When connected to your Brilliant account, an archive link will be sent to \(session.user.email).")
-        }
-        .alert("Deactivate account?", isPresented: $showDeactivateConfirm) {
-            Button("Log out instead", role: .destructive) { session.logOut() }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("Permanent account deletion is confirmed on brilliant.org/account/settings/deactivate.")
-        }
+        .padding(12)
+        .background(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(SakuraTheme.creamBackground.opacity(0.85))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .strokeBorder(SakuraTheme.warmBorder.opacity(0.7), lineWidth: 1)
+        )
     }
-}
 
-public struct NotificationsScreen: View {
-    @EnvironmentObject private var session: SessionStore
+    private var cozySettingsCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Cài đặt nhẹ nhàng")
+                .font(.brilliant(.bold, size: 17))
+                .foregroundColor(SakuraTheme.catCocoa)
 
-    public var body: some View {
-        Form {
-            Section("Streaks") {
-                Toggle("Daily streak reminders", isOn: $session.notificationPreferences.streakReminderEnabled)
-                Toggle("Streak alerts (warnings before expiration)", isOn: $session.notificationPreferences.streakAlertEnabled)
-            }
-            Section("Leagues") {
-                Toggle("League updates", isOn: $session.notificationPreferences.leaguesUpdatesEnabled)
-                Toggle("League alerts (closing / demotion risk)", isOn: $session.notificationPreferences.leaguesAlertsEnabled)
-            }
-            Section("Courses & Digest") {
-                Toggle("Weekly learning updates", isOn: $session.notificationPreferences.weeklyUpdatesEnabled)
-            }
-        }
-        .navigationTitle("Notifications")
-        .onChange(of: session.notificationPreferences) { _ in
-            session.persist()
-        }
-    }
-}
-
-public struct LegalScreen: View {
-    @State private var webDestination: WebSheetDestination?
-
-    public var body: some View {
-        List {
-            Button("Terms of Use") {
-                if let url = URL(string: "https://brilliant.org/terms-of-use/") {
-                    webDestination = WebSheetDestination(url: url, title: "Terms of Use")
+            Toggle(isOn: Binding(
+                get: { session.user.enableSoundEffects },
+                set: { session.toggleSoundEffects($0) }
+            )) {
+                HStack(spacing: 12) {
+                    Image(systemName: "speaker.wave.2.fill")
+                        .font(.system(size: 16))
+                        .foregroundColor(SakuraTheme.sakuraDeep)
+                        .frame(width: 32, height: 32)
+                        .background(Circle().fill(SakuraTheme.sakuraBlush))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Âm thanh")
+                            .font(.brilliant(.bold, size: 15))
+                            .foregroundColor(SakuraTheme.catCocoa)
+                        Text("Hiệu ứng âm thanh vui tai khi trả lời")
+                            .font(.brilliant(.regular, size: 12))
+                            .foregroundColor(BrilliantColors.inkSecondary)
+                    }
                 }
             }
-            Button("Privacy Policy") {
-                if let url = URL(string: "https://brilliant.org/privacy_policy/") {
-                    webDestination = WebSheetDestination(url: url, title: "Privacy Policy")
+            .tint(SakuraTheme.sakuraDeep)
+
+            Divider()
+                .overlay(SakuraTheme.warmBorder)
+
+            Toggle(isOn: Binding(
+                get: { session.user.enableHaptics },
+                set: { session.toggleHaptics($0) }
+            )) {
+                HStack(spacing: 12) {
+                    Image(systemName: "iphone.radiowaves.left.and.right")
+                        .font(.system(size: 16))
+                        .foregroundColor(SakuraTheme.catCaramel)
+                        .frame(width: 32, height: 32)
+                        .background(Circle().fill(SakuraTheme.catCaramel.opacity(0.15)))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Rung phản hồi")
+                            .font(.brilliant(.bold, size: 15))
+                            .foregroundColor(SakuraTheme.catCocoa)
+                        Text("Cảm giác chạm nhẹ khi chọn đáp án")
+                            .font(.brilliant(.regular, size: 12))
+                            .foregroundColor(BrilliantColors.inkSecondary)
+                    }
                 }
             }
-            Section("App Version") {
-                let shortVer = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "8.32.2"
-                let buildVer = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "3753"
-                Text("Brilliant \(shortVer) (Build \(buildVer)) · iOS 16.1.1 Rebuild")
-                    .font(.brilliant(.regular, size: 13))
-                    .foregroundColor(BrilliantColors.inkSecondary)
+            .tint(SakuraTheme.sakuraDeep)
+        }
+        .padding(18)
+        .background(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(Color.white.opacity(0.96))
+                .shadow(color: SakuraTheme.catCocoa.opacity(0.06), radius: 10, y: 4)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.5)
+        )
+    }
+
+    private var resetProgressCard: some View {
+        Button {
+            SoundEngine.shared.play(.lightweightChoice)
+            HapticClient.shared.play(.systemImpactLight)
+            showResetConfirm = true
+        } label: {
+            HStack(spacing: 10) {
+                Image(systemName: "arrow.counterclockwise.circle.fill")
+                    .font(.system(size: 19))
+                Text("Đặt lại dữ liệu luyện tập")
+                    .font(.brilliant(.bold, size: 15))
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 12, weight: .bold))
+                    .opacity(0.6)
             }
+            .foregroundColor(BrilliantColors.brandRed)
+            .padding(16)
+            .background(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(Color.white.opacity(0.96))
+                    .shadow(color: SakuraTheme.catCocoa.opacity(0.04), radius: 6, y: 2)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .strokeBorder(BrilliantColors.brandRed.opacity(0.28), lineWidth: 1.5)
+            )
         }
-        .navigationTitle("Legal")
-        .sheet(item: $webDestination) { dest in
-            WebViewSheet(destination: dest)
+        .buttonStyle(WarmBouncyButtonStyle())
+    }
+
+    private var footerNote: some View {
+        Text("Sakura Neko Brain · Luyện Toán, Lý, Hoá, Sinh nhẹ nhàng mỗi ngày")
+            .font(.brilliant(.regular, size: 12))
+            .foregroundColor(BrilliantColors.inkSecondary)
+            .multilineTextAlignment(.center)
+            .padding(.top, 4)
+    }
+
+    private func statsForSubject(_ subject: NaturalScienceSubject) -> SubjectPracticeStats {
+        if let stats = session.subjectStats[subject.rawValue] {
+            return stats
+        }
+        if let stats = session.subjectStats[subject.id] {
+            return stats
+        }
+        return SubjectPracticeStats(correctCount: 0, totalAnswered: 0)
+    }
+
+    private func accentColor(for subject: NaturalScienceSubject) -> Color {
+        switch subject {
+        case .math: return SakuraTheme.roseMath
+        case .physics: return SakuraTheme.skyPhysics
+        case .chemistry: return SakuraTheme.amberChemistry
+        case .biology: return SakuraTheme.matchaSage
         }
     }
-}
 
-public struct ForceUpgradeView: View {
-    public var body: some View {
-        VStack(spacing: 20) {
-            BrilliantAssetImage("ForceUpgradeViewImage", fallbackSystemName: "arrow.down.app.fill")
-                .frame(height: 170)
-            Text(NSLocalizedString("alertUpdateAppTitle", comment: "Time to Update"))
-                .font(.brilliant(.bold, size: 24))
-            Text(NSLocalizedString("alertUpdateAppMsg", comment: "Too old"))
-                .font(.brilliant(.regular, size: 15))
-                .foregroundColor(BrilliantColors.inkSecondary)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, 28)
-        }
-    }
-}
-
-public struct MaintenanceView: View {
-    public var body: some View {
-        VStack(spacing: 20) {
-            BrilliantAssetImage("MaintenanceImage", fallbackSystemName: "wrench.and.screwdriver.fill")
-                .frame(height: 180)
-            Text("We’ll be right back")
-                .font(.brilliant(.bold, size: 24))
-            Text("Brilliant is undergoing brief maintenance. Try again in a few moments.")
-                .font(.brilliant(.regular, size: 15))
-                .foregroundColor(BrilliantColors.inkSecondary)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, 28)
+    private func saveLearnerName() {
+        let trimmed = draftName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        SoundEngine.shared.play(.gainScoreSmall)
+        HapticClient.shared.play(.genericButtonTapped)
+        session.updateLearnerName(trimmed)
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+            isEditingName = false
         }
     }
 }

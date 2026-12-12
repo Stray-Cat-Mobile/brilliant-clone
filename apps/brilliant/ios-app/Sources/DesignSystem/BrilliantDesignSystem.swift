@@ -85,7 +85,7 @@ public enum BrilliantColorScheme: String, Codable, CaseIterable, Sendable {
     }
 }
 
-// MARK: - Adaptive Light / Dark Design System Palette
+// MARK: - Adaptive Light / Dark Design System Palette (Cat & Sakura Warm Theme)
 // Evidence: Brilliant-8.32.1 __cstring palette + PaywallViewControllerMatureNew.nib + Assets.xcassets
 public enum BrilliantColors {
     public static let brandGreen = BrilliantColorScheme.green.color       // #29CC57
@@ -98,69 +98,98 @@ public enum BrilliantColors {
     public static let brandPear = BrilliantColorScheme.pear.color         // #D8E82E
     public static let brandPink = BrilliantColorScheme.pink.color         // #FF66FF
     public static let brandGray = BrilliantColorScheme.gray.color         // #999999
+    public static let sakuraAccent = Color(hex: "#F07CA4")
 
     public static let rainbowGradient = LinearGradient(
         colors: [
-            Color(hex: "#29CC57"),
-            Color(hex: "#456DFF"),
-            Color(hex: "#9D62FF"),
-            Color(hex: "#FF8D23")
+            Color(hex: "#F48FB1"),
+            Color(hex: "#E59A64"),
+            Color(hex: "#5EB582"),
+            Color(hex: "#5B9BD5")
         ],
         startPoint: .topLeading,
         endPoint: .bottomTrailing
     )
 
     public static let backgroundPrimary = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(hex: "#121316") : UIColor(hex: "#FFFFFF")
+        traits.userInterfaceStyle == .dark ? UIColor(hex: "#22191D") : UIColor(hex: "#FFF9F5")
     })
 
     public static let backgroundSecondary = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(hex: "#1B1D22") : UIColor(hex: "#F7F7F7")
+        traits.userInterfaceStyle == .dark ? UIColor(hex: "#2E2226") : UIColor(hex: "#FFF1EB")
     })
 
     public static let cardSurface = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(hex: "#22252C") : UIColor(hex: "#FFFFFF")
+        traits.userInterfaceStyle == .dark ? UIColor(hex: "#2E2226") : UIColor(hex: "#FFFDFB")
     })
 
     public static let elevatedSurface = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(hex: "#2C303A") : UIColor(hex: "#F2F4F7")
+        traits.userInterfaceStyle == .dark ? UIColor(hex: "#3B2C31") : UIColor(hex: "#FFF1EB")
     })
 
     public static let inkPrimary = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(hex: "#F5F6F8") : UIColor(hex: "#111111")
+        traits.userInterfaceStyle == .dark ? UIColor(hex: "#FFF5F7") : UIColor(hex: "#3B262B")
     })
 
     public static let inkSecondary = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(hex: "#A8B0BC") : UIColor(hex: "#666666")
+        traits.userInterfaceStyle == .dark ? UIColor(hex: "#CBB0B7") : UIColor(hex: "#8A6D74")
     })
 
     public static let borderSubtle = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(hex: "#353944") : UIColor(hex: "#E5E5E5")
+        traits.userInterfaceStyle == .dark ? UIColor(hex: "#4C373F") : UIColor(hex: "#F3D8E0")
     })
 
     public static let buttonDarkFill = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(hex: "#FFFFFF") : UIColor(hex: "#111111")
+        traits.userInterfaceStyle == .dark ? UIColor(hex: "#FFF5F7") : UIColor(hex: "#3B262B")
     })
 
     public static let buttonDarkText = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(hex: "#111111") : UIColor(hex: "#FFFFFF")
+        traits.userInterfaceStyle == .dark ? UIColor(hex: "#3B262B") : UIColor(hex: "#FFFDFB")
     })
 
     public static let buttonDarkLip = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(hex: "#C8CCD2") : UIColor(hex: "#000000")
+        traits.userInterfaceStyle == .dark ? UIColor(hex: "#E5C9D0") : UIColor(hex: "#241619")
     })
 
     public static let tabBarBackgroundUI = UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(hex: "#16181D") : UIColor(hex: "#FFFFFF")
+        traits.userInterfaceStyle == .dark ? UIColor(hex: "#22191D") : UIColor(hex: "#FFF8F5")
     }
 
     public static let tabBarTintUI = UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(hex: "#FFFFFF") : UIColor(hex: "#111111")
+        traits.userInterfaceStyle == .dark ? UIColor(hex: "#F07CA4") : UIColor(hex: "#D95F8C")
     }
 
     public static let tabBarUnselectedUI = UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(hex: "#7D8590") : UIColor(hex: "#999999")
+        traits.userInterfaceStyle == .dark ? UIColor(hex: "#9B7E86") : UIColor(hex: "#A68B92")
     }
+}
+
+// MARK: - Cat & Sakura Theme Palette
+// Evidence: Adapted from BrilliantColors design tokens for Vietnamese Natural Sciences Cat & Sakura theme
+public enum SakuraTheme {
+    public static let sakuraPink = Color(hex: "#F48FB1")
+    public static let sakuraDeep = Color(hex: "#D85C8A")
+    public static let sakuraBlush = Color(hex: "#FFE4EE")
+    public static let creamBackground = Color(hex: "#FFF9F5")
+    public static let catCaramel = Color(hex: "#E59A64")
+    public static let catCocoa = Color(hex: "#4A3238")
+    public static let matchaSage = Color(hex: "#5EB582")
+    public static let skyPhysics = Color(hex: "#5B9BD5")
+    public static let amberChemistry = Color(hex: "#F09B45")
+    public static let roseMath = Color(hex: "#E66C95")
+    public static let warmBorder = Color(hex: "#F2D5DF")
+
+    public static let sakuraHeroGradient = LinearGradient(
+        colors: [Color(hex: "#F48FB1"), Color(hex: "#D85C8A")],
+        startPoint: .topLeading,
+        endPoint: .bottomTrailing
+    )
+
+    public static let softCardGradient = LinearGradient(
+        colors: [Color(hex: "#FFFDFB"), Color(hex: "#FFF1EB")],
+        startPoint: .topLeading,
+        endPoint: .bottomTrailing
+    )
 }
 
 // MARK: - Hex Color Initializers
@@ -301,6 +330,8 @@ public struct OffsetButtonStyle: ButtonStyle {
         .animation(.easeOut(duration: 0.1), value: configuration.isPressed)
     }
 }
+
+public typealias Primary3DButtonStyle = OffsetButtonStyle
 
 public struct PillButtonStyle: ButtonStyle {
     public var isSelected: Bool
@@ -551,7 +582,12 @@ public struct WrappingHStack: Layout {
 
 public struct StatusToastBanner: View {
     public let message: String
-    public var isError: Bool = false
+    public var isError: Bool
+
+    public init(message: String, isError: Bool = false) {
+        self.message = message
+        self.isError = isError
+    }
 
     public var body: some View {
         HStack(spacing: 10) {
