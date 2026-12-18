@@ -8,11 +8,5 @@
 	<string></string>
 	<key>mongodb_sync_api_key</key>
 	<string></string>
-	<key>gemini_api_key</key>
-	<string></string>
-	<key>gemini_model</key>
-	<string>gemini-2.5-flash</string>
-	<key>gemini_base_url</key>
-	<string>https://generativelanguage.googleapis.com</string>
 </dict>
 </plist>

@@ -1,164 +1,5 @@
 import SwiftUI
 import UIKit
-import WebKit
-
-// MARK: - Leak Avoider for WKUserContentController
-// Port of WebViewScriptMessageHandlerLeakAvoider (0x1000b67c8)
-public final class WebViewScriptMessageHandlerLeakAvoider: NSObject, WKScriptMessageHandler {
-    private weak var delegate: WKScriptMessageHandler?
-
-    public init(delegate: WKScriptMessageHandler) {
-        self.delegate = delegate
-    }
-
-    public func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        delegate?.userContentController(userContentController, didReceive: message)
-    }
-}
-
-// MARK: - Legacy WebView Support (Preserved for Compile Compatibility)
-// Port of LessonContainerViewController (0x100217618) & WebViewController (0x1000b1b0c)
-public final class BrilliantWebViewController: UIViewController, WKNavigationDelegate, WKScriptMessageHandler {
-    private let targetURL: URL
-    private let onLessonEvent: ((String, [String: Any]) -> Void)?
-    private var webView: WKWebView!
-    private var progressIndicator = UIActivityIndicatorView(style: .medium)
-
-    public init(url: URL, onLessonEvent: ((String, [String: Any]) -> Void)? = nil) {
-        self.targetURL = url
-        self.onLessonEvent = onLessonEvent
-        super.init(nibName: nil, bundle: nil)
-    }
-
-    public required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
-
-    public override func viewDidLoad() {
-        super.viewDidLoad()
-        view.backgroundColor = .systemBackground
-
-        let contentController = WKUserContentController()
-        let leakAvoider = WebViewScriptMessageHandlerLeakAvoider(delegate: self)
-        contentController.add(leakAvoider, name: "analyticsEvents")
-
-        let config = WKWebViewConfiguration()
-        config.userContentController = contentController
-        config.allowsInlineMediaPlayback = true
-
-        webView = WKWebView(frame: .zero, configuration: config)
-        webView.navigationDelegate = self
-        webView.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(webView)
-
-        progressIndicator.translatesAutoresizingMaskIntoConstraints = false
-        progressIndicator.hidesWhenStopped = true
-        view.addSubview(progressIndicator)
-
-        NSLayoutConstraint.activate([
-            webView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-            webView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            webView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            webView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            progressIndicator.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            progressIndicator.centerYAnchor.constraint(equalTo: view.centerYAnchor)
-        ])
-
-        Task { @MainActor [weak self] in
-            guard let self else { return }
-            await CookieClient.shared.syncDeviceCookie(to: self.webView, baseURL: ServerManager.shared.baseURL)
-            var request = URLRequest(url: self.targetURL)
-            BrilliantHttpHeaders.apply(to: &request)
-            self.progressIndicator.startAnimating()
-            self.webView.load(request)
-        }
-    }
-
-    public func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard message.name == "analyticsEvents" else { return }
-        if let dict = message.body as? [String: Any] {
-            let msgType = (dict["message"] as? String) ?? (dict["type"] as? String) ?? ""
-            let payload = (dict["data"] as? [String: Any]) ?? dict
-            onLessonEvent?(msgType, payload)
-        }
-    }
-
-    public func webView(
-        _ webView: WKWebView,
-        decidePolicyFor navigationAction: WKNavigationAction,
-        decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
-    ) {
-        guard let url = navigationAction.request.url else {
-            decisionHandler(.allow)
-            return
-        }
-        if url.absoluteString.hasPrefix("loadcompletenew://") {
-            onLessonEvent?("lessonComplete", [:])
-            decisionHandler(.cancel)
-            return
-        }
-        decisionHandler(.allow)
-    }
-
-    public func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        progressIndicator.stopAnimating()
-    }
-
-    public func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
-        progressIndicator.stopAnimating()
-    }
-}
-
-public struct WebViewRepresentable: UIViewControllerRepresentable {
-    public let url: URL
-    public var onLessonEvent: ((String, [String: Any]) -> Void)? = nil
-
-    public func makeUIViewController(context: Context) -> BrilliantWebViewController {
-        BrilliantWebViewController(url: url, onLessonEvent: onLessonEvent)
-    }
-
-    public func updateUIViewController(_ uiViewController: BrilliantWebViewController, context: Context) {}
-}
-
-public struct WebSheetDestination: Identifiable, Equatable, Sendable {
-    public let url: URL
-    public let title: String
-    public var id: String { url.absoluteString }
-
-    public init(url: URL, title: String = "Sakura Neko Brain") {
-        self.url = url
-        self.title = title
-    }
-}
-
-public struct WebViewSheet: View {
-    @Environment(\.dismiss) private var dismiss
-    public let url: URL
-    public let title: String
-
-    public init(url: URL, title: String) {
-        self.url = url
-        self.title = title
-    }
-
-    public init(destination: WebSheetDestination) {
-        self.url = destination.url
-        self.title = destination.title
-    }
-
-    public var body: some View {
-        NavigationStack {
-            WebViewRepresentable(url: url)
-                .navigationTitle(title)
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button("Đóng") { dismiss() }
-                    }
-                }
-        }
-    }
-}
 
 // MARK: - Interactive Native Vietnamese Brain-Training Lesson Player
 // Port of LessonContainerViewController.swift (0x100217618) & LessonLoadingView.swift
@@ -188,6 +29,9 @@ public struct LessonContainerSheet: View {
     @State private var aiExplanation: String?
     @State private var isLoadingAI: Bool = false
     @State private var aiError: String?
+    @State private var aiTask: Task<Void, Never>?
+    @State private var activeAIRequestStepId: String?
+    @State private var burstGeneration: Int = 0
 
     public init(course: CourseSummary, chapterSlug: String, node: ICPLessonNode) {
         self.course = course
@@ -829,11 +673,14 @@ public struct LessonContainerSheet: View {
             floatingXPOffset = 4
             floatingXPOpacity = 1.0
             showFloatingXP = true
+            burstGeneration += 1
+            let activeBurstGen = burstGeneration
             withAnimation(.easeOut(duration: 0.85)) {
                 floatingXPOffset = -26
                 floatingXPOpacity = 0.0
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                guard burstGeneration == activeBurstGen else { return }
                 showFloatingXP = false
                 showBurst = false
             }
@@ -848,6 +695,10 @@ public struct LessonContainerSheet: View {
     }
 
     private func advanceToNextStep() {
+        aiTask?.cancel()
+        aiTask = nil
+        activeAIRequestStepId = nil
+        burstGeneration += 1
         SoundEngine.shared.play(.continueStep)
         HapticClient.shared.play(.genericButtonTapped)
         withAnimation(.easeInOut(duration: 0.22)) {
@@ -865,6 +716,9 @@ public struct LessonContainerSheet: View {
     }
 
     private func finishLesson() {
+        aiTask?.cancel()
+        aiTask = nil
+        activeAIRequestStepId = nil
         SoundEngine.shared.play(.lessonPassedModern)
         HapticClient.shared.play(.gameICPUnitComplete1)
         session.updateBestCombo(maxCombo)
@@ -878,7 +732,8 @@ public struct LessonContainerSheet: View {
             lessonTitle: node.title,
             earnedXP: earnedXP,
             accuracyPercent: accuracy,
-            durationSeconds: elapsed
+            durationSeconds: elapsed,
+            problemsCount: steps.count
         )
         withAnimation(.spring(response: 0.45, dampingFraction: 0.8)) {
             completedResult = result
@@ -886,6 +741,10 @@ public struct LessonContainerSheet: View {
     }
 
     private func resetLesson() {
+        aiTask?.cancel()
+        aiTask = nil
+        activeAIRequestStepId = nil
+        burstGeneration += 1
         SoundEngine.shared.play(.startLesson)
         HapticClient.shared.play(.genericButtonTapped)
         completedResult = nil
@@ -908,13 +767,16 @@ public struct LessonContainerSheet: View {
 
     private func requestAIExplanation(for step: InteractiveLessonStep) {
         guard !isLoadingAI else { return }
+        aiTask?.cancel()
+        let requestStepId = step.id
+        activeAIRequestStepId = requestStepId
         isLoadingAI = true
         aiError = nil
         let selectedText = step.options.first(where: { $0.id == selectedOptionId })?.text
         let correctText = step.options.first(where: { $0.isCorrect })?.text
         let currentSubject = subject
         let mongoCfg = session.mongoSyncConfig
-        Task {
+        aiTask = Task {
             do {
                 let answer = try await GeminiCoachService.shared.explainStep(
                     subject: currentSubject,
@@ -923,12 +785,20 @@ public struct LessonContainerSheet: View {
                     correctOptionText: correctText,
                     mongoConfig: mongoCfg
                 )
+                guard !Task.isCancelled, activeAIRequestStepId == requestStepId, currentStep?.id == requestStepId else {
+                    return
+                }
                 isLoadingAI = false
+                aiTask = nil
                 withAnimation(.easeInOut(duration: 0.2)) {
                     aiExplanation = answer
                 }
             } catch {
+                guard !Task.isCancelled, activeAIRequestStepId == requestStepId, currentStep?.id == requestStepId else {
+                    return
+                }
                 isLoadingAI = false
+                aiTask = nil
                 aiError = "Meo~ Chưa kết nối được Gemini AI lúc này, bạn xem giải thích phía trên nhé!"
             }
         }
@@ -1102,73 +972,4 @@ public struct LessonEndStateView: View {
                 .strokeBorder(SakuraTheme.warmBorder, lineWidth: 1.5)
         )
     }
-}
-
-// MARK: - Streak Share Screen (Preserved for Compile Compatibility)
-// Port of ShareScreen.swift & ShareViewModel (0x1001e1400, ShareBG1Digit, ShareDigit0..9)
-public struct ShareScreen: View {
-    @Environment(\.dismiss) private var dismiss
-    public let streakCount: Int
-    @State private var showActivityController = false
-
-    public init(streakCount: Int) {
-        self.streakCount = streakCount
-    }
-
-    private var shareMessage: String {
-        "Mình đang giữ chuỗi \(streakCount) ngày luyện trí não Khoa học Tự nhiên cùng Mèo Sakura!"
-    }
-
-    public var body: some View {
-        NavigationStack {
-            VStack(spacing: 22) {
-                AnimatedCatMascotView(mood: .cheering, size: 110, showSakuraFlower: true)
-                    .padding(.top, 16)
-
-                Text("\(streakCount) ngày liên tiếp")
-                    .font(.brilliant(.bold, size: 28))
-                    .foregroundColor(SakuraTheme.catCocoa)
-
-                Text(shareMessage)
-                    .font(.brilliant(.regular, size: 15))
-                    .foregroundColor(BrilliantColors.inkSecondary)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 24)
-
-                Button {
-                    showActivityController = true
-                } label: {
-                    Label("Chia sẻ thành tích", systemImage: "square.and.arrow.up")
-                }
-                .buttonStyle(OffsetButtonStyle(
-                    backgroundColor: SakuraTheme.sakuraDeep,
-                    lipColor: Color(hex: "#A83B66")
-                ))
-                .padding(.horizontal, XSMaxMetrics.standardHorizontalPadding)
-
-                Spacer()
-            }
-            .background(SakuraTheme.creamBackground.ignoresSafeArea())
-            .navigationTitle("Chia sẻ chuỗi ngày")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Xong") { dismiss() }
-                }
-            }
-            .sheet(isPresented: $showActivityController) {
-                ActivityShareController(items: [shareMessage])
-            }
-        }
-    }
-}
-
-private struct ActivityShareController: UIViewControllerRepresentable {
-    let items: [Any]
-
-    func makeUIViewController(context: Context) -> UIActivityViewController {
-        UIActivityViewController(activityItems: items, applicationActivities: nil)
-    }
-
-    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }

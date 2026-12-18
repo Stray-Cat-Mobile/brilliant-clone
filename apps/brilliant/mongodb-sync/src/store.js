@@ -124,6 +124,7 @@ export class MongoSyncStore {
   }
 
   async upsertUserSync(syncUserId, payload) {
+    let saved = null;
     for (let attempt = 0; attempt < 3; attempt++) {
       const existing = await this.getUserSync(syncUserId);
       const merged = mergeUserSyncRecord(existing, { ...payload, syncUserId });
@@ -137,14 +138,8 @@ export class MongoSyncStore {
           { upsert: !existing }
         );
         if (res.matchedCount > 0 || res.upsertedCount > 0) {
-          await this.db.collection("sync_logs").insertOne({
-            action: "user_sync",
-            syncUserId,
-            deviceId: merged.deviceId || "",
-            revision: merged.revision,
-            createdAt: new Date(),
-          });
-          return merged;
+          saved = merged;
+          break;
         }
       } catch (err) {
         if (err?.code !== 11000) {
@@ -152,7 +147,21 @@ export class MongoSyncStore {
         }
       }
     }
-    throw Object.assign(new Error("Concurrent sync conflict, please retry"), { statusCode: 409 });
+    if (!saved) {
+      throw Object.assign(new Error("Concurrent sync conflict, please retry"), { statusCode: 409 });
+    }
+    try {
+      await this.db.collection("sync_logs").insertOne({
+        action: "user_sync",
+        syncUserId,
+        deviceId: saved.deviceId || "",
+        revision: saved.revision,
+        createdAt: new Date(),
+      });
+    } catch (err) {
+      console.error("[mongodb-sync] Failed to record user_sync log:", err?.message || err);
+    }
+    return saved;
   }
 
   async deleteUserSync(syncUserId) {

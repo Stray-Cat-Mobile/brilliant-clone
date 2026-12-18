@@ -125,7 +125,7 @@ final class BrilliantTests: XCTestCase {
 
     func testCustomFontAndSoundEventInventoriesMatchBinary() {
         XCTAssertEqual(BrilliantFontWeight.allCases.count, 8)
-        XCTAssertEqual(Sounds.Event.allCases.count, 39)
+        XCTAssertEqual(Sounds.Event.allCases.count, 27)
         XCTAssertEqual(NuxPage.allCases.count, 18)
         XCTAssertEqual(EndstateScreen.allCases.count, 12)
         XCTAssertEqual(OfflineFixtures.paywallCategories.count, 6)
@@ -302,6 +302,13 @@ final class BrilliantTests: XCTestCase {
         XCTAssertTrue(client.enableSoundEffects)
         XCTAssertTrue(client.enableHaptics)
         XCTAssertFalse(client.deviceId.isEmpty)
+
+        let plistURL = Bundle.main.url(forResource: "Brilliant-URL", withExtension: "plist")
+        XCTAssertNotNil(plistURL)
+        if let plistURL, let dict = NSDictionary(contentsOf: plistURL) as? [String: Any] {
+            XCTAssertNil(dict["gemini_api_key"])
+        }
+        XCTAssertNotNil(Sounds.Event.startLesson.resourceURL(in: .main))
         ud.removePersistentDomain(forName: suiteName)
     }
 
@@ -477,41 +484,42 @@ final class BrilliantTests: XCTestCase {
         config.protocolClasses = [MockMongoURLProtocol.self]
         let mockSession = URLSession(configuration: config)
 
-        let geminiCfg = GeminiConfig(
-            apiKey: "mock-ci-gemini-key",
-            model: "gemini-2.5-flash",
-            baseURLString: "https://gemini.mock.local"
+        let coach = GeminiCoachService(session: mockSession)
+        let mongoCfg = MongoSyncConfig(
+            serverURLString: "https://sync.mock.local",
+            apiKey: "sync-secret",
+            syncUserId: "meo-ai-1"
         )
-        let coach = GeminiCoachService(session: mockSession, configOverride: geminiCfg)
 
         let sampleSteps = OfflineFixtures.makeSeededCourses()[0].chapters[0].nodes[0].interactiveSteps
         let sampleStep = sampleSteps[0]
 
         MockMongoURLProtocol.setHandler { request in
-            let urlStr = request.url?.absoluteString ?? ""
-            XCTAssertTrue(urlStr.contains("gemini-2.5-flash:generateContent"))
-            XCTAssertTrue(urlStr.contains("key=mock-ci-gemini-key"))
-
-            let bodyData = MockMongoURLProtocol.readBody(from: request)
-            let bodyObj = (try? JSONSerialization.jsonObject(with: bodyData) as? [String: Any]) ?? [:]
-            let genCfg = bodyObj["generationConfig"] as? [String: Any]
-            let isJSON = (genCfg?["responseMimeType"] as? String) == "application/json"
-
-            let responseText: String
-            if isJSON {
-                responseText = """
-                [{"id":"ai-1","title":"Tính nhẩm Sakura","prompt":"25 x 4 bằng bao nhiêu?","visualDiagramText":null,"hint":"25 x 2 = 50","explanation":"25 x 4 = 100.","options":[{"id":"a","text":"80","isCorrect":false},{"id":"b","text":"100","isCorrect":true},{"id":"c","text":"120","isCorrect":false},{"id":"d","text":"90","isCorrect":false}]}]
-                """
-            } else {
-                responseText = "Meo~ Bạn tách từng bước phép tính rồi kiểm tra lại nhé, bạn làm tốt lắm!"
+            let path = request.url?.path ?? ""
+            XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer sync-secret")
+            if path == "/api/v1/ai/explain" {
+                let json = ["ok": true, "answer": "Meo~ Bạn tách từng bước phép tính rồi kiểm tra lại nhé, bạn làm tốt lắm!"] as [String: Any]
+                return (200, try JSONSerialization.data(withJSONObject: json))
             }
-
-            let json = [
-                "candidates": [
-                    ["content": ["parts": [["text": responseText]]]]
+            if path == "/api/v1/ai/generate-quiz" {
+                let step: [String: Any] = [
+                    "id": "ai-1",
+                    "title": "[Toán] Tính nhẩm Sakura",
+                    "prompt": "25 x 4 bằng bao nhiêu?",
+                    "visualDiagramText": NSNull(),
+                    "hint": "25 x 2 = 50",
+                    "explanation": "25 x 4 = 100.",
+                    "options": [
+                        ["id": "a", "text": "80", "isCorrect": false],
+                        ["id": "b", "text": "100", "isCorrect": true],
+                        ["id": "c", "text": "120", "isCorrect": false],
+                        ["id": "d", "text": "90", "isCorrect": false]
+                    ]
                 ]
-            ]
-            return (200, try JSONSerialization.data(withJSONObject: json))
+                let json: [String: Any] = ["ok": true, "steps": [step]]
+                return (200, try JSONSerialization.data(withJSONObject: json))
+            }
+            return (404, Data())
         }
 
         let explanation = try await coach.explainStep(
@@ -519,17 +527,30 @@ final class BrilliantTests: XCTestCase {
             step: sampleStep,
             selectedOptionText: sampleStep.options.first?.text,
             correctOptionText: sampleStep.options.first(where: \.isCorrect)?.text,
-            mongoConfig: MongoSyncConfig()
+            mongoConfig: mongoCfg
         )
         XCTAssertTrue(explanation.contains("Meo~"))
 
         let generated = try await coach.generateQuizSteps(
             subjectLabel: "Toán học",
             count: 1,
-            mongoConfig: MongoSyncConfig()
+            mongoConfig: mongoCfg
         )
         XCTAssertEqual(generated.count, 1)
         XCTAssertEqual(generated[0].options.filter(\.isCorrect).count, 1)
+
+        do {
+            _ = try await coach.explainStep(
+                subject: .math,
+                step: sampleStep,
+                selectedOptionText: nil,
+                correctOptionText: nil,
+                mongoConfig: MongoSyncConfig()
+            )
+            XCTFail("Expected unavailable error when MongoDB Sync is unconfigured")
+        } catch GeminiCoachError.unavailable {
+            // expected
+        }
 
         let suiteName = "BrilliantTests.GeminiQuiz.\(UUID().uuidString)"
         let testDefaults = UserDefaults(suiteName: suiteName)!
@@ -962,6 +983,361 @@ final class BrilliantTests: XCTestCase {
         XCTAssertEqual(merged.streakStats.lastLessonDay, "2026-12-15")
 
         testDefaults.removePersistentDomain(forName: suiteName)
+    }
+
+    func testSharedStreakMergeCasesFixture() throws {
+        struct FixtureSide: Decodable {
+            let currentStreakLength: Int
+            let longestStreakDays: Int
+            let historicLongestStreakDays: Int
+            let canIncreaseStreak: Bool
+            let problemsAttemptedToday: Int
+            let numAvailableStreakCharges: Int
+            let lastLessonDay: String?
+            let lastRolloverDay: String?
+            let sunCompleted: Bool
+        }
+        struct FixtureExpected: Decodable {
+            let currentStreakLength: Int
+            let numAvailableStreakCharges: Int
+            let canIncreaseStreak: Bool
+            let problemsAttemptedToday: Int
+            let lastRolloverDay: String?
+            let lastLessonDay: String?
+            let sunCompleted: Bool
+        }
+        struct FixtureCase: Decodable {
+            let name: String
+            let local: FixtureSide
+            let remote: FixtureSide
+            let expected: FixtureExpected
+        }
+
+        let fixtureURL = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("shared-streak-merge-cases.json")
+        let data = try Data(contentsOf: fixtureURL)
+        let cases = try JSONDecoder().decode([FixtureCase].self, from: data)
+        XCTAssertGreaterThanOrEqual(cases.count, 5)
+
+        func makeStats(_ s: FixtureSide) -> StreakStats {
+            StreakStats(
+                currentStreakLength: s.currentStreakLength,
+                longestStreakDays: s.longestStreakDays,
+                historicLongestStreakDays: s.historicLongestStreakDays,
+                canIncreaseStreak: s.canIncreaseStreak,
+                canShowStreakAnimation: false,
+                numAvailableStreakCharges: s.numAvailableStreakCharges,
+                maxNumStreakCharges: 3,
+                streakGoalLength: 3,
+                problemsAttemptedToday: s.problemsAttemptedToday,
+                problemsRequiredToday: 3,
+                streakChargeEndstateDisplay: true,
+                recentDays: [StreakDay(id: "sun", shortLabel: "CN", completed: s.sunCompleted, isFreezeUsed: false, isToday: false)],
+                lastLessonDay: s.lastLessonDay,
+                lastRolloverDay: s.lastRolloverDay
+            )
+        }
+
+        for tc in cases {
+            let merged = MongoSyncMergeEngine.mergeStreakStats(local: makeStats(tc.local), remote: makeStats(tc.remote))
+            XCTAssertEqual(merged.currentStreakLength, tc.expected.currentStreakLength, tc.name)
+            XCTAssertEqual(merged.numAvailableStreakCharges, tc.expected.numAvailableStreakCharges, tc.name)
+            XCTAssertEqual(merged.canIncreaseStreak, tc.expected.canIncreaseStreak, tc.name)
+            XCTAssertEqual(merged.problemsAttemptedToday, tc.expected.problemsAttemptedToday, tc.name)
+            XCTAssertEqual(merged.lastRolloverDay, tc.expected.lastRolloverDay, tc.name)
+            XCTAssertEqual(merged.lastLessonDay, tc.expected.lastLessonDay, tc.name)
+            XCTAssertEqual(merged.recentDays.first(where: { $0.id == "sun" })?.completed ?? false, tc.expected.sunCompleted, tc.name)
+        }
+    }
+
+    func testOfflineResetPersistsForceResetAndSkipsPullUntilConfirmed() async throws {
+        let suiteName = "BrilliantTests.ForceReset.\(UUID().uuidString)"
+        let testDefaults = UserDefaults(suiteName: suiteName)!
+        let defaultsClient = UserDefaultsClient(defaults: testDefaults)
+
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [MockMongoURLProtocol.self]
+        let mongoClient = MongoSyncAPIClient(session: URLSession(configuration: config))
+        let session = SessionStore(defaults: defaultsClient, mongoClient: mongoClient)
+
+        session.updateMongoSyncConfig(
+            serverURL: "https://mongo-sync.test",
+            apiKey: "secret",
+            syncUserId: "u-reset-1",
+            autoSyncEnabled: false
+        )
+        session.user.totalXP = 400
+        session.persist()
+        session.resetAllProgress()
+        XCTAssertTrue(defaultsClient.mongoPendingForceReset)
+        XCTAssertEqual(session.user.totalXP, 0)
+
+        let encoder = JSONEncoder()
+        let lock = NSLock()
+        var userGetCount = 0
+        var sentForceReset: Bool?
+        var shouldFailPut = true
+
+        MockMongoURLProtocol.setHandler { request in
+            let path = request.url?.path ?? ""
+            if request.httpMethod == "GET" && path == "/api/v1/lessons/sync" {
+                let payload = MongoLessonsSyncResponse(ok: true, courses: [], total: 0, updatedAt: "2026-12-17T10:00:00.000Z")
+                return (200, try encoder.encode(payload))
+            }
+            if request.httpMethod == "POST" && path == "/api/v1/lessons/sync" {
+                return (200, Data("{\"ok\":true,\"totalCourses\":8}".utf8))
+            }
+            if request.httpMethod == "GET" && path == "/api/v1/users/u-reset-1/sync" {
+                lock.lock(); userGetCount += 1; lock.unlock()
+                return (500, Data("{\"error\":\"should not pull\"}".utf8))
+            }
+            if request.httpMethod == "PUT" && path == "/api/v1/users/u-reset-1/sync" {
+                let body = MockMongoURLProtocol.readBody(from: request)
+                var decoded = try JSONDecoder().decode(MongoUserSyncPayload.self, from: body)
+                lock.lock()
+                sentForceReset = decoded.forceReset
+                let fail = shouldFailPut
+                lock.unlock()
+                if fail { return (503, Data("{\"error\":\"offline\"}".utf8)) }
+                decoded.revision = 2
+                let resp = MongoUserSyncResponse(ok: true, found: true, merged: true, record: decoded)
+                return (200, try encoder.encode(resp))
+            }
+            return (404, Data())
+        }
+
+        let firstTry = await session.syncAllWithMongoDB(showToastOnSuccess: false)
+        XCTAssertFalse(firstTry)
+        XCTAssertTrue(defaultsClient.mongoPendingForceReset)
+
+        lock.lock(); shouldFailPut = false; lock.unlock()
+        let secondTry = await session.syncAllWithMongoDB(showToastOnSuccess: false)
+        XCTAssertTrue(secondTry)
+        XCTAssertEqual(userGetCount, 0)
+        XCTAssertEqual(sentForceReset, true)
+        XCTAssertFalse(defaultsClient.mongoPendingForceReset)
+        XCTAssertEqual(session.user.totalXP, 0)
+
+        MockMongoURLProtocol.setHandler(nil)
+        testDefaults.removePersistentDomain(forName: suiteName)
+    }
+
+    func testSwitchingSyncUserIdClearsMetadataAndOptionallyDiscardsLocalProgress() {
+        let suiteName = "BrilliantTests.SwitchUser.\(UUID().uuidString)"
+        let testDefaults = UserDefaults(suiteName: suiteName)!
+        let defaultsClient = UserDefaultsClient(defaults: testDefaults)
+        let session = SessionStore(defaults: defaultsClient)
+
+        session.updateMongoSyncConfig(serverURL: "https://a.test", apiKey: "k1", syncUserId: "acct-a", autoSyncEnabled: false)
+        session.user.totalXP = 300
+        session.mongoRevision = 7
+        session.mongoHasPendingSync = true
+        defaultsClient.mongoHasPendingSync = true
+        defaultsClient.mongoLocalUpdatedAt = "2026-12-17T10:00:00.000Z"
+        defaultsClient.mongoPendingForceReset = true
+
+        session.updateMongoSyncConfig(
+            serverURL: "https://a.test",
+            apiKey: "k1",
+            syncUserId: "acct-b",
+            autoSyncEnabled: false,
+            discardLocalProgress: true
+        )
+
+        XCTAssertEqual(session.mongoSyncConfig.syncUserId, "acct-b")
+        XCTAssertNil(defaultsClient.mongoLocalUpdatedAt)
+        XCTAssertEqual(session.mongoRevision, 0)
+        XCTAssertFalse(defaultsClient.mongoPendingForceReset)
+        XCTAssertFalse(session.mongoHasPendingSync)
+        XCTAssertFalse(defaultsClient.mongoHasPendingSync)
+        XCTAssertEqual(session.user.totalXP, 0)
+
+        testDefaults.removePersistentDomain(forName: suiteName)
+    }
+
+    func testBackwardClockShiftDoesNotRollOverOrResetAttemptsAndLessonUsesStepCount() {
+        let suiteName = "BrilliantTests.BackwardClock.\(UUID().uuidString)"
+        let testDefaults = UserDefaults(suiteName: suiteName)!
+        let session = SessionStore(defaults: UserDefaultsClient(defaults: testDefaults))
+
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(secondsFromGMT: 0)!
+        let day2 = cal.date(from: DateComponents(year: 2026, month: 12, day: 17))!
+        let day1 = cal.date(from: DateComponents(year: 2026, month: 12, day: 16))!
+
+        session.streakStats.lastRolloverDay = "2026-12-17"
+        session.streakStats.lastLessonDay = "2026-12-17"
+        session.streakStats.problemsAttemptedToday = 6
+        session.streakStats.canIncreaseStreak = false
+
+        session.refreshStreakForCurrentDate(now: day1, calendar: cal)
+        XCTAssertEqual(session.streakStats.lastRolloverDay, "2026-12-17")
+        XCTAssertEqual(session.streakStats.problemsAttemptedToday, 6)
+        XCTAssertFalse(session.streakStats.canIncreaseStreak)
+
+        // Ensure forward day still rolls cleanly
+        let day3 = cal.date(from: DateComponents(year: 2026, month: 12, day: 18))!
+        session.refreshStreakForCurrentDate(now: day2, calendar: cal)
+        XCTAssertEqual(session.streakStats.lastRolloverDay, "2026-12-17")
+        session.refreshStreakForCurrentDate(now: day3, calendar: cal)
+        XCTAssertEqual(session.streakStats.lastRolloverDay, "2026-12-18")
+        XCTAssertEqual(session.streakStats.problemsAttemptedToday, 0)
+
+        let freshCountDefaults = UserDefaults(suiteName: "\(suiteName).count")!
+        let countSession = SessionStore(defaults: UserDefaultsClient(defaults: freshCountDefaults))
+        _ = countSession.recordLessonCompletion(
+            courseSlug: "quick-brain-mix",
+            chapterSlug: "quick-mix-chapter",
+            lessonSlug: "quick-mix-round",
+            lessonTitle: "Mix",
+            earnedXP: 60,
+            accuracyPercent: 100,
+            durationSeconds: 30,
+            problemsCount: 6
+        )
+        XCTAssertEqual(countSession.streakStats.problemsAttemptedToday, 6)
+        freshCountDefaults.removePersistentDomain(forName: "\(suiteName).count")
+
+        testDefaults.removePersistentDomain(forName: suiteName)
+    }
+
+    func testMidSyncAccountSwitchAndManualResetGuards() async throws {
+        // (a) Account switch mid-pull must not push acct-a data to acct-b
+        let suiteA = "BrilliantTests.MidSwitch.\(UUID().uuidString)"
+        let defaultsA = UserDefaults(suiteName: suiteA)!
+        let defaultsClientA = UserDefaultsClient(defaults: defaultsA)
+        let configA = URLSessionConfiguration.ephemeral
+        configA.protocolClasses = [MockMongoURLProtocol.self]
+        let sessionA = SessionStore(defaults: defaultsClientA, mongoClient: MongoSyncAPIClient(session: URLSession(configuration: configA)))
+        sessionA.updateMongoSyncConfig(serverURL: "https://mongo-sync.test", apiKey: "secret", syncUserId: "acct-a", autoSyncEnabled: false)
+        sessionA.user.totalXP = 500
+        sessionA.persist()
+
+        let encoder = JSONEncoder()
+        let lock = NSLock()
+        var pushedPaths: [String] = []
+        var switchedOnce = false
+        let localSeed = OfflineFixtures.makeInitialSnapshot(defaults: defaultsClientA)
+        let remoteA = MongoUserSyncPayload(
+            syncUserId: "acct-a",
+            deviceId: "other",
+            user: localSeed.user,
+            nuxChoices: localSeed.nuxChoices,
+            streakStats: localSeed.streakStats,
+            completedLessonsCount: 2,
+            completedNodeKeys: [],
+            courseProgress: [:],
+            enrolledLearningPathSlug: "toan-hoc",
+            subjectStats: [:],
+            bestCombo: 2,
+            notificationPreferences: localSeed.notificationPreferences,
+            clientUpdatedAt: "2026-12-17T08:00:00.000Z",
+            revision: 2
+        )
+
+        MockMongoURLProtocol.setHandler { request in
+            let path = request.url?.path ?? ""
+            if request.httpMethod == "GET" && path == "/api/v1/lessons/sync" {
+                let payload = MongoLessonsSyncResponse(ok: true, courses: [], total: 0, updatedAt: "2026-12-17T08:00:00.000Z")
+                return (200, try encoder.encode(payload))
+            }
+            if request.httpMethod == "POST" && path == "/api/v1/lessons/sync" {
+                return (200, Data("{\"ok\":true,\"totalCourses\":8}".utf8))
+            }
+            if request.httpMethod == "GET" && path == "/api/v1/users/acct-a/sync" {
+                lock.lock()
+                let doSwitch = !switchedOnce
+                switchedOnce = true
+                lock.unlock()
+                if doSwitch {
+                    let sem = DispatchSemaphore(value: 0)
+                    Task { @MainActor in
+                        sessionA.updateMongoSyncConfig(
+                            serverURL: "https://mongo-sync.test",
+                            apiKey: "secret",
+                            syncUserId: "acct-b",
+                            autoSyncEnabled: false,
+                            discardLocalProgress: true
+                        )
+                        sem.signal()
+                    }
+                    _ = sem.wait(timeout: .now() + 2)
+                }
+                let resp = MongoUserSyncResponse(ok: true, found: true, merged: false, record: remoteA)
+                return (200, try encoder.encode(resp))
+            }
+            if request.httpMethod == "PUT" {
+                lock.lock(); pushedPaths.append(path); lock.unlock()
+                return (200, Data("{}".utf8))
+            }
+            return (404, Data())
+        }
+
+        let switchSyncResult = await sessionA.syncAllWithMongoDB(showToastOnSuccess: false)
+        XCTAssertFalse(switchSyncResult)
+        XCTAssertTrue(pushedPaths.isEmpty)
+        XCTAssertEqual(sessionA.mongoSyncConfig.syncUserId, "acct-b")
+        XCTAssertEqual(sessionA.user.totalXP, 0)
+        XCTAssertEqual(sessionA.mongoSyncStatus, .idle)
+        defaultsA.removePersistentDomain(forName: suiteA)
+
+        // (b) Reset during a manual sync (autoSyncEnabled = false) returns false and clears .syncing
+        let suiteB = "BrilliantTests.MidReset.\(UUID().uuidString)"
+        let defaultsB = UserDefaults(suiteName: suiteB)!
+        let defaultsClientB = UserDefaultsClient(defaults: defaultsB)
+        let configB = URLSessionConfiguration.ephemeral
+        configB.protocolClasses = [MockMongoURLProtocol.self]
+        let sessionB = SessionStore(defaults: defaultsClientB, mongoClient: MongoSyncAPIClient(session: URLSession(configuration: configB)))
+        sessionB.updateMongoSyncConfig(serverURL: "https://mongo-sync.test", apiKey: "secret", syncUserId: "acct-r", autoSyncEnabled: false)
+        sessionB.user.totalXP = 300
+        sessionB.persist()
+
+        var resetOnce = false
+        var resetPushCount = 0
+        MockMongoURLProtocol.setHandler { request in
+            let path = request.url?.path ?? ""
+            if request.httpMethod == "GET" && path == "/api/v1/lessons/sync" {
+                let payload = MongoLessonsSyncResponse(ok: true, courses: [], total: 0, updatedAt: "2026-12-17T08:00:00.000Z")
+                return (200, try encoder.encode(payload))
+            }
+            if request.httpMethod == "POST" && path == "/api/v1/lessons/sync" {
+                return (200, Data("{\"ok\":true,\"totalCourses\":8}".utf8))
+            }
+            if request.httpMethod == "GET" && path == "/api/v1/users/acct-r/sync" {
+                lock.lock()
+                let doReset = !resetOnce
+                resetOnce = true
+                lock.unlock()
+                if doReset {
+                    let sem = DispatchSemaphore(value: 0)
+                    Task { @MainActor in
+                        sessionB.resetAllProgress()
+                        sem.signal()
+                    }
+                    _ = sem.wait(timeout: .now() + 2)
+                }
+                let resp = MongoUserSyncResponse(ok: true, found: true, merged: false, record: remoteA)
+                return (200, try encoder.encode(resp))
+            }
+            if request.httpMethod == "PUT" {
+                lock.lock(); resetPushCount += 1; lock.unlock()
+                return (200, Data("{}".utf8))
+            }
+            return (404, Data())
+        }
+
+        let resetSyncResult = await sessionB.syncAllWithMongoDB(showToastOnSuccess: false)
+        XCTAssertFalse(resetSyncResult)
+        XCTAssertEqual(resetPushCount, 0)
+        XCTAssertTrue(defaultsClientB.mongoPendingForceReset)
+        XCTAssertEqual(sessionB.user.totalXP, 0)
+        XCTAssertEqual(sessionB.mongoSyncStatus, .idle)
+
+        MockMongoURLProtocol.setHandler(nil)
+        defaultsB.removePersistentDomain(forName: suiteB)
     }
 }
 

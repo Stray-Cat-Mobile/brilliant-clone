@@ -1,6 +1,8 @@
+import crypto from "node:crypto";
 import http from "node:http";
 import { URL } from "node:url";
 import { MongoSyncStore } from "./store.js";
+import { validateUserSyncPayload } from "./merge.js";
 
 function sendJson(res, statusCode, body) {
   const payload = JSON.stringify(body);
@@ -32,6 +34,21 @@ async function readJsonBody(req, maxBytes = 8 * 1024 * 1024) {
   }
 }
 
+function decodePathSegment(raw) {
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    throw Object.assign(new Error("Invalid URL encoding"), { statusCode: 400 });
+  }
+}
+
+function safeKeyEquals(candidate, expected) {
+  if (typeof candidate !== "string" || !candidate) return false;
+  const a = crypto.createHash("sha256").update(candidate).digest();
+  const b = crypto.createHash("sha256").update(expected).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
 function isAuthorized(req, requiredApiKey) {
   if (!requiredApiKey) return true;
   const headerKey = req.headers["x-api-key"];
@@ -39,7 +56,7 @@ function isAuthorized(req, requiredApiKey) {
   const bearer = authHeader.toLowerCase().startsWith("bearer ")
     ? authHeader.slice(7).trim()
     : "";
-  return headerKey === requiredApiKey || bearer === requiredApiKey;
+  return safeKeyEquals(headerKey, requiredApiKey) || safeKeyEquals(bearer, requiredApiKey);
 }
 
 async function callGemini({
@@ -224,7 +241,7 @@ export function createSyncServer({
           sendJson(res, 429, { error: "Too many AI requests, please wait a moment" });
           return;
         }
-        const body = await readJsonBody(req);
+        const body = await readJsonBody(req, 256 * 1024);
         const subject = String(body.subject || "Khoa học Tự nhiên").slice(0, 100);
         const title = String(body.title || "").slice(0, 200);
         const questionPrompt = String(body.prompt || "").slice(0, 1000);
@@ -261,7 +278,7 @@ export function createSyncServer({
           sendJson(res, 429, { error: "Too many AI requests, please wait a moment" });
           return;
         }
-        const body = await readJsonBody(req);
+        const body = await readJsonBody(req, 256 * 1024);
         const subject = String(body.subject || "Tổng hợp Toán Lý Hoá Sinh").slice(0, 150);
         const count = Math.min(6, Math.max(1, Number(body.count || 4)));
 
@@ -316,7 +333,7 @@ export function createSyncServer({
       // GET /api/v1/lessons/courses/:slug -> single course lookup
       const courseMatch = pathname.match(/^\/api\/v1\/lessons\/courses\/([^/]+)$/);
       if (req.method === "GET" && courseMatch) {
-        const slug = decodeURIComponent(courseMatch[1]);
+        const slug = decodePathSegment(courseMatch[1]);
         const course = await store.getCourseBySlug(slug);
         if (!course) {
           sendJson(res, 404, { error: "Course not found", slug });
@@ -329,7 +346,7 @@ export function createSyncServer({
       // /api/v1/users/:syncUserId/sync -> GET / PUT / DELETE user progress & profile
       const userMatch = pathname.match(/^\/api\/v1\/users\/([^/]+)\/sync$/);
       if (userMatch) {
-        const syncUserId = decodeURIComponent(userMatch[1]).trim();
+        const syncUserId = decodePathSegment(userMatch[1]).trim();
         if (!syncUserId || syncUserId.length > 128 || /[$\\/\0]/.test(syncUserId)) {
           sendJson(res, 400, { error: "Invalid syncUserId" });
           return;
@@ -346,7 +363,8 @@ export function createSyncServer({
         }
 
         if (req.method === "PUT" || req.method === "POST") {
-          const body = await readJsonBody(req);
+          const body = await readJsonBody(req, 256 * 1024);
+          validateUserSyncPayload(body);
           const merged = await store.upsertUserSync(syncUserId, body);
           sendJson(res, 200, { ok: true, merged: true, record: merged });
           return;
@@ -392,7 +410,9 @@ async function main() {
 
   const shutdown = async () => {
     console.log("[mongodb-sync] Shutting down...");
-    server.close();
+    const closed = new Promise((resolve) => server.close(resolve));
+    server.closeIdleConnections?.();
+    await closed;
     await store.close();
     process.exit(0);
   };
