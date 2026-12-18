@@ -870,12 +870,13 @@ public struct LessonContainerSheet: View {
         session.updateBestCombo(maxCombo)
         let elapsed = max(10, Int(Date().timeIntervalSince(startedAt)))
         let accuracy = Int(round((Double(correctCount) / Double(max(1, steps.count))) * 100.0))
+        let earnedXP = max(accuracy > 0 ? 10 : 5, Int((Double(node.xpReward) * Double(accuracy) / 100.0).rounded()))
         let result = session.recordLessonCompletion(
             courseSlug: course.slug,
             chapterSlug: chapterSlug,
             lessonSlug: node.slug,
             lessonTitle: node.title,
-            earnedXP: node.xpReward,
+            earnedXP: earnedXP,
             accuracyPercent: accuracy,
             durationSeconds: elapsed
         )

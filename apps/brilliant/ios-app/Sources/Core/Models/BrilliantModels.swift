@@ -274,6 +274,40 @@ public struct StreakStats: Codable, Equatable, Sendable {
     public var problemsRequiredToday: Int
     public var streakChargeEndstateDisplay: Bool
     public var recentDays: [StreakDay]
+    public var lastLessonDay: String?
+    public var lastRolloverDay: String?
+
+    public init(
+        currentStreakLength: Int,
+        longestStreakDays: Int,
+        historicLongestStreakDays: Int,
+        canIncreaseStreak: Bool,
+        canShowStreakAnimation: Bool,
+        numAvailableStreakCharges: Int,
+        maxNumStreakCharges: Int,
+        streakGoalLength: Int,
+        problemsAttemptedToday: Int,
+        problemsRequiredToday: Int,
+        streakChargeEndstateDisplay: Bool,
+        recentDays: [StreakDay],
+        lastLessonDay: String? = nil,
+        lastRolloverDay: String? = nil
+    ) {
+        self.currentStreakLength = currentStreakLength
+        self.longestStreakDays = longestStreakDays
+        self.historicLongestStreakDays = historicLongestStreakDays
+        self.canIncreaseStreak = canIncreaseStreak
+        self.canShowStreakAnimation = canShowStreakAnimation
+        self.numAvailableStreakCharges = numAvailableStreakCharges
+        self.maxNumStreakCharges = maxNumStreakCharges
+        self.streakGoalLength = streakGoalLength
+        self.problemsAttemptedToday = problemsAttemptedToday
+        self.problemsRequiredToday = problemsRequiredToday
+        self.streakChargeEndstateDisplay = streakChargeEndstateDisplay
+        self.recentDays = recentDays
+        self.lastLessonDay = lastLessonDay
+        self.lastRolloverDay = lastRolloverDay
+    }
 }
 
 public struct ContentMeteringState: Codable, Equatable, Sendable {

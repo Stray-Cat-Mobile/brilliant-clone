@@ -61,11 +61,19 @@ async function callGemini({
       ? { responseMimeType: "application/json", temperature: 0.7 }
       : { temperature: 0.6, maxOutputTokens: 600 },
   };
-  const resp = await fetcher(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
+  let resp;
+  try {
+    resp = await fetcher(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(20000),
+    });
+  } catch (err) {
+    throw Object.assign(new Error(err?.message || "Gemini request timed out"), {
+      statusCode: 504,
+    });
+  }
   const data = await resp.json().catch(() => ({}));
   if (!resp.ok) {
     throw Object.assign(
@@ -84,13 +92,69 @@ async function callGemini({
   return text;
 }
 
+function parseQuizStepsFromGemini(rawText) {
+  const cleaned = String(rawText || "")
+    .trim()
+    .replace(/^```json\s*/i, "")
+    .replace(/^```\s*/i, "")
+    .replace(/\s*```$/i, "")
+    .trim();
+  let parsed;
+  try {
+    parsed = JSON.parse(cleaned);
+  } catch {
+    throw Object.assign(new Error("Invalid JSON returned by Gemini"), { statusCode: 502 });
+  }
+  if (!Array.isArray(parsed)) {
+    throw Object.assign(new Error("Invalid quiz steps returned by Gemini"), { statusCode: 502 });
+  }
+  const valid = parsed.filter(
+    (s) =>
+      s &&
+      typeof s.prompt === "string" &&
+      s.prompt.trim().length > 0 &&
+      Array.isArray(s.options) &&
+      s.options.length >= 2 &&
+      s.options.some((o) => o && o.isCorrect === true)
+  );
+  if (valid.length === 0) {
+    throw Object.assign(new Error("No valid quiz questions returned by Gemini"), { statusCode: 502 });
+  }
+  return valid;
+}
+
 export function createSyncServer({
   store,
   apiKey = "",
   geminiApiKey = "",
   geminiModel = "gemini-2.5-flash",
   geminiFetcher = fetch,
+  aiRateLimitPerMin = 30,
 }) {
+  const aiRateBuckets = new Map();
+
+  function checkAiRateLimit(req) {
+    const ip = String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "unknown")
+      .split(",")[0]
+      .trim();
+    const now = Date.now();
+    if (aiRateBuckets.size > 1000) {
+      for (const [k, v] of aiRateBuckets.entries()) {
+        if (v.resetAt <= now) aiRateBuckets.delete(k);
+      }
+    }
+    const current = aiRateBuckets.get(ip);
+    if (!current || current.resetAt <= now) {
+      aiRateBuckets.set(ip, { count: 1, resetAt: now + 60_000 });
+      return true;
+    }
+    if (current.count >= aiRateLimitPerMin) {
+      return false;
+    }
+    current.count += 1;
+    return true;
+  }
+
   return http.createServer(async (req, res) => {
     try {
       if (req.method === "OPTIONS") {
@@ -117,13 +181,17 @@ export function createSyncServer({
 
       // POST /api/v1/ai/explain -> Gemini AI step-by-step explanation
       if (req.method === "POST" && pathname === "/api/v1/ai/explain") {
+        if (!checkAiRateLimit(req)) {
+          sendJson(res, 429, { error: "Too many AI requests, please wait a moment" });
+          return;
+        }
         const body = await readJsonBody(req);
-        const subject = String(body.subject || "Khoa học Tự nhiên");
-        const title = String(body.title || "");
-        const questionPrompt = String(body.prompt || "");
-        const baseExplanation = String(body.explanation || "");
-        const userAnswer = String(body.userAnswer || "");
-        const correctAnswer = String(body.correctAnswer || "");
+        const subject = String(body.subject || "Khoa học Tự nhiên").slice(0, 100);
+        const title = String(body.title || "").slice(0, 200);
+        const questionPrompt = String(body.prompt || "").slice(0, 1000);
+        const baseExplanation = String(body.explanation || "").slice(0, 1000);
+        const userAnswer = String(body.userAnswer || "").slice(0, 300);
+        const correctAnswer = String(body.correctAnswer || "").slice(0, 300);
 
         const aiPrompt = [
           "Bạn là Mèo Sakura — gia sư luyện trí não thân thiện, vui tươi bằng tiếng Việt.",
@@ -150,14 +218,19 @@ export function createSyncServer({
 
       // POST /api/v1/ai/generate-quiz -> Gemini AI generates fresh STEM brain-training steps
       if (req.method === "POST" && pathname === "/api/v1/ai/generate-quiz") {
+        if (!checkAiRateLimit(req)) {
+          sendJson(res, 429, { error: "Too many AI requests, please wait a moment" });
+          return;
+        }
         const body = await readJsonBody(req);
-        const subject = String(body.subject || "Tổng hợp Toán Lý Hoá Sinh");
+        const subject = String(body.subject || "Tổng hợp Toán Lý Hoá Sinh").slice(0, 150);
         const count = Math.min(6, Math.max(1, Number(body.count || 4)));
 
         const aiPrompt = [
           `Tạo đúng ${count} câu hỏi trắc nghiệm luyện trí não ngắn gọn bằng tiếng Việt cho chủ đề: ${subject}.`,
+          "Bắt buộc bắt đầu trường title bằng đúng 1 trong 4 nhãn: [Toán], [Lý], [Hoá], hoặc [Sinh].",
           "Trả về JSON array hợp lệ theo schema:",
-          '[{"id":"ai-1","title":"Tiêu đề ngắn","prompt":"Nội dung câu hỏi","visualDiagramText":null,"hint":"Gợi ý ngắn","explanation":"Giải thích đáp án đúng","options":[{"id":"a","text":"Lựa chọn A","isCorrect":false},{"id":"b","text":"Lựa chọn B","isCorrect":true},{"id":"c","text":"Lựa chọn C","isCorrect":false},{"id":"d","text":"Lựa chọn D","isCorrect":false}]}]',
+          '[{"id":"ai-1","title":"[Toán] Tiêu đề ngắn","prompt":"Nội dung câu hỏi","visualDiagramText":null,"hint":"Gợi ý ngắn","explanation":"Giải thích đáp án đúng","options":[{"id":"a","text":"Lựa chọn A","isCorrect":false},{"id":"b","text":"Lựa chọn B","isCorrect":true},{"id":"c","text":"Lựa chọn C","isCorrect":false},{"id":"d","text":"Lựa chọn D","isCorrect":false}]}]',
           "Mỗi câu phải có đúng 4 options và đúng 1 option có isCorrect=true.",
         ].join("\n");
 
@@ -168,11 +241,7 @@ export function createSyncServer({
           expectJson: true,
           fetcher: geminiFetcher,
         });
-        const steps = JSON.parse(rawJson);
-        if (!Array.isArray(steps) || steps.length === 0) {
-          sendJson(res, 502, { error: "Invalid quiz steps returned by Gemini" });
-          return;
-        }
+        const steps = parseQuizStepsFromGemini(rawJson);
         sendJson(res, 200, { ok: true, steps });
         return;
       }
@@ -222,8 +291,8 @@ export function createSyncServer({
       const userMatch = pathname.match(/^\/api\/v1\/users\/([^/]+)\/sync$/);
       if (userMatch) {
         const syncUserId = decodeURIComponent(userMatch[1]).trim();
-        if (!syncUserId) {
-          sendJson(res, 400, { error: "Missing syncUserId" });
+        if (!syncUserId || syncUserId.length > 128 || /[$\\/\0]/.test(syncUserId)) {
+          sendJson(res, 400, { error: "Invalid syncUserId" });
           return;
         }
 
@@ -265,8 +334,13 @@ async function main() {
   const port = Number(process.env.PORT || 3000);
   const host = process.env.HOST || "0.0.0.0";
   const apiKey = (process.env.SYNC_API_KEY || "").trim();
+  const allowUnauthenticated = process.env.ALLOW_UNAUTHENTICATED === "true";
   const geminiApiKey = (process.env.GEMINI_API_KEY || "").trim();
   const geminiModel = (process.env.GEMINI_MODEL || "gemini-2.5-flash").trim();
+
+  if (!apiKey && !allowUnauthenticated) {
+    throw new Error("SYNC_API_KEY must be set (or set ALLOW_UNAUTHENTICATED=true for local dev only)");
+  }
 
   const store = new MongoSyncStore({ uri, dbName });
   await store.connect();

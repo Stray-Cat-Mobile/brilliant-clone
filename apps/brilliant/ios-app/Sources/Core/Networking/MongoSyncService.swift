@@ -349,6 +349,8 @@ public enum MongoSyncMergeEngine {
         streak.problemsAttemptedToday = max(local.streakStats.problemsAttemptedToday, remote.streakStats.problemsAttemptedToday)
         streak.numAvailableStreakCharges = max(local.streakStats.numAvailableStreakCharges, remote.streakStats.numAvailableStreakCharges)
         streak.canIncreaseStreak = local.streakStats.canIncreaseStreak && remote.streakStats.canIncreaseStreak
+        streak.lastLessonDay = [local.streakStats.lastLessonDay, remote.streakStats.lastLessonDay].compactMap { $0 }.max()
+        streak.lastRolloverDay = [local.streakStats.lastRolloverDay, remote.streakStats.lastRolloverDay].compactMap { $0 }.max()
 
         let localDaysById = Dictionary(uniqueKeysWithValues: local.streakStats.recentDays.map { ($0.id, $0) })
         let remoteDaysById = Dictionary(uniqueKeysWithValues: remote.streakStats.recentDays.map { ($0.id, $0) })

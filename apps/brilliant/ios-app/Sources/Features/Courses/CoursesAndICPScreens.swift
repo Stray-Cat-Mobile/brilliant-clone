@@ -302,7 +302,9 @@ public struct GameICPScreen: View {
     }
 
     private var course: CourseSummary {
-        session.courses.first(where: { $0.slug == courseSlug }) ?? session.courses[0]
+        session.courses.first(where: { $0.slug == courseSlug })
+            ?? session.courses.first
+            ?? OfflineFixtures.makeSeededCourses()[0]
     }
 
     private var subjectColor: Color {

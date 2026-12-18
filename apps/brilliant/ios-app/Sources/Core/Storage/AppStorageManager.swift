@@ -340,6 +340,8 @@ public final class SessionStore: ObservableObject {
 
     private let defaults: UserDefaultsClient
     private let mongoClient: MongoSyncAPIClient
+    private var activeSyncTask: Task<Bool, Never>?
+    private var needsFollowUpSync: Bool = false
 
     public init(defaults: UserDefaultsClient = .shared, mongoClient: MongoSyncAPIClient = .shared) {
         self.defaults = defaults
@@ -388,6 +390,7 @@ public final class SessionStore: ObservableObject {
             self.subjectStats = seed.subjectStats
             self.bestCombo = seed.bestCombo
         }
+        refreshStreakForCurrentDate()
     }
 
     public func currentSnapshot() -> PersistedSessionSnapshot {
@@ -749,7 +752,11 @@ public final class SessionStore: ObservableObject {
             }
         }
 
+        // Refresh streak calendar for today's date before recording completion
+        refreshStreakForCurrentDate()
+
         // Update streak if eligible today
+        let todayKey = Self.dayKey(from: Date())
         if streakStats.canIncreaseStreak {
             streakStats.currentStreakLength += 1
             streakStats.longestStreakDays = max(streakStats.longestStreakDays, streakStats.currentStreakLength)
@@ -760,6 +767,8 @@ public final class SessionStore: ObservableObject {
                 streakStats.recentDays[todayIdx].completed = true
             }
         }
+        streakStats.lastLessonDay = todayKey
+        streakStats.lastRolloverDay = todayKey
         streakStats.problemsAttemptedToday += 4
         completedLessonsCount += 1
 
@@ -807,6 +816,79 @@ public final class SessionStore: ObservableObject {
             completedChapter: completedChapter,
             isFirstLessonInNUX: completedLessonsCount == 1
         )
+    }
+
+    public func refreshStreakForCurrentDate(now: Date = Date(), calendar: Calendar = .current) {
+        let todayStart = calendar.startOfDay(for: now)
+        let todayKey = Self.dayKey(from: todayStart, calendar: calendar)
+        let weekday = calendar.component(.weekday, from: todayStart)
+        let todaySlotIndex = (weekday + 5) % 7 // Mon=0 .. Sun=6
+        let weekStart = calendar.date(byAdding: .day, value: -todaySlotIndex, to: todayStart) ?? todayStart
+        let weekStartKey = Self.dayKey(from: weekStart, calendar: calendar)
+
+        if streakStats.lastRolloverDay == todayKey {
+            if streakStats.recentDays.indices.contains(todaySlotIndex) && !streakStats.recentDays[todaySlotIndex].isToday {
+                streakStats.recentDays = streakStats.recentDays.enumerated().map { idx, day in
+                    StreakDay(id: day.id, shortLabel: day.shortLabel, completed: day.completed, isFreezeUsed: day.isFreezeUsed, isToday: idx == todaySlotIndex)
+                }
+            }
+            return
+        }
+
+        let isNewWeek: Bool = {
+            guard let prev = streakStats.lastRolloverDay else { return false }
+            return prev < weekStartKey
+        }()
+
+        let dayPairs: [(id: String, label: String)] = [
+            ("mon", "T2"), ("tue", "T3"), ("wed", "T4"),
+            ("thu", "T5"), ("fri", "T6"), ("sat", "T7"), ("sun", "CN")
+        ]
+        streakStats.recentDays = dayPairs.enumerated().map { idx, pair in
+            let existing = streakStats.recentDays.indices.contains(idx) ? streakStats.recentDays[idx] : nil
+            return StreakDay(
+                id: pair.id,
+                shortLabel: pair.label,
+                completed: isNewWeek ? false : (existing?.completed ?? false),
+                isFreezeUsed: isNewWeek ? false : (existing?.isFreezeUsed ?? false),
+                isToday: idx == todaySlotIndex
+            )
+        }
+
+        streakStats.problemsAttemptedToday = 0
+
+        if streakStats.lastLessonDay == todayKey {
+            streakStats.canIncreaseStreak = false
+        } else {
+            if let lastLessonDate = Self.parseDayKey(streakStats.lastLessonDay, calendar: calendar) {
+                let gap = calendar.dateComponents([.day], from: lastLessonDate, to: todayStart).day ?? 0
+                if gap == 2 && streakStats.currentStreakLength > 0 && streakStats.numAvailableStreakCharges > 0 {
+                    streakStats.numAvailableStreakCharges -= 1
+                } else if gap >= 2 {
+                    streakStats.currentStreakLength = 0
+                }
+            }
+            streakStats.canIncreaseStreak = true
+        }
+
+        streakStats.lastRolloverDay = todayKey
+        persist(markDirty: false)
+    }
+
+    private static func dayKey(from date: Date, calendar: Calendar = .current) -> String {
+        let comps = calendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", comps.year ?? 2026, comps.month ?? 1, comps.day ?? 1)
+    }
+
+    private static func parseDayKey(_ key: String?, calendar: Calendar = .current) -> Date? {
+        guard let key, !key.isEmpty else { return nil }
+        let parts = key.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return nil }
+        var comps = DateComponents()
+        comps.year = parts[0]
+        comps.month = parts[1]
+        comps.day = parts[2]
+        return calendar.date(from: comps)
     }
 
     public func restartCourse(slug: String) {
@@ -876,6 +958,10 @@ public final class SessionStore: ObservableObject {
 
     public func scheduleBackgroundMongoSync() {
         guard mongoSyncConfig.isConfigured, mongoSyncConfig.autoSyncEnabled else { return }
+        if activeSyncTask != nil {
+            needsFollowUpSync = true
+            return
+        }
         Task { [weak self] in
             _ = await self?.syncAllWithMongoDB(showToastOnSuccess: false)
         }
@@ -891,6 +977,26 @@ public final class SessionStore: ObservableObject {
             return false
         }
 
+        if let existingTask = activeSyncTask {
+            needsFollowUpSync = true
+            return await existingTask.value
+        }
+
+        let task = Task<Bool, Never> { @MainActor [weak self] in
+            guard let self else { return false }
+            var overallSuccess = false
+            repeat {
+                self.needsFollowUpSync = false
+                overallSuccess = await self.performSingleMongoSync(showToastOnSuccess: showToastOnSuccess)
+            } while self.needsFollowUpSync && overallSuccess
+            self.activeSyncTask = nil
+            return overallSuccess
+        }
+        activeSyncTask = task
+        return await task.value
+    }
+
+    private func performSingleMongoSync(showToastOnSuccess: Bool) async -> Bool {
         mongoSyncStatus = .syncing
         do {
             // 1. Pull latest lessons/courses catalog from MongoDB (or seed if empty)
@@ -905,7 +1011,7 @@ public final class SessionStore: ObservableObject {
                 )
             }
 
-            // 2. Pull remote user progress (if present) and merge locally
+            // 2. Pull remote user progress (if present) and merge against fresh local snapshot
             if let remoteUser = try await mongoClient.pullUser(
                 syncUserId: mongoSyncConfig.syncUserId,
                 config: mongoSyncConfig
@@ -919,24 +1025,28 @@ public final class SessionStore: ObservableObject {
             }
 
             // 3. Push merged user state back to MongoDB
+            let localStamp = defaults.mongoLocalUpdatedAt ?? MongoSyncMergeEngine.isoTimestamp()
             let payload = MongoSyncMergeEngine.makeUserSyncPayload(
                 from: currentSnapshot(),
                 syncUserId: mongoSyncConfig.syncUserId,
                 deviceId: defaults.deviceId,
-                clientUpdatedAt: defaults.mongoLocalUpdatedAt ?? MongoSyncMergeEngine.isoTimestamp()
+                clientUpdatedAt: localStamp
             )
             let serverRecord = try await mongoClient.pushUser(payload, config: mongoSyncConfig)
             let finalSnapshot = MongoSyncMergeEngine.applySyncedUserRecord(
                 serverRecord,
                 to: currentSnapshot(),
-                localUpdatedAt: defaults.mongoLocalUpdatedAt
+                localUpdatedAt: localStamp
             )
             applySnapshot(finalSnapshot, markDirty: false)
 
             let now = Date()
+            if !needsFollowUpSync {
+                defaults.mongoLocalUpdatedAt = serverRecord.clientUpdatedAt
+                defaults.mongoHasPendingSync = false
+                mongoHasPendingSync = false
+            }
             defaults.mongoLastSyncedAt = now
-            defaults.mongoHasPendingSync = false
-            mongoHasPendingSync = false
             mongoRevision = serverRecord.revision ?? (mongoRevision + 1)
             mongoSyncStatus = .synced(now)
 

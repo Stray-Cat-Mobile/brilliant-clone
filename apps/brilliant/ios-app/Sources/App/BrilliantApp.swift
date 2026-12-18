@@ -83,10 +83,12 @@ public struct BrilliantApp: App {
             .animation(.easeInOut(duration: 0.25), value: session.isAuthenticated)
             .animation(.easeInOut(duration: 0.2), value: session.activeToast?.message)
             .task {
+                session.refreshStreakForCurrentDate()
                 session.scheduleBackgroundMongoSync()
             }
             .onChange(of: scenePhase) { newPhase in
                 if newPhase == .active {
+                    session.refreshStreakForCurrentDate()
                     session.scheduleBackgroundMongoSync()
                 }
             }

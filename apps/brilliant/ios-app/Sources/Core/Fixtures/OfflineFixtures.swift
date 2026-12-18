@@ -137,15 +137,15 @@ public enum OfflineFixtures {
             totalXP: 0
         )
 
-        let days: [StreakDay] = [
-            StreakDay(id: "mon", shortLabel: "T2", completed: false, isFreezeUsed: false, isToday: false),
-            StreakDay(id: "tue", shortLabel: "T3", completed: false, isFreezeUsed: false, isToday: false),
-            StreakDay(id: "wed", shortLabel: "T4", completed: false, isFreezeUsed: false, isToday: false),
-            StreakDay(id: "thu", shortLabel: "T5", completed: false, isFreezeUsed: false, isToday: false),
-            StreakDay(id: "fri", shortLabel: "T6", completed: false, isFreezeUsed: false, isToday: false),
-            StreakDay(id: "sat", shortLabel: "T7", completed: false, isFreezeUsed: false, isToday: false),
-            StreakDay(id: "sun", shortLabel: "CN", completed: false, isFreezeUsed: false, isToday: true)
+        let weekday = Calendar.current.component(.weekday, from: Date())
+        let todaySlotIndex = (weekday + 5) % 7 // Mon=0 .. Sun=6
+        let dayPairs: [(id: String, label: String)] = [
+            ("mon", "T2"), ("tue", "T3"), ("wed", "T4"),
+            ("thu", "T5"), ("fri", "T6"), ("sat", "T7"), ("sun", "CN")
         ]
+        let days: [StreakDay] = dayPairs.enumerated().map { idx, pair in
+            StreakDay(id: pair.id, shortLabel: pair.label, completed: false, isFreezeUsed: false, isToday: idx == todaySlotIndex)
+        }
 
         let streak = StreakStats(
             currentStreakLength: 0,

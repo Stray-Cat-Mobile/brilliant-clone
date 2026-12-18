@@ -126,16 +126,46 @@ export function mergeCourseProgress(existing = {}, incoming = {}) {
   return merged;
 }
 
+const ALLOWED_USER_FIELDS = [
+  "id",
+  "username",
+  "firstName",
+  "lastName",
+  "email",
+  "age",
+  "avatarColorScheme",
+  "isPremium",
+  "isProvisional",
+  "isStaff",
+  "enableSoundEffects",
+  "enableHaptics",
+  "hasUnlockedLeagues",
+  "xpNeededToJoinLeagues",
+  "welcomeToLeaguesDismissed",
+  "totalXP",
+];
+
+function pickAllowedUserFields(raw) {
+  if (!raw || typeof raw !== "object") return {};
+  const picked = {};
+  for (const key of ALLOWED_USER_FIELDS) {
+    if (Object.prototype.hasOwnProperty.call(raw, key) && raw[key] !== undefined) {
+      picked[key] = raw[key];
+    }
+  }
+  return picked;
+}
+
 export function mergeUserSyncRecord(existing, incoming, nowIso = new Date().toISOString()) {
   if (!incoming || typeof incoming !== "object") {
     throw new Error("Invalid user sync payload");
   }
 
   if (incoming.forceReset === true || !existing) {
-    const cleanUser = incoming.user ? { ...incoming.user } : {};
+    const cleanUser = pickAllowedUserFields(incoming.user);
     return {
       syncUserId: incoming.syncUserId,
-      deviceId: incoming.deviceId || existing?.deviceId || "",
+      deviceId: typeof incoming.deviceId === "string" ? incoming.deviceId : existing?.deviceId || "",
       user: cleanUser,
       nuxChoices: incoming.nuxChoices || existing?.nuxChoices || {},
       streakStats: incoming.streakStats || existing?.streakStats || {},
@@ -155,12 +185,12 @@ export function mergeUserSyncRecord(existing, incoming, nowIso = new Date().toIS
   const incomingNewer =
     parseIsoDateMs(incoming.clientUpdatedAt) >= parseIsoDateMs(existing.clientUpdatedAt);
 
-  const primaryProfile = incomingNewer ? incoming.user : existing.user;
-  const secondaryProfile = incomingNewer ? existing.user : incoming.user;
+  const primaryProfile = pickAllowedUserFields(incomingNewer ? incoming.user : existing.user);
+  const secondaryProfile = pickAllowedUserFields(incomingNewer ? existing.user : incoming.user);
 
   const mergedUser = {
-    ...(secondaryProfile || {}),
-    ...(primaryProfile || {}),
+    ...secondaryProfile,
+    ...primaryProfile,
     totalXP: Math.max(
       Number(existing.user?.totalXP || 0),
       Number(incoming.user?.totalXP || 0)

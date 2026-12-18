@@ -244,3 +244,80 @@ test("Gemini AI explain and generate-quiz routes work with mocked Gemini fetcher
   assert.equal(quizJson.steps.length, 1);
   assert.equal(quizJson.steps[0].options.filter((o) => o.isCorrect).length, 1);
 });
+
+test("Server strips markdown fences, enforces AI rate limits, and whitelists user fields", async (t) => {
+  const store = new InMemorySyncStore();
+  let mode = "fenced";
+  const mockFetcher = async () => {
+    const text =
+      mode === "fenced"
+        ? "```json\n" +
+          JSON.stringify([
+            {
+              id: "ai-f1",
+              title: "[Lý] Vận tốc",
+              prompt: "Đi 60 km trong 2 giờ, vận tốc là?",
+              hint: "v = s / t",
+              explanation: "60 / 2 = 30 km/h.",
+              options: [
+                { id: "a", text: "20 km/h", isCorrect: false },
+                { id: "b", text: "30 km/h", isCorrect: true },
+              ],
+            },
+          ]) +
+          "\n```"
+        : "not json at all";
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({ candidates: [{ content: { parts: [{ text }] } }] }),
+    };
+  };
+
+  const server = createSyncServer({
+    store,
+    geminiApiKey: "mock-key",
+    geminiFetcher: mockFetcher,
+    aiRateLimitPerMin: 2,
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+
+  // 1. Markdown-fenced JSON succeeds
+  const res1 = await fetch(`${baseUrl}/api/v1/ai/generate-quiz`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ subject: "Vật lý", count: 1 }),
+  });
+  assert.equal(res1.status, 200);
+  const json1 = await res1.json();
+  assert.equal(json1.steps[0].id, "ai-f1");
+
+  // 2. Malformed Gemini JSON returns 502 instead of crashing with 500
+  mode = "invalid";
+  const res2 = await fetch(`${baseUrl}/api/v1/ai/generate-quiz`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ subject: "Vật lý", count: 1 }),
+  });
+  assert.equal(res2.status, 502);
+
+  // 3. 3rd AI call within 1 minute hits 429 rate limit
+  const res3 = await fetch(`${baseUrl}/api/v1/ai/generate-quiz`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ subject: "Vật lý", count: 1 }),
+  });
+  assert.equal(res3.status, 429);
+
+  // 4. Unexpected user keys are stripped by mergeUserSyncRecord whitelist
+  const merged = mergeUserSyncRecord(null, {
+    syncUserId: "u-safe",
+    user: { firstName: "Mèo", totalXP: 10, injectedAdminFlag: true, $where: "bad" },
+  });
+  assert.equal(merged.user.firstName, "Mèo");
+  assert.equal(merged.user.injectedAdminFlag, undefined);
+  assert.equal(merged.user.$where, undefined);
+});
