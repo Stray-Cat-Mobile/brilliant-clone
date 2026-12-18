@@ -683,14 +683,14 @@ final class BrilliantTests: XCTestCase {
         let testDefaults = UserDefaults(suiteName: suiteName)!
         var local = OfflineFixtures.makeInitialSnapshot(defaults: UserDefaultsClient(defaults: testDefaults))
 
-        // Local device rolled over to Day 2 (2026-12-15) and reset streak to 0 (missed freeze)
+        // Local device rolled over to Day 3 (2026-12-16, 3-day gap after 2026-12-13) and reset streak to 0 (missed freeze)
         local.streakStats.currentStreakLength = 0
         local.streakStats.longestStreakDays = 3
         local.streakStats.canIncreaseStreak = true
         local.streakStats.problemsAttemptedToday = 0
         local.streakStats.numAvailableStreakCharges = 0
         local.streakStats.lastLessonDay = "2026-12-12"
-        local.streakStats.lastRolloverDay = "2026-12-15"
+        local.streakStats.lastRolloverDay = "2026-12-16"
         local.streakStats.recentDays[0].completed = false // new week reset
 
         // Remote still has Day 1 (2026-12-13, previous Sunday) completed state
@@ -730,7 +730,7 @@ final class BrilliantTests: XCTestCase {
         XCTAssertEqual(merged.streakStats.currentStreakLength, 0)
         XCTAssertEqual(merged.streakStats.numAvailableStreakCharges, 0)
         XCTAssertEqual(merged.streakStats.longestStreakDays, 3)
-        XCTAssertEqual(merged.streakStats.lastRolloverDay, "2026-12-15")
+        XCTAssertEqual(merged.streakStats.lastRolloverDay, "2026-12-16")
         XCTAssertFalse(merged.streakStats.recentDays[6].completed) // week boundary preserved
 
         testDefaults.removePersistentDomain(forName: suiteName)
@@ -783,6 +783,135 @@ final class BrilliantTests: XCTestCase {
         XCTAssertEqual(merged.streakStats.longestStreakDays, 4)
         XCTAssertEqual(merged.streakStats.lastRolloverDay, "2026-12-17")
 
+        testDefaults.removePersistentDomain(forName: suiteName)
+    }
+
+    func testStreakSyncPreservesFreezeProtectedStreakAcrossTwoDayGap() {
+        let suiteName = "BrilliantTests.FreezeGapSync.\(UUID().uuidString)"
+        let testDefaults = UserDefaults(suiteName: suiteName)!
+        var local = OfflineFixtures.makeInitialSnapshot(defaults: UserDefaultsClient(defaults: testDefaults))
+
+        // Day 3 device with no lesson yet
+        local.streakStats.currentStreakLength = 0
+        local.streakStats.longestStreakDays = 0
+        local.streakStats.numAvailableStreakCharges = 1
+        local.streakStats.lastLessonDay = nil
+        local.streakStats.lastRolloverDay = "2026-12-17"
+
+        // Day 1 device finished lesson on 2026-12-15 with 1 freeze charge
+        var remoteStreak = local.streakStats
+        remoteStreak.currentStreakLength = 5
+        remoteStreak.longestStreakDays = 5
+        remoteStreak.numAvailableStreakCharges = 1
+        remoteStreak.lastLessonDay = "2026-12-15"
+        remoteStreak.lastRolloverDay = "2026-12-15"
+
+        let remotePayload = MongoUserSyncPayload(
+            syncUserId: "u-freeze-gap",
+            deviceId: "ios-a",
+            user: local.user,
+            nuxChoices: local.nuxChoices,
+            streakStats: remoteStreak,
+            completedLessonsCount: 5,
+            completedNodeKeys: [],
+            courseProgress: [:],
+            enrolledLearningPathSlug: "toan-hoc",
+            subjectStats: [:],
+            bestCombo: 4,
+            notificationPreferences: local.notificationPreferences,
+            clientUpdatedAt: MongoSyncMergeEngine.isoTimestamp(from: Date())
+        )
+
+        let merged = MongoSyncMergeEngine.applySyncedUserRecord(
+            remotePayload,
+            to: local,
+            localUpdatedAt: MongoSyncMergeEngine.isoTimestamp(from: Date())
+        )
+
+        XCTAssertEqual(merged.streakStats.currentStreakLength, 5)
+        XCTAssertEqual(merged.streakStats.numAvailableStreakCharges, 0)
+        XCTAssertEqual(merged.streakStats.lastRolloverDay, "2026-12-17")
+        XCTAssertEqual(merged.streakStats.lastLessonDay, "2026-12-15")
+
+        testDefaults.removePersistentDomain(forName: suiteName)
+    }
+
+    func testUnmodifiedDevicePreservesRemoteClientUpdatedAtOnFirstSync() async throws {
+        let suiteName = "BrilliantTests.FirstSyncStamp.\(UUID().uuidString)"
+        let testDefaults = UserDefaults(suiteName: suiteName)!
+        let defaultsClient = UserDefaultsClient(defaults: testDefaults)
+        XCTAssertNil(defaultsClient.mongoLocalUpdatedAt)
+
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [MockMongoURLProtocol.self]
+        let mongoClient = MongoSyncAPIClient(session: URLSession(configuration: config))
+        let session = SessionStore(defaults: defaultsClient, mongoClient: mongoClient)
+
+        let localSeed = OfflineFixtures.makeInitialSnapshot(defaults: defaultsClient)
+        var remoteUser = localSeed.user
+        remoteUser.firstName = "Mèo Cũ"
+        let expectedRemoteStamp = "2026-12-17T05:00:00.000Z"
+
+        let remoteRecord = MongoUserSyncPayload(
+            syncUserId: "meo-fresh-1",
+            deviceId: "device-a",
+            user: remoteUser,
+            nuxChoices: localSeed.nuxChoices,
+            streakStats: localSeed.streakStats,
+            completedLessonsCount: 1,
+            completedNodeKeys: [],
+            courseProgress: [:],
+            enrolledLearningPathSlug: "toan-hoc",
+            subjectStats: [:],
+            bestCombo: 2,
+            notificationPreferences: localSeed.notificationPreferences,
+            clientUpdatedAt: expectedRemoteStamp,
+            revision: 3
+        )
+
+        let encoder = JSONEncoder()
+        let stampLock = NSLock()
+        var pushedClientUpdatedAt: String?
+
+        MockMongoURLProtocol.setHandler { request in
+            let path = request.url?.path ?? ""
+            if request.httpMethod == "GET" && path == "/api/v1/lessons/sync" {
+                let payload = MongoLessonsSyncResponse(ok: true, courses: [], total: 0, updatedAt: expectedRemoteStamp)
+                return (200, try encoder.encode(payload))
+            }
+            if request.httpMethod == "POST" && path == "/api/v1/lessons/sync" {
+                return (200, Data("{\"ok\":true,\"totalCourses\":8}".utf8))
+            }
+            if request.httpMethod == "GET" && path == "/api/v1/users/meo-fresh-1/sync" {
+                let resp = MongoUserSyncResponse(ok: true, found: true, merged: false, record: remoteRecord)
+                return (200, try encoder.encode(resp))
+            }
+            if request.httpMethod == "PUT" && path == "/api/v1/users/meo-fresh-1/sync" {
+                let bodyData = MockMongoURLProtocol.readBody(from: request)
+                var decoded = try JSONDecoder().decode(MongoUserSyncPayload.self, from: bodyData)
+                stampLock.lock()
+                pushedClientUpdatedAt = decoded.clientUpdatedAt
+                stampLock.unlock()
+                decoded.revision = 4
+                let resp = MongoUserSyncResponse(ok: true, found: true, merged: true, record: decoded)
+                return (200, try encoder.encode(resp))
+            }
+            return (404, Data())
+        }
+
+        session.updateMongoSyncConfig(
+            serverURL: "https://mongo-sync.test",
+            apiKey: "secret",
+            syncUserId: "meo-fresh-1",
+            autoSyncEnabled: false
+        )
+
+        let ok = await session.syncAllWithMongoDB(showToastOnSuccess: false)
+        XCTAssertTrue(ok)
+        XCTAssertEqual(pushedClientUpdatedAt, expectedRemoteStamp)
+        XCTAssertEqual(defaultsClient.mongoLocalUpdatedAt, expectedRemoteStamp)
+
+        MockMongoURLProtocol.setHandler(nil)
         testDefaults.removePersistentDomain(forName: suiteName)
     }
 }

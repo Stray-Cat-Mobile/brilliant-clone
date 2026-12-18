@@ -1012,10 +1012,11 @@ public final class SessionStore: ObservableObject {
             }
 
             // 2. Pull remote user progress (if present) and merge against fresh local snapshot
-            if let remoteUser = try await mongoClient.pullUser(
+            let remoteUser = try await mongoClient.pullUser(
                 syncUserId: mongoSyncConfig.syncUserId,
                 config: mongoSyncConfig
-            ) {
+            )
+            if let remoteUser {
                 let mergedSnapshot = MongoSyncMergeEngine.applySyncedUserRecord(
                     remoteUser,
                     to: currentSnapshot(),
@@ -1025,7 +1026,7 @@ public final class SessionStore: ObservableObject {
             }
 
             // 3. Push merged user state back to MongoDB
-            let localStamp = defaults.mongoLocalUpdatedAt ?? MongoSyncMergeEngine.isoTimestamp()
+            let localStamp = defaults.mongoLocalUpdatedAt ?? remoteUser?.clientUpdatedAt ?? MongoSyncMergeEngine.isoTimestamp()
             let payload = MongoSyncMergeEngine.makeUserSyncPayload(
                 from: currentSnapshot(),
                 syncUserId: mongoSyncConfig.syncUserId,

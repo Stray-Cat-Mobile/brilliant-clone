@@ -443,22 +443,33 @@ public enum MongoSyncMergeEngine {
         let latestLesson = [lLesson, rLesson].filter { !$0.isEmpty }.max()
         let olderIsLegacyPreRollover = (older.lastRolloverDay ?? "").isEmpty
         let olderLessonSameAsNewerRoll = (older.lastLessonDay != nil && older.lastLessonDay == newer.lastRolloverDay)
-        let olderLessonWithinActiveWindow: Bool = {
+        let olderLessonDeltaSeconds: TimeInterval? = {
             guard let nDate = parseDayKeyUTC(newer.lastRolloverDay),
                   let oDate = parseDayKeyUTC(older.lastLessonDay) else {
-                return false
+                return nil
             }
-            return nDate.timeIntervalSince(oDate) <= 86_400
+            return nDate.timeIntervalSince(oDate)
         }()
-        let olderHasNewerActiveLesson = olderLessonWithinActiveWindow && (older.lastLessonDay ?? "") > (newer.lastLessonDay ?? "")
+        let olderLessonGreater = (older.lastLessonDay ?? "") > (newer.lastLessonDay ?? "")
+        let olderHasNewerActiveLesson = olderLessonGreater && (olderLessonDeltaSeconds.map { $0 <= 86_400 } ?? false)
+        let olderHasFreezeProtectedStreak = olderLessonGreater
+            && olderLessonDeltaSeconds == 172_800
+            && older.currentStreakLength > 0
+            && older.numAvailableStreakCharges > 0
 
         var streak = newer
         if olderIsLegacyPreRollover {
             streak.currentStreakLength = max(newer.currentStreakLength, older.currentStreakLength)
             streak.numAvailableStreakCharges = max(newer.numAvailableStreakCharges, older.numAvailableStreakCharges)
+        } else if olderHasNewerActiveLesson {
+            streak.currentStreakLength = older.currentStreakLength
+            streak.numAvailableStreakCharges = older.numAvailableStreakCharges
+        } else if olderHasFreezeProtectedStreak {
+            streak.currentStreakLength = older.currentStreakLength
+            streak.numAvailableStreakCharges = older.numAvailableStreakCharges - 1
         } else {
-            streak.currentStreakLength = olderHasNewerActiveLesson ? older.currentStreakLength : newer.currentStreakLength
-            streak.numAvailableStreakCharges = olderHasNewerActiveLesson ? older.numAvailableStreakCharges : newer.numAvailableStreakCharges
+            streak.currentStreakLength = newer.currentStreakLength
+            streak.numAvailableStreakCharges = newer.numAvailableStreakCharges
         }
         streak.longestStreakDays = max(local.longestStreakDays, remote.longestStreakDays)
         streak.historicLongestStreakDays = max(local.historicLongestStreakDays, remote.historicLongestStreakDays)

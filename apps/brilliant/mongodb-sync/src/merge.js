@@ -144,19 +144,25 @@ export function mergeStreakStats(existing, incoming) {
     typeof older.lastLessonDay === "string" && older.lastLessonDay === newer.lastRolloverDay;
   const newerRollMs = parseDayKeyUtcMs(newer.lastRolloverDay);
   const olderLessonMs = parseDayKeyUtcMs(older.lastLessonDay);
-  const olderLessonWithinActiveWindow =
-    newerRollMs !== null && olderLessonMs !== null && newerRollMs - olderLessonMs <= 86_400_000;
-  const olderHasNewerActiveLesson =
-    olderLessonWithinActiveWindow &&
+  const olderLessonDeltaMs =
+    newerRollMs !== null && olderLessonMs !== null ? newerRollMs - olderLessonMs : null;
+  const olderLessonGreater =
     typeof older.lastLessonDay === "string" &&
     older.lastLessonDay > (typeof newer.lastLessonDay === "string" ? newer.lastLessonDay : "");
+  const olderHasNewerActiveLesson =
+    olderLessonGreater && olderLessonDeltaMs !== null && olderLessonDeltaMs <= 86_400_000;
+  const olderHasFreezeProtectedStreak =
+    olderLessonGreater &&
+    olderLessonDeltaMs === 172_800_000 &&
+    Number(older.currentStreakLength || 0) > 0 &&
+    Number(older.numAvailableStreakCharges || 0) > 0;
 
   return {
     ...older,
     ...newer,
     currentStreakLength: olderIsLegacyPreRollover
       ? Math.max(Number(newer.currentStreakLength || 0), Number(older.currentStreakLength || 0))
-      : olderHasNewerActiveLesson
+      : olderHasNewerActiveLesson || olderHasFreezeProtectedStreak
         ? Number(older.currentStreakLength || 0)
         : Number(newer.currentStreakLength || 0),
     longestStreakDays: Math.max(
@@ -177,7 +183,9 @@ export function mergeStreakStats(existing, incoming) {
         )
       : olderHasNewerActiveLesson
         ? Number(older.numAvailableStreakCharges || 0)
-        : Number(newer.numAvailableStreakCharges || 0),
+        : olderHasFreezeProtectedStreak
+          ? Number(older.numAvailableStreakCharges || 0) - 1
+          : Number(newer.numAvailableStreakCharges || 0),
     canIncreaseStreak: olderLessonSameAsNewerRoll
       ? Boolean(newer.canIncreaseStreak && older.canIncreaseStreak)
       : Boolean(newer.canIncreaseStreak),

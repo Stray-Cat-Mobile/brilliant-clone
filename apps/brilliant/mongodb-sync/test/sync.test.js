@@ -403,10 +403,10 @@ test("Quiz normalizer fills missing non-optional fields and mergeStreakStats pre
         problemsAttemptedToday: 0,
         numAvailableStreakCharges: 0,
         lastLessonDay: "2026-12-12",
-        lastRolloverDay: "2026-12-15",
+        lastRolloverDay: "2026-12-16",
         recentDays: [{ id: "sun", shortLabel: "CN", completed: false, isFreezeUsed: false, isToday: false }],
       },
-      clientUpdatedAt: "2026-12-15T08:00:00.000Z",
+      clientUpdatedAt: "2026-12-16T08:00:00.000Z",
     }
   );
   assert.equal(merged.streakStats.canIncreaseStreak, true);
@@ -564,4 +564,48 @@ test("mergeUserSyncRecord preserves legacy streak and freezes when one side lack
   assert.equal(merged.streakStats.currentStreakLength, 4);
   assert.equal(merged.streakStats.numAvailableStreakCharges, 2);
   assert.equal(merged.streakStats.longestStreakDays, 4);
+});
+
+test("mergeUserSyncRecord preserves freeze-protected streak and consumes 1 charge across a 2-day gap", () => {
+  const existing = {
+    syncUserId: "u-freeze-gap",
+    deviceId: "ios-a",
+    user: { firstName: "Freeze", totalXP: 100 },
+    streakStats: {
+      currentStreakLength: 5,
+      longestStreakDays: 5,
+      historicLongestStreakDays: 5,
+      problemsAttemptedToday: 4,
+      numAvailableStreakCharges: 1,
+      canIncreaseStreak: false,
+      lastLessonDay: "2026-12-15",
+      lastRolloverDay: "2026-12-15",
+      recentDays: [{ id: "d1", shortLabel: "T2", completed: true, isFreezeUsed: false, isToday: false }],
+    },
+    clientUpdatedAt: "2026-12-15T12:00:00.000Z",
+    revision: 1,
+  };
+
+  const incoming = {
+    syncUserId: "u-freeze-gap",
+    deviceId: "ios-b",
+    user: { firstName: "Freeze", totalXP: 0 },
+    streakStats: {
+      currentStreakLength: 0,
+      longestStreakDays: 0,
+      historicLongestStreakDays: 0,
+      problemsAttemptedToday: 0,
+      numAvailableStreakCharges: 1,
+      canIncreaseStreak: true,
+      lastRolloverDay: "2026-12-17",
+      recentDays: [{ id: "d3", shortLabel: "T4", completed: false, isFreezeUsed: false, isToday: true }],
+    },
+    clientUpdatedAt: "2026-12-17T08:00:00.000Z",
+  };
+
+  const merged = mergeUserSyncRecord(existing, incoming, "2026-12-17T08:01:00.000Z");
+  assert.equal(merged.streakStats.currentStreakLength, 5);
+  assert.equal(merged.streakStats.numAvailableStreakCharges, 0);
+  assert.equal(merged.streakStats.lastRolloverDay, "2026-12-17");
+  assert.equal(merged.streakStats.lastLessonDay, "2026-12-15");
 });
