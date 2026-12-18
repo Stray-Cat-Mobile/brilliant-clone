@@ -478,3 +478,90 @@ test("MongoSyncStore.upsertUserSync retries stale revision conflicts and returns
     (err) => err?.statusCode === 409
   );
 });
+
+test("mergeUserSyncRecord preserves newer lastLessonDay on same-day rollover", () => {
+  const existing = {
+    syncUserId: "u-same-day",
+    deviceId: "ios-a",
+    user: { firstName: "A", totalXP: 50 },
+    streakStats: {
+      currentStreakLength: 3,
+      longestStreakDays: 3,
+      historicLongestStreakDays: 3,
+      problemsAttemptedToday: 5,
+      numAvailableStreakCharges: 1,
+      canIncreaseStreak: false,
+      lastLessonDay: "2026-12-17",
+      lastRolloverDay: "2026-12-17",
+      recentDays: [{ id: "d1", shortLabel: "T5", completed: true, isFreezeUsed: false, isToday: true }],
+    },
+    clientUpdatedAt: "2026-12-17T08:00:00.000Z",
+    revision: 1,
+  };
+
+  const incoming = {
+    syncUserId: "u-same-day",
+    deviceId: "ios-b",
+    user: { firstName: "A", totalXP: 50 },
+    streakStats: {
+      currentStreakLength: 2,
+      longestStreakDays: 2,
+      historicLongestStreakDays: 2,
+      problemsAttemptedToday: 0,
+      numAvailableStreakCharges: 1,
+      canIncreaseStreak: true,
+      lastLessonDay: "2026-12-16",
+      lastRolloverDay: "2026-12-17",
+      recentDays: [{ id: "d1", shortLabel: "T5", completed: false, isFreezeUsed: false, isToday: true }],
+    },
+    clientUpdatedAt: "2026-12-17T09:00:00.000Z",
+  };
+
+  const merged = mergeUserSyncRecord(existing, incoming, "2026-12-17T09:01:00.000Z");
+  assert.equal(merged.streakStats.lastRolloverDay, "2026-12-17");
+  assert.equal(merged.streakStats.lastLessonDay, "2026-12-17");
+  assert.equal(merged.streakStats.currentStreakLength, 3);
+  assert.equal(merged.streakStats.recentDays[0].completed, true);
+});
+
+test("mergeUserSyncRecord preserves legacy streak and freezes when one side lacks lastRolloverDay", () => {
+  const existingLegacy = {
+    syncUserId: "u-legacy",
+    deviceId: "ios-old",
+    user: { firstName: "Legacy", totalXP: 200 },
+    streakStats: {
+      currentStreakLength: 4,
+      longestStreakDays: 4,
+      historicLongestStreakDays: 4,
+      problemsAttemptedToday: 3,
+      numAvailableStreakCharges: 2,
+      canIncreaseStreak: false,
+      recentDays: [{ id: "d1", shortLabel: "T5", completed: true, isFreezeUsed: false, isToday: true }],
+    },
+    clientUpdatedAt: "2026-12-15T10:00:00.000Z",
+    revision: 1,
+  };
+
+  const incomingFreshInstall = {
+    syncUserId: "u-legacy",
+    deviceId: "ios-new",
+    user: { firstName: "Legacy", totalXP: 0 },
+    streakStats: {
+      currentStreakLength: 0,
+      longestStreakDays: 0,
+      historicLongestStreakDays: 0,
+      problemsAttemptedToday: 0,
+      numAvailableStreakCharges: 1,
+      canIncreaseStreak: true,
+      lastRolloverDay: "2026-12-17",
+      recentDays: [{ id: "d1", shortLabel: "T5", completed: false, isFreezeUsed: false, isToday: true }],
+    },
+    clientUpdatedAt: "2026-12-17T10:00:00.000Z",
+  };
+
+  const merged = mergeUserSyncRecord(existingLegacy, incomingFreshInstall, "2026-12-17T10:01:00.000Z");
+  assert.equal(merged.streakStats.lastRolloverDay, "2026-12-17");
+  assert.equal(merged.streakStats.currentStreakLength, 4);
+  assert.equal(merged.streakStats.numAvailableStreakCharges, 2);
+  assert.equal(merged.streakStats.longestStreakDays, 4);
+});

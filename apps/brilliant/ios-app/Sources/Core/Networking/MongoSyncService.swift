@@ -441,6 +441,7 @@ public enum MongoSyncMergeEngine {
         let lLesson = local.lastLessonDay ?? ""
         let rLesson = remote.lastLessonDay ?? ""
         let latestLesson = [lLesson, rLesson].filter { !$0.isEmpty }.max()
+        let olderIsLegacyPreRollover = (older.lastRolloverDay ?? "").isEmpty
         let olderLessonSameAsNewerRoll = (older.lastLessonDay != nil && older.lastLessonDay == newer.lastRolloverDay)
         let olderLessonWithinActiveWindow: Bool = {
             guard let nDate = parseDayKeyUTC(newer.lastRolloverDay),
@@ -452,15 +453,18 @@ public enum MongoSyncMergeEngine {
         let olderHasNewerActiveLesson = olderLessonWithinActiveWindow && (older.lastLessonDay ?? "") > (newer.lastLessonDay ?? "")
 
         var streak = newer
-        streak.currentStreakLength = olderHasNewerActiveLesson ? older.currentStreakLength : newer.currentStreakLength
+        if olderIsLegacyPreRollover {
+            streak.currentStreakLength = max(newer.currentStreakLength, older.currentStreakLength)
+            streak.numAvailableStreakCharges = max(newer.numAvailableStreakCharges, older.numAvailableStreakCharges)
+        } else {
+            streak.currentStreakLength = olderHasNewerActiveLesson ? older.currentStreakLength : newer.currentStreakLength
+            streak.numAvailableStreakCharges = olderHasNewerActiveLesson ? older.numAvailableStreakCharges : newer.numAvailableStreakCharges
+        }
         streak.longestStreakDays = max(local.longestStreakDays, remote.longestStreakDays)
         streak.historicLongestStreakDays = max(local.historicLongestStreakDays, remote.historicLongestStreakDays)
         streak.problemsAttemptedToday = olderLessonSameAsNewerRoll
             ? max(newer.problemsAttemptedToday, older.problemsAttemptedToday)
             : newer.problemsAttemptedToday
-        streak.numAvailableStreakCharges = olderHasNewerActiveLesson
-            ? older.numAvailableStreakCharges
-            : newer.numAvailableStreakCharges
         streak.canIncreaseStreak = olderLessonSameAsNewerRoll
             ? (newer.canIncreaseStreak && older.canIncreaseStreak)
             : newer.canIncreaseStreak

@@ -102,8 +102,12 @@ export function mergeStreakStats(existing, incoming) {
     }
   }
 
+  const aLesson = typeof existing.lastLessonDay === "string" ? existing.lastLessonDay : "";
+  const bLesson = typeof incoming.lastLessonDay === "string" ? incoming.lastLessonDay : "";
+  const latestLessonDay = aLesson >= bLesson ? aLesson : bLesson;
+
   if (sameRolloverDay) {
-    return {
+    const out = {
       ...existing,
       ...incoming,
       currentStreakLength: Math.max(
@@ -129,11 +133,13 @@ export function mergeStreakStats(existing, incoming) {
       canIncreaseStreak: Boolean(existing.canIncreaseStreak && incoming.canIncreaseStreak),
       recentDays: mergedDays,
     };
+    if (latestLessonDay) out.lastLessonDay = latestLessonDay;
+    return out;
   }
 
-  const aLesson = typeof existing.lastLessonDay === "string" ? existing.lastLessonDay : "";
-  const bLesson = typeof incoming.lastLessonDay === "string" ? incoming.lastLessonDay : "";
-  const latestLessonDay = aLesson >= bLesson ? aLesson : bLesson;
+  const olderIsLegacyPreRollover = !(
+    typeof older.lastRolloverDay === "string" && older.lastRolloverDay.length > 0
+  );
   const olderLessonSameAsNewerRoll =
     typeof older.lastLessonDay === "string" && older.lastLessonDay === newer.lastRolloverDay;
   const newerRollMs = parseDayKeyUtcMs(newer.lastRolloverDay);
@@ -148,9 +154,11 @@ export function mergeStreakStats(existing, incoming) {
   return {
     ...older,
     ...newer,
-    currentStreakLength: olderHasNewerActiveLesson
-      ? Number(older.currentStreakLength || 0)
-      : Number(newer.currentStreakLength || 0),
+    currentStreakLength: olderIsLegacyPreRollover
+      ? Math.max(Number(newer.currentStreakLength || 0), Number(older.currentStreakLength || 0))
+      : olderHasNewerActiveLesson
+        ? Number(older.currentStreakLength || 0)
+        : Number(newer.currentStreakLength || 0),
     longestStreakDays: Math.max(
       Number(existing.longestStreakDays || 0),
       Number(incoming.longestStreakDays || 0)
@@ -162,9 +170,14 @@ export function mergeStreakStats(existing, incoming) {
     problemsAttemptedToday: olderLessonSameAsNewerRoll
       ? Math.max(Number(newer.problemsAttemptedToday || 0), Number(older.problemsAttemptedToday || 0))
       : Number(newer.problemsAttemptedToday || 0),
-    numAvailableStreakCharges: olderHasNewerActiveLesson
-      ? Number(older.numAvailableStreakCharges || 0)
-      : Number(newer.numAvailableStreakCharges || 0),
+    numAvailableStreakCharges: olderIsLegacyPreRollover
+      ? Math.max(
+          Number(newer.numAvailableStreakCharges || 0),
+          Number(older.numAvailableStreakCharges || 0)
+        )
+      : olderHasNewerActiveLesson
+        ? Number(older.numAvailableStreakCharges || 0)
+        : Number(newer.numAvailableStreakCharges || 0),
     canIncreaseStreak: olderLessonSameAsNewerRoll
       ? Boolean(newer.canIncreaseStreak && older.canIncreaseStreak)
       : Boolean(newer.canIncreaseStreak),
