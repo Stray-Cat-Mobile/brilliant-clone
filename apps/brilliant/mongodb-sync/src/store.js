@@ -124,21 +124,35 @@ export class MongoSyncStore {
   }
 
   async upsertUserSync(syncUserId, payload) {
-    const existing = await this.getUserSync(syncUserId);
-    const merged = mergeUserSyncRecord(existing, { ...payload, syncUserId });
-    await this.db.collection("users").updateOne(
-      { syncUserId },
-      { $set: merged },
-      { upsert: true }
-    );
-    await this.db.collection("sync_logs").insertOne({
-      action: "user_sync",
-      syncUserId,
-      deviceId: merged.deviceId || "",
-      revision: merged.revision,
-      createdAt: new Date(),
-    });
-    return merged;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const existing = await this.getUserSync(syncUserId);
+      const merged = mergeUserSyncRecord(existing, { ...payload, syncUserId });
+      const filter = existing
+        ? { syncUserId, revision: existing.revision }
+        : { syncUserId, revision: { $exists: false } };
+      try {
+        const res = await this.db.collection("users").updateOne(
+          filter,
+          { $set: merged },
+          { upsert: !existing }
+        );
+        if (res.matchedCount > 0 || res.upsertedCount > 0) {
+          await this.db.collection("sync_logs").insertOne({
+            action: "user_sync",
+            syncUserId,
+            deviceId: merged.deviceId || "",
+            revision: merged.revision,
+            createdAt: new Date(),
+          });
+          return merged;
+        }
+      } catch (err) {
+        if (err?.code !== 11000) {
+          throw err;
+        }
+      }
+    }
+    throw Object.assign(new Error("Concurrent sync conflict, please retry"), { statusCode: 409 });
   }
 
   async deleteUserSync(syncUserId) {

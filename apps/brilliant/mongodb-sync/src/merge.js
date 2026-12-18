@@ -45,40 +45,133 @@ export function mergeSubjectStats(existing = {}, incoming = {}) {
   return merged;
 }
 
+function parseDayKeyUtcMs(dayKey) {
+  if (typeof dayKey !== "string") return null;
+  const m = dayKey.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+
+function mondayWeekStartMs(dayKey) {
+  const ms = parseDayKeyUtcMs(dayKey);
+  if (ms === null) return null;
+  const d = new Date(ms);
+  const weekdayMon0 = (d.getUTCDay() + 6) % 7;
+  return ms - weekdayMon0 * 86_400_000;
+}
+
 export function mergeStreakStats(existing, incoming) {
   if (!existing) return incoming || null;
   if (!incoming) return existing;
 
-  const existingDays = Array.isArray(existing.recentDays) ? existing.recentDays : [];
-  const incomingDays = Array.isArray(incoming.recentDays) ? incoming.recentDays : [];
-  const incomingById = new Map(incomingDays.map((d) => [d.id, d]));
+  const aRoll = typeof existing.lastRolloverDay === "string" ? existing.lastRolloverDay : "";
+  const bRoll = typeof incoming.lastRolloverDay === "string" ? incoming.lastRolloverDay : "";
+  const sameRolloverDay = aRoll === bRoll;
 
-  const mergedDays = existingDays.map((d) => {
-    const other = incomingById.get(d.id);
-    if (!other) return d;
-    return {
-      ...d,
-      ...other,
-      completed: Boolean(d.completed || other.completed),
-      isFreezeUsed: Boolean(d.isFreezeUsed || other.isFreezeUsed),
-    };
-  });
+  const incomingHasNewerRollover = bRoll > aRoll;
+  const newer = incomingHasNewerRollover ? incoming : existing;
+  const older = incomingHasNewerRollover ? existing : incoming;
 
-  // Add any days present in incoming that were not in existing
-  const existingIds = new Set(existingDays.map((d) => d.id));
-  for (const d of incomingDays) {
-    if (!existingIds.has(d.id)) {
-      mergedDays.push(d);
+  const newerWeek = mondayWeekStartMs(newer.lastRolloverDay);
+  const olderWeek = mondayWeekStartMs(older.lastRolloverDay);
+  const sameWeek =
+    sameRolloverDay ||
+    (newerWeek !== null && olderWeek !== null && newerWeek === olderWeek);
+
+  const newerDays = Array.isArray(newer.recentDays) ? newer.recentDays : [];
+  const olderDays = Array.isArray(older.recentDays) ? older.recentDays : [];
+  const olderById = new Map(olderDays.map((d) => [d.id, d]));
+
+  let mergedDays = newerDays;
+  if (sameWeek) {
+    const newerIds = new Set(newerDays.map((d) => d.id));
+    mergedDays = newerDays.map((d) => {
+      const other = olderById.get(d.id);
+      if (!other) return d;
+      return {
+        ...other,
+        ...d,
+        completed: Boolean(d.completed || other.completed),
+        isFreezeUsed: Boolean(d.isFreezeUsed || other.isFreezeUsed),
+      };
+    });
+    for (const d of olderDays) {
+      if (!newerIds.has(d.id)) {
+        mergedDays.push(d);
+      }
     }
   }
 
+  const aLesson = typeof existing.lastLessonDay === "string" ? existing.lastLessonDay : "";
+  const bLesson = typeof incoming.lastLessonDay === "string" ? incoming.lastLessonDay : "";
+  const latestLessonDay = aLesson >= bLesson ? aLesson : bLesson;
+
+  if (sameRolloverDay) {
+    const aCharges = Number(existing.numAvailableStreakCharges || 0);
+    const bCharges = Number(incoming.numAvailableStreakCharges || 0);
+    const aStreak = Number(existing.currentStreakLength || 0);
+    const bStreak = Number(incoming.currentStreakLength || 0);
+    let mergedCharges;
+    if (aLesson !== bLesson) {
+      mergedCharges = aLesson > bLesson ? aCharges : bCharges;
+    } else if (aStreak !== bStreak) {
+      mergedCharges = aStreak > bStreak ? aCharges : bCharges;
+    } else {
+      mergedCharges = Math.max(aCharges, bCharges);
+    }
+
+    const out = {
+      ...existing,
+      ...incoming,
+      currentStreakLength: Math.max(aStreak, bStreak),
+      longestStreakDays: Math.max(
+        Number(existing.longestStreakDays || 0),
+        Number(incoming.longestStreakDays || 0)
+      ),
+      historicLongestStreakDays: Math.max(
+        Number(existing.historicLongestStreakDays || 0),
+        Number(incoming.historicLongestStreakDays || 0)
+      ),
+      problemsAttemptedToday: Math.max(
+        Number(existing.problemsAttemptedToday || 0),
+        Number(incoming.problemsAttemptedToday || 0)
+      ),
+      numAvailableStreakCharges: mergedCharges,
+      canIncreaseStreak: Boolean(existing.canIncreaseStreak && incoming.canIncreaseStreak),
+      recentDays: mergedDays,
+    };
+    if (latestLessonDay) out.lastLessonDay = latestLessonDay;
+    return out;
+  }
+
+  const olderIsLegacyPreRollover = !(
+    typeof older.lastRolloverDay === "string" && older.lastRolloverDay.length > 0
+  );
+  const olderLessonSameAsNewerRoll =
+    typeof older.lastLessonDay === "string" && older.lastLessonDay === newer.lastRolloverDay;
+  const newerRollMs = parseDayKeyUtcMs(newer.lastRolloverDay);
+  const olderLessonMs = parseDayKeyUtcMs(older.lastLessonDay);
+  const olderLessonDeltaMs =
+    newerRollMs !== null && olderLessonMs !== null ? newerRollMs - olderLessonMs : null;
+  const olderLessonGreater =
+    typeof older.lastLessonDay === "string" &&
+    older.lastLessonDay > (typeof newer.lastLessonDay === "string" ? newer.lastLessonDay : "");
+  const olderHasNewerActiveLesson =
+    olderLessonGreater && olderLessonDeltaMs !== null && olderLessonDeltaMs <= 86_400_000;
+  const olderHasFreezeProtectedStreak =
+    olderLessonGreater &&
+    olderLessonDeltaMs === 172_800_000 &&
+    Number(older.currentStreakLength || 0) > 0 &&
+    Number(older.numAvailableStreakCharges || 0) > 0;
+
   return {
-    ...existing,
-    ...incoming,
-    currentStreakLength: Math.max(
-      Number(existing.currentStreakLength || 0),
-      Number(incoming.currentStreakLength || 0)
-    ),
+    ...older,
+    ...newer,
+    currentStreakLength: olderIsLegacyPreRollover
+      ? Math.max(Number(newer.currentStreakLength || 0), Number(older.currentStreakLength || 0))
+      : olderHasNewerActiveLesson || olderHasFreezeProtectedStreak
+        ? Number(older.currentStreakLength || 0)
+        : Number(newer.currentStreakLength || 0),
     longestStreakDays: Math.max(
       Number(existing.longestStreakDays || 0),
       Number(incoming.longestStreakDays || 0)
@@ -87,15 +180,24 @@ export function mergeStreakStats(existing, incoming) {
       Number(existing.historicLongestStreakDays || 0),
       Number(incoming.historicLongestStreakDays || 0)
     ),
-    problemsAttemptedToday: Math.max(
-      Number(existing.problemsAttemptedToday || 0),
-      Number(incoming.problemsAttemptedToday || 0)
-    ),
-    numAvailableStreakCharges: Math.max(
-      Number(existing.numAvailableStreakCharges || 0),
-      Number(incoming.numAvailableStreakCharges || 0)
-    ),
-    canIncreaseStreak: Boolean(existing.canIncreaseStreak && incoming.canIncreaseStreak),
+    problemsAttemptedToday: olderLessonSameAsNewerRoll
+      ? Math.max(Number(newer.problemsAttemptedToday || 0), Number(older.problemsAttemptedToday || 0))
+      : Number(newer.problemsAttemptedToday || 0),
+    numAvailableStreakCharges: olderIsLegacyPreRollover
+      ? Math.max(
+          Number(newer.numAvailableStreakCharges || 0),
+          Number(older.numAvailableStreakCharges || 0)
+        )
+      : olderHasNewerActiveLesson
+        ? Number(older.numAvailableStreakCharges || 0)
+        : olderHasFreezeProtectedStreak
+          ? Number(older.numAvailableStreakCharges || 0) - 1
+          : Number(newer.numAvailableStreakCharges || 0),
+    canIncreaseStreak: olderLessonSameAsNewerRoll
+      ? Boolean(newer.canIncreaseStreak && older.canIncreaseStreak)
+      : Boolean(newer.canIncreaseStreak),
+    lastLessonDay: latestLessonDay || undefined,
+    lastRolloverDay: newer.lastRolloverDay,
     recentDays: mergedDays,
   };
 }
@@ -126,16 +228,46 @@ export function mergeCourseProgress(existing = {}, incoming = {}) {
   return merged;
 }
 
+const ALLOWED_USER_FIELDS = [
+  "id",
+  "username",
+  "firstName",
+  "lastName",
+  "email",
+  "age",
+  "avatarColorScheme",
+  "isPremium",
+  "isProvisional",
+  "isStaff",
+  "enableSoundEffects",
+  "enableHaptics",
+  "hasUnlockedLeagues",
+  "xpNeededToJoinLeagues",
+  "welcomeToLeaguesDismissed",
+  "totalXP",
+];
+
+function pickAllowedUserFields(raw) {
+  if (!raw || typeof raw !== "object") return {};
+  const picked = {};
+  for (const key of ALLOWED_USER_FIELDS) {
+    if (Object.prototype.hasOwnProperty.call(raw, key) && raw[key] !== undefined) {
+      picked[key] = raw[key];
+    }
+  }
+  return picked;
+}
+
 export function mergeUserSyncRecord(existing, incoming, nowIso = new Date().toISOString()) {
   if (!incoming || typeof incoming !== "object") {
     throw new Error("Invalid user sync payload");
   }
 
   if (incoming.forceReset === true || !existing) {
-    const cleanUser = incoming.user ? { ...incoming.user } : {};
+    const cleanUser = pickAllowedUserFields(incoming.user);
     return {
       syncUserId: incoming.syncUserId,
-      deviceId: incoming.deviceId || existing?.deviceId || "",
+      deviceId: typeof incoming.deviceId === "string" ? incoming.deviceId : existing?.deviceId || "",
       user: cleanUser,
       nuxChoices: incoming.nuxChoices || existing?.nuxChoices || {},
       streakStats: incoming.streakStats || existing?.streakStats || {},
@@ -155,12 +287,12 @@ export function mergeUserSyncRecord(existing, incoming, nowIso = new Date().toIS
   const incomingNewer =
     parseIsoDateMs(incoming.clientUpdatedAt) >= parseIsoDateMs(existing.clientUpdatedAt);
 
-  const primaryProfile = incomingNewer ? incoming.user : existing.user;
-  const secondaryProfile = incomingNewer ? existing.user : incoming.user;
+  const primaryProfile = pickAllowedUserFields(incomingNewer ? incoming.user : existing.user);
+  const secondaryProfile = pickAllowedUserFields(incomingNewer ? existing.user : incoming.user);
 
   const mergedUser = {
-    ...(secondaryProfile || {}),
-    ...(primaryProfile || {}),
+    ...secondaryProfile,
+    ...primaryProfile,
     totalXP: Math.max(
       Number(existing.user?.totalXP || 0),
       Number(incoming.user?.totalXP || 0)

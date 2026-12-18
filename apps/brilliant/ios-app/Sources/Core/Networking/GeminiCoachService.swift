@@ -123,8 +123,9 @@ public actor GeminiCoachService {
         if cfg.isDirectConfigured {
             let prompt = """
             Tạo đúng \(clampedCount) câu hỏi trắc nghiệm luyện trí não ngắn gọn bằng tiếng Việt cho chủ đề: \(subjectLabel).
+            Bắt buộc bắt đầu trường title bằng đúng 1 trong 4 nhãn: [Toán], [Lý], [Hoá], hoặc [Sinh].
             Trả về JSON array hợp lệ theo đúng cấu trúc:
-            [{"id":"ai-1","title":"Tiêu đề ngắn","prompt":"Nội dung câu hỏi","visualDiagramText":null,"hint":"Gợi ý ngắn","explanation":"Giải thích đáp án đúng","options":[{"id":"a","text":"Lựa chọn A","isCorrect":false},{"id":"b","text":"Lựa chọn B","isCorrect":true},{"id":"c","text":"Lựa chọn C","isCorrect":false},{"id":"d","text":"Lựa chọn D","isCorrect":false}]}]
+            [{"id":"ai-1","title":"[Toán] Tiêu đề ngắn","prompt":"Nội dung câu hỏi","visualDiagramText":null,"hint":"Gợi ý ngắn","explanation":"Giải thích đáp án đúng","options":[{"id":"a","text":"Lựa chọn A","isCorrect":false},{"id":"b","text":"Lựa chọn B","isCorrect":true},{"id":"c","text":"Lựa chọn C","isCorrect":false},{"id":"d","text":"Lựa chọn D","isCorrect":false}]}]
             Mỗi câu bắt buộc có đúng 4 options và đúng 1 option có isCorrect=true.
             """
             let jsonText = try await callDirectGemini(prompt: prompt, expectJSON: true, config: cfg)

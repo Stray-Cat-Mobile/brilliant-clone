@@ -341,25 +341,7 @@ public enum MongoSyncMergeEngine {
         merged.completedLessonsCount = max(local.completedLessonsCount, remote.completedLessonsCount)
         merged.bestCombo = max(local.bestCombo, remote.bestCombo)
 
-        // Merge streak stats
-        var streak = remoteIsNewer ? remote.streakStats : local.streakStats
-        streak.currentStreakLength = max(local.streakStats.currentStreakLength, remote.streakStats.currentStreakLength)
-        streak.longestStreakDays = max(local.streakStats.longestStreakDays, remote.streakStats.longestStreakDays)
-        streak.historicLongestStreakDays = max(local.streakStats.historicLongestStreakDays, remote.streakStats.historicLongestStreakDays)
-        streak.problemsAttemptedToday = max(local.streakStats.problemsAttemptedToday, remote.streakStats.problemsAttemptedToday)
-        streak.numAvailableStreakCharges = max(local.streakStats.numAvailableStreakCharges, remote.streakStats.numAvailableStreakCharges)
-        streak.canIncreaseStreak = local.streakStats.canIncreaseStreak && remote.streakStats.canIncreaseStreak
-
-        let localDaysById = Dictionary(uniqueKeysWithValues: local.streakStats.recentDays.map { ($0.id, $0) })
-        let remoteDaysById = Dictionary(uniqueKeysWithValues: remote.streakStats.recentDays.map { ($0.id, $0) })
-        streak.recentDays = streak.recentDays.map { day in
-            var updated = day
-            let lCompleted = localDaysById[day.id]?.completed ?? false
-            let rCompleted = remoteDaysById[day.id]?.completed ?? false
-            updated.completed = day.completed || lCompleted || rCompleted
-            return updated
-        }
-        merged.streakStats = streak
+        merged.streakStats = mergeStreakStats(local: local.streakStats, remote: remote.streakStats)
 
         // Merge subject stats
         var mergedSubjects = local.subjectStats
@@ -405,6 +387,132 @@ public enum MongoSyncMergeEngine {
         }
 
         return merged
+    }
+
+    public static func mergeStreakStats(local: StreakStats, remote: StreakStats) -> StreakStats {
+        let lRoll = local.lastRolloverDay ?? ""
+        let rRoll = remote.lastRolloverDay ?? ""
+        let sameRolloverDay = (lRoll == rRoll)
+
+        let remoteHasNewerRollover = rRoll > lRoll
+        let newer = remoteHasNewerRollover ? remote : local
+        let older = remoteHasNewerRollover ? local : remote
+
+        let sameWeek: Bool = {
+            if sameRolloverDay { return true }
+            guard let nWeek = mondayWeekStartKey(newer.lastRolloverDay),
+                  let oWeek = mondayWeekStartKey(older.lastRolloverDay) else {
+                return false
+            }
+            return nWeek == oWeek
+        }()
+
+        let olderDaysById = Dictionary(uniqueKeysWithValues: older.recentDays.map { ($0.id, $0) })
+        var mergedDays: [StreakDay] = newer.recentDays
+        if sameWeek {
+            let newerIds = Set(newer.recentDays.map(\.id))
+            mergedDays = newer.recentDays.map { day in
+                var updated = day
+                if let oDay = olderDaysById[day.id] {
+                    updated.completed = day.completed || oDay.completed
+                    updated.isFreezeUsed = day.isFreezeUsed || oDay.isFreezeUsed
+                }
+                return updated
+            }
+            for oDay in older.recentDays where !newerIds.contains(oDay.id) {
+                mergedDays.append(oDay)
+            }
+        }
+
+        let lLesson = local.lastLessonDay ?? ""
+        let rLesson = remote.lastLessonDay ?? ""
+        let latestLesson = [lLesson, rLesson].filter { !$0.isEmpty }.max()
+
+        if sameRolloverDay {
+            var streak = newer
+            streak.currentStreakLength = max(local.currentStreakLength, remote.currentStreakLength)
+            streak.longestStreakDays = max(local.longestStreakDays, remote.longestStreakDays)
+            streak.historicLongestStreakDays = max(local.historicLongestStreakDays, remote.historicLongestStreakDays)
+            streak.problemsAttemptedToday = max(local.problemsAttemptedToday, remote.problemsAttemptedToday)
+            if lLesson != rLesson {
+                streak.numAvailableStreakCharges = lLesson > rLesson
+                    ? local.numAvailableStreakCharges
+                    : remote.numAvailableStreakCharges
+            } else if local.currentStreakLength != remote.currentStreakLength {
+                streak.numAvailableStreakCharges = local.currentStreakLength > remote.currentStreakLength
+                    ? local.numAvailableStreakCharges
+                    : remote.numAvailableStreakCharges
+            } else {
+                streak.numAvailableStreakCharges = max(local.numAvailableStreakCharges, remote.numAvailableStreakCharges)
+            }
+            streak.canIncreaseStreak = local.canIncreaseStreak && remote.canIncreaseStreak
+            streak.lastLessonDay = latestLesson
+            streak.lastRolloverDay = newer.lastRolloverDay
+            streak.recentDays = mergedDays
+            return streak
+        }
+
+        let olderIsLegacyPreRollover = (older.lastRolloverDay ?? "").isEmpty
+        let olderLessonSameAsNewerRoll = (older.lastLessonDay != nil && older.lastLessonDay == newer.lastRolloverDay)
+        let olderLessonDeltaSeconds: TimeInterval? = {
+            guard let nDate = parseDayKeyUTC(newer.lastRolloverDay),
+                  let oDate = parseDayKeyUTC(older.lastLessonDay) else {
+                return nil
+            }
+            return nDate.timeIntervalSince(oDate)
+        }()
+        let olderLessonGreater = (older.lastLessonDay ?? "") > (newer.lastLessonDay ?? "")
+        let olderHasNewerActiveLesson = olderLessonGreater && (olderLessonDeltaSeconds.map { $0 <= 86_400 } ?? false)
+        let olderHasFreezeProtectedStreak = olderLessonGreater
+            && olderLessonDeltaSeconds == 172_800
+            && older.currentStreakLength > 0
+            && older.numAvailableStreakCharges > 0
+
+        var streak = newer
+        if olderIsLegacyPreRollover {
+            streak.currentStreakLength = max(newer.currentStreakLength, older.currentStreakLength)
+            streak.numAvailableStreakCharges = max(newer.numAvailableStreakCharges, older.numAvailableStreakCharges)
+        } else if olderHasNewerActiveLesson {
+            streak.currentStreakLength = older.currentStreakLength
+            streak.numAvailableStreakCharges = older.numAvailableStreakCharges
+        } else if olderHasFreezeProtectedStreak {
+            streak.currentStreakLength = older.currentStreakLength
+            streak.numAvailableStreakCharges = older.numAvailableStreakCharges - 1
+        } else {
+            streak.currentStreakLength = newer.currentStreakLength
+            streak.numAvailableStreakCharges = newer.numAvailableStreakCharges
+        }
+        streak.longestStreakDays = max(local.longestStreakDays, remote.longestStreakDays)
+        streak.historicLongestStreakDays = max(local.historicLongestStreakDays, remote.historicLongestStreakDays)
+        streak.problemsAttemptedToday = olderLessonSameAsNewerRoll
+            ? max(newer.problemsAttemptedToday, older.problemsAttemptedToday)
+            : newer.problemsAttemptedToday
+        streak.canIncreaseStreak = olderLessonSameAsNewerRoll
+            ? (newer.canIncreaseStreak && older.canIncreaseStreak)
+            : newer.canIncreaseStreak
+        streak.lastLessonDay = latestLesson
+        streak.lastRolloverDay = newer.lastRolloverDay
+        streak.recentDays = mergedDays
+        return streak
+    }
+
+    private static func parseDayKeyUTC(_ dayKey: String?) -> Date? {
+        guard let dayKey, !dayKey.isEmpty else { return nil }
+        let parts = dayKey.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return nil }
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(secondsFromGMT: 0)!
+        return cal.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2]))
+    }
+
+    private static func mondayWeekStartKey(_ dayKey: String?) -> String? {
+        guard let date = parseDayKeyUTC(dayKey) else { return nil }
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(secondsFromGMT: 0)!
+        let weekdayMon0 = (cal.component(.weekday, from: date) + 5) % 7
+        guard let monday = cal.date(byAdding: .day, value: -weekdayMon0, to: date) else { return nil }
+        let comps = cal.dateComponents([.year, .month, .day], from: monday)
+        return String(format: "%04d-%02d-%02d", comps.year ?? 2026, comps.month ?? 1, comps.day ?? 1)
     }
 }
 

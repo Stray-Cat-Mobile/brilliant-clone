@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createSyncServer } from "../src/server.js";
-import { InMemorySyncStore } from "../src/store.js";
+import { InMemorySyncStore, MongoSyncStore } from "../src/store.js";
 import { mergeUserSyncRecord } from "../src/merge.js";
 
 async function startTestServer(apiKey = "") {
@@ -243,4 +243,412 @@ test("Gemini AI explain and generate-quiz routes work with mocked Gemini fetcher
   assert.equal(quizJson.ok, true);
   assert.equal(quizJson.steps.length, 1);
   assert.equal(quizJson.steps[0].options.filter((o) => o.isCorrect).length, 1);
+});
+
+test("Server strips markdown fences, enforces AI rate limits, and whitelists user fields", async (t) => {
+  const store = new InMemorySyncStore();
+  let mode = "fenced";
+  const mockFetcher = async () => {
+    const text =
+      mode === "fenced"
+        ? "```json\n" +
+          JSON.stringify([
+            {
+              id: "ai-f1",
+              title: "[Lý] Vận tốc",
+              prompt: "Đi 60 km trong 2 giờ, vận tốc là?",
+              hint: "v = s / t",
+              explanation: "60 / 2 = 30 km/h.",
+              options: [
+                { id: "a", text: "20 km/h", isCorrect: false },
+                { id: "b", text: "30 km/h", isCorrect: true },
+              ],
+            },
+          ]) +
+          "\n```"
+        : "not json at all";
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({ candidates: [{ content: { parts: [{ text }] } }] }),
+    };
+  };
+
+  const server = createSyncServer({
+    store,
+    geminiApiKey: "mock-key",
+    geminiFetcher: mockFetcher,
+    aiRateLimitPerMin: 2,
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+
+  // 1. Markdown-fenced JSON succeeds
+  const res1 = await fetch(`${baseUrl}/api/v1/ai/generate-quiz`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ subject: "Vật lý", count: 1 }),
+  });
+  assert.equal(res1.status, 200);
+  const json1 = await res1.json();
+  assert.equal(json1.steps[0].id, "ai-f1");
+
+  // 2. Malformed Gemini JSON returns 502 instead of crashing with 500
+  mode = "invalid";
+  const res2 = await fetch(`${baseUrl}/api/v1/ai/generate-quiz`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ subject: "Vật lý", count: 1 }),
+  });
+  assert.equal(res2.status, 502);
+
+  // 3. 3rd AI call within 1 minute hits 429 rate limit
+  const res3 = await fetch(`${baseUrl}/api/v1/ai/generate-quiz`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ subject: "Vật lý", count: 1 }),
+  });
+  assert.equal(res3.status, 429);
+
+  // 4. Unexpected user keys are stripped by mergeUserSyncRecord whitelist
+  const merged = mergeUserSyncRecord(null, {
+    syncUserId: "u-safe",
+    user: { firstName: "Mèo", totalXP: 10, injectedAdminFlag: true, $where: "bad" },
+  });
+  assert.equal(merged.user.firstName, "Mèo");
+  assert.equal(merged.user.injectedAdminFlag, undefined);
+  assert.equal(merged.user.$where, undefined);
+});
+
+test("Quiz normalizer fills missing non-optional fields and mergeStreakStats preserves day-2 rollover", async (t) => {
+  const store = new InMemorySyncStore();
+  const mockFetcher = async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({
+      candidates: [
+        {
+          content: {
+            parts: [
+              {
+                text: JSON.stringify([
+                  {
+                    prompt: "2 + 2 = ?",
+                    hint: null,
+                    options: [{ text: "3" }, { text: "4", isCorrect: true }],
+                  },
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    }),
+  });
+
+  const server = createSyncServer({
+    store,
+    geminiApiKey: "mock-key",
+    geminiFetcher: mockFetcher,
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  const res = await fetch(`${baseUrl}/api/v1/ai/generate-quiz`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ subject: "Toán học", count: 1 }),
+  });
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  const step = data.steps[0];
+  assert.equal(typeof step.id, "string");
+  assert.equal(typeof step.title, "string");
+  assert.equal(typeof step.hint, "string");
+  assert.equal(typeof step.explanation, "string");
+  assert.equal(step.options[0].id, "opt-1-1");
+  assert.equal(step.options[0].isCorrect, false);
+  assert.equal(step.options[1].isCorrect, true);
+
+  // Rollover merge check across week boundary
+  const merged = mergeUserSyncRecord(
+    {
+      syncUserId: "u-roll",
+      user: { totalXP: 50 },
+      streakStats: {
+        currentStreakLength: 3,
+        longestStreakDays: 3,
+        historicLongestStreakDays: 3,
+        canIncreaseStreak: false,
+        problemsAttemptedToday: 8,
+        numAvailableStreakCharges: 1,
+        lastLessonDay: "2026-12-13",
+        lastRolloverDay: "2026-12-13",
+        recentDays: [{ id: "sun", shortLabel: "CN", completed: true, isFreezeUsed: false, isToday: true }],
+      },
+      clientUpdatedAt: "2026-12-13T10:00:00.000Z",
+      revision: 1,
+    },
+    {
+      syncUserId: "u-roll",
+      user: { totalXP: 50 },
+      streakStats: {
+        currentStreakLength: 0,
+        longestStreakDays: 3,
+        historicLongestStreakDays: 3,
+        canIncreaseStreak: true,
+        problemsAttemptedToday: 0,
+        numAvailableStreakCharges: 0,
+        lastLessonDay: "2026-12-12",
+        lastRolloverDay: "2026-12-16",
+        recentDays: [{ id: "sun", shortLabel: "CN", completed: false, isFreezeUsed: false, isToday: false }],
+      },
+      clientUpdatedAt: "2026-12-16T08:00:00.000Z",
+    }
+  );
+  assert.equal(merged.streakStats.canIncreaseStreak, true);
+  assert.equal(merged.streakStats.problemsAttemptedToday, 0);
+  assert.equal(merged.streakStats.currentStreakLength, 0);
+  assert.equal(merged.streakStats.recentDays[0].completed, false);
+});
+
+test("MongoSyncStore.upsertUserSync retries stale revision conflicts and returns 409 on persistent E11000", async () => {
+  const store = new MongoSyncStore({ uri: "mongodb://unused", dbName: "test" });
+  let reads = 0;
+  let updates = 0;
+  const insertedLogs = [];
+
+  store.db = {
+    collection(name) {
+      if (name === "sync_logs") {
+        return {
+          insertOne: async (doc) => insertedLogs.push(doc),
+        };
+      }
+      return {
+        findOne: async () => {
+          reads += 1;
+          // Attempt 1 sees rev 1, attempt 2 sees rev 2
+          return {
+            syncUserId: "u-lock",
+            user: { totalXP: reads === 1 ? 10 : 50 },
+            revision: reads,
+            clientUpdatedAt: "2026-12-17T00:00:00.000Z",
+          };
+        },
+        updateOne: async (filter) => {
+          updates += 1;
+          if (filter.revision === 1) {
+            return { matchedCount: 0, upsertedCount: 0 }; // simulate concurrent bump
+          }
+          return { matchedCount: 1, upsertedCount: 0 };
+        },
+      };
+    },
+  };
+
+  const merged = await store.upsertUserSync("u-lock", {
+    user: { totalXP: 20 },
+    clientUpdatedAt: "2026-12-17T01:00:00.000Z",
+  });
+  assert.equal(updates, 2);
+  assert.equal(merged.user.totalXP, 50);
+  assert.equal(merged.revision, 3);
+  assert.equal(insertedLogs.length, 1);
+
+  // Persistent E11000 on initial insert throws statusCode 409 after 3 attempts
+  store.db = {
+    collection() {
+      return {
+        findOne: async () => null,
+        updateOne: async () => {
+          const err = new Error("duplicate key");
+          err.code = 11000;
+          throw err;
+        },
+      };
+    },
+  };
+
+  await assert.rejects(
+    () => store.upsertUserSync("u-dup", { user: { totalXP: 1 } }),
+    (err) => err?.statusCode === 409
+  );
+});
+
+test("mergeUserSyncRecord preserves newer lastLessonDay on same-day rollover", () => {
+  const existing = {
+    syncUserId: "u-same-day",
+    deviceId: "ios-a",
+    user: { firstName: "A", totalXP: 50 },
+    streakStats: {
+      currentStreakLength: 3,
+      longestStreakDays: 3,
+      historicLongestStreakDays: 3,
+      problemsAttemptedToday: 5,
+      numAvailableStreakCharges: 1,
+      canIncreaseStreak: false,
+      lastLessonDay: "2026-12-17",
+      lastRolloverDay: "2026-12-17",
+      recentDays: [{ id: "d1", shortLabel: "T5", completed: true, isFreezeUsed: false, isToday: true }],
+    },
+    clientUpdatedAt: "2026-12-17T08:00:00.000Z",
+    revision: 1,
+  };
+
+  const incoming = {
+    syncUserId: "u-same-day",
+    deviceId: "ios-b",
+    user: { firstName: "A", totalXP: 50 },
+    streakStats: {
+      currentStreakLength: 2,
+      longestStreakDays: 2,
+      historicLongestStreakDays: 2,
+      problemsAttemptedToday: 0,
+      numAvailableStreakCharges: 1,
+      canIncreaseStreak: true,
+      lastLessonDay: "2026-12-16",
+      lastRolloverDay: "2026-12-17",
+      recentDays: [{ id: "d1", shortLabel: "T5", completed: false, isFreezeUsed: false, isToday: true }],
+    },
+    clientUpdatedAt: "2026-12-17T09:00:00.000Z",
+  };
+
+  const merged = mergeUserSyncRecord(existing, incoming, "2026-12-17T09:01:00.000Z");
+  assert.equal(merged.streakStats.lastRolloverDay, "2026-12-17");
+  assert.equal(merged.streakStats.lastLessonDay, "2026-12-17");
+  assert.equal(merged.streakStats.currentStreakLength, 3);
+  assert.equal(merged.streakStats.recentDays[0].completed, true);
+});
+
+test("mergeUserSyncRecord preserves legacy streak and freezes when one side lacks lastRolloverDay", () => {
+  const existingLegacy = {
+    syncUserId: "u-legacy",
+    deviceId: "ios-old",
+    user: { firstName: "Legacy", totalXP: 200 },
+    streakStats: {
+      currentStreakLength: 4,
+      longestStreakDays: 4,
+      historicLongestStreakDays: 4,
+      problemsAttemptedToday: 3,
+      numAvailableStreakCharges: 2,
+      canIncreaseStreak: false,
+      recentDays: [{ id: "d1", shortLabel: "T5", completed: true, isFreezeUsed: false, isToday: true }],
+    },
+    clientUpdatedAt: "2026-12-15T10:00:00.000Z",
+    revision: 1,
+  };
+
+  const incomingFreshInstall = {
+    syncUserId: "u-legacy",
+    deviceId: "ios-new",
+    user: { firstName: "Legacy", totalXP: 0 },
+    streakStats: {
+      currentStreakLength: 0,
+      longestStreakDays: 0,
+      historicLongestStreakDays: 0,
+      problemsAttemptedToday: 0,
+      numAvailableStreakCharges: 1,
+      canIncreaseStreak: true,
+      lastRolloverDay: "2026-12-17",
+      recentDays: [{ id: "d1", shortLabel: "T5", completed: false, isFreezeUsed: false, isToday: true }],
+    },
+    clientUpdatedAt: "2026-12-17T10:00:00.000Z",
+  };
+
+  const merged = mergeUserSyncRecord(existingLegacy, incomingFreshInstall, "2026-12-17T10:01:00.000Z");
+  assert.equal(merged.streakStats.lastRolloverDay, "2026-12-17");
+  assert.equal(merged.streakStats.currentStreakLength, 4);
+  assert.equal(merged.streakStats.numAvailableStreakCharges, 2);
+  assert.equal(merged.streakStats.longestStreakDays, 4);
+});
+
+test("mergeUserSyncRecord preserves freeze-protected streak and consumes 1 charge across a 2-day gap", () => {
+  const existing = {
+    syncUserId: "u-freeze-gap",
+    deviceId: "ios-a",
+    user: { firstName: "Freeze", totalXP: 100 },
+    streakStats: {
+      currentStreakLength: 5,
+      longestStreakDays: 5,
+      historicLongestStreakDays: 5,
+      problemsAttemptedToday: 4,
+      numAvailableStreakCharges: 1,
+      canIncreaseStreak: false,
+      lastLessonDay: "2026-12-15",
+      lastRolloverDay: "2026-12-15",
+      recentDays: [{ id: "d1", shortLabel: "T2", completed: true, isFreezeUsed: false, isToday: false }],
+    },
+    clientUpdatedAt: "2026-12-15T12:00:00.000Z",
+    revision: 1,
+  };
+
+  const incoming = {
+    syncUserId: "u-freeze-gap",
+    deviceId: "ios-b",
+    user: { firstName: "Freeze", totalXP: 0 },
+    streakStats: {
+      currentStreakLength: 0,
+      longestStreakDays: 0,
+      historicLongestStreakDays: 0,
+      problemsAttemptedToday: 0,
+      numAvailableStreakCharges: 1,
+      canIncreaseStreak: true,
+      lastRolloverDay: "2026-12-17",
+      recentDays: [{ id: "d3", shortLabel: "T4", completed: false, isFreezeUsed: false, isToday: true }],
+    },
+    clientUpdatedAt: "2026-12-17T08:00:00.000Z",
+  };
+
+  const merged = mergeUserSyncRecord(existing, incoming, "2026-12-17T08:01:00.000Z");
+  assert.equal(merged.streakStats.currentStreakLength, 5);
+  assert.equal(merged.streakStats.numAvailableStreakCharges, 0);
+  assert.equal(merged.streakStats.lastRolloverDay, "2026-12-17");
+  assert.equal(merged.streakStats.lastLessonDay, "2026-12-15");
+});
+
+test("mergeUserSyncRecord does not refund spent freeze charge on same-day sync with fresh install", () => {
+  const existingSpentFreeze = {
+    syncUserId: "u-same-day-freeze",
+    deviceId: "ios-a",
+    user: { firstName: "FreezeSpent", totalXP: 100 },
+    streakStats: {
+      currentStreakLength: 5,
+      longestStreakDays: 5,
+      historicLongestStreakDays: 5,
+      problemsAttemptedToday: 0,
+      numAvailableStreakCharges: 0,
+      canIncreaseStreak: true,
+      lastLessonDay: "2026-12-15",
+      lastRolloverDay: "2026-12-17",
+      recentDays: [{ id: "d3", shortLabel: "T4", completed: false, isFreezeUsed: false, isToday: true }],
+    },
+    clientUpdatedAt: "2026-12-17T08:00:00.000Z",
+    revision: 2,
+  };
+
+  const incomingFresh = {
+    syncUserId: "u-same-day-freeze",
+    deviceId: "ios-fresh",
+    user: { firstName: "FreezeSpent", totalXP: 0 },
+    streakStats: {
+      currentStreakLength: 0,
+      longestStreakDays: 0,
+      historicLongestStreakDays: 0,
+      problemsAttemptedToday: 0,
+      numAvailableStreakCharges: 1,
+      canIncreaseStreak: true,
+      lastRolloverDay: "2026-12-17",
+      recentDays: [{ id: "d3", shortLabel: "T4", completed: false, isFreezeUsed: false, isToday: true }],
+    },
+    clientUpdatedAt: "2026-12-17T09:00:00.000Z",
+  };
+
+  const merged = mergeUserSyncRecord(existingSpentFreeze, incomingFresh, "2026-12-17T09:01:00.000Z");
+  assert.equal(merged.streakStats.currentStreakLength, 5);
+  assert.equal(merged.streakStats.numAvailableStreakCharges, 0);
+  assert.equal(merged.streakStats.lastLessonDay, "2026-12-15");
 });
