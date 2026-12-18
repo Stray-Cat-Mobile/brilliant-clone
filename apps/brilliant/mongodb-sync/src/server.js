@@ -410,7 +410,9 @@ async function main() {
 
   const shutdown = async () => {
     console.log("[mongodb-sync] Shutting down...");
-    await new Promise((resolve) => server.close(resolve));
+    const closed = new Promise((resolve) => server.close(resolve));
+    server.closeIdleConnections?.();
+    await closed;
     await store.close();
     process.exit(0);
   };

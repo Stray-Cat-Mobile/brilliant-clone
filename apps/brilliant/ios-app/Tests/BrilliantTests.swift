@@ -1134,6 +1134,8 @@ final class BrilliantTests: XCTestCase {
         session.updateMongoSyncConfig(serverURL: "https://a.test", apiKey: "k1", syncUserId: "acct-a", autoSyncEnabled: false)
         session.user.totalXP = 300
         session.mongoRevision = 7
+        session.mongoHasPendingSync = true
+        defaultsClient.mongoHasPendingSync = true
         defaultsClient.mongoLocalUpdatedAt = "2026-12-17T10:00:00.000Z"
         defaultsClient.mongoPendingForceReset = true
 
@@ -1149,6 +1151,8 @@ final class BrilliantTests: XCTestCase {
         XCTAssertNil(defaultsClient.mongoLocalUpdatedAt)
         XCTAssertEqual(session.mongoRevision, 0)
         XCTAssertFalse(defaultsClient.mongoPendingForceReset)
+        XCTAssertFalse(session.mongoHasPendingSync)
+        XCTAssertFalse(defaultsClient.mongoHasPendingSync)
         XCTAssertEqual(session.user.totalXP, 0)
 
         testDefaults.removePersistentDomain(forName: suiteName)

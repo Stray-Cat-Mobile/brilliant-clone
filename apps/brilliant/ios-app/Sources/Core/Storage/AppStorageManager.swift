@@ -775,7 +775,7 @@ public final class SessionStore: ObservableObject {
                 streakStats.recentDays[todayIdx].completed = true
             }
         }
-        streakStats.lastLessonDay = todayKey
+        streakStats.lastLessonDay = max(streakStats.lastLessonDay ?? todayKey, todayKey)
         streakStats.lastRolloverDay = max(streakStats.lastRolloverDay ?? todayKey, todayKey)
         streakStats.problemsAttemptedToday += max(1, problemsCount)
         completedLessonsCount += 1
@@ -957,6 +957,8 @@ public final class SessionStore: ObservableObject {
             defaults.mongoPendingForceReset = false
             mongoRevision = 0
             if discardLocalProgress {
+                mongoHasPendingSync = false
+                defaults.mongoHasPendingSync = false
                 let fresh = OfflineFixtures.makeInitialSnapshot(defaults: defaults)
                 applySnapshot(fresh, markDirty: false)
             }
@@ -978,6 +980,11 @@ public final class SessionStore: ObservableObject {
             mongoSyncStatus = .idle
             showToast("Đã lưu cấu hình đồng bộ MongoDB", isError: false)
         }
+    }
+
+    private func isSameSyncTarget(_ expected: MongoSyncConfig) -> Bool {
+        mongoSyncConfig.syncUserId == expected.syncUserId
+            && mongoSyncConfig.serverURLString == expected.serverURLString
     }
 
     public func scheduleBackgroundMongoSync() {
@@ -1009,10 +1016,13 @@ public final class SessionStore: ObservableObject {
         let task = Task<Bool, Never> { @MainActor [weak self] in
             guard let self else { return false }
             var overallSuccess = false
+            var shouldRetry = false
             repeat {
+                let startTarget = self.mongoSyncConfig
                 self.needsFollowUpSync = false
                 overallSuccess = await self.performSingleMongoSync(showToastOnSuccess: showToastOnSuccess)
-            } while self.needsFollowUpSync && overallSuccess
+                shouldRetry = self.needsFollowUpSync && (overallSuccess || !self.isSameSyncTarget(startTarget))
+            } while shouldRetry
             self.activeSyncTask = nil
             return overallSuccess
         }
@@ -1021,16 +1031,19 @@ public final class SessionStore: ObservableObject {
     }
 
     private func performSingleMongoSync(showToastOnSuccess: Bool) async -> Bool {
+        let syncConfig = mongoSyncConfig
         mongoSyncStatus = .syncing
         do {
             // 1. Pull latest lessons/courses catalog from MongoDB (or seed if empty)
-            let lessonsResp = try await mongoClient.pullLessons(config: mongoSyncConfig)
+            let lessonsResp = try await mongoClient.pullLessons(config: syncConfig)
+            guard isSameSyncTarget(syncConfig) else { return false }
             if lessonsResp.courses.isEmpty {
                 do {
-                    _ = try await mongoClient.pushLessons(courses, config: mongoSyncConfig)
+                    _ = try await mongoClient.pushLessons(courses, config: syncConfig)
                 } catch {
                     print("[MongoSync] Failed to seed empty courses catalog: \(error.localizedDescription)")
                 }
+                guard isSameSyncTarget(syncConfig) else { return false }
             } else {
                 courses = MongoSyncMergeEngine.applySyncedCourses(
                     lessonsResp.courses,
@@ -1045,9 +1058,11 @@ public final class SessionStore: ObservableObject {
             if !pendingForceReset {
                 // 2. Pull remote user progress (if present) and merge against fresh local snapshot
                 remoteUser = try await mongoClient.pullUser(
-                    syncUserId: mongoSyncConfig.syncUserId,
-                    config: mongoSyncConfig
+                    syncUserId: syncConfig.syncUserId,
+                    config: syncConfig
                 )
+                guard isSameSyncTarget(syncConfig) else { return false }
+                if defaults.mongoPendingForceReset { return true }
                 if let remoteUser {
                     let mergedSnapshot = MongoSyncMergeEngine.applySyncedUserRecord(
                         remoteUser,
@@ -1064,12 +1079,14 @@ public final class SessionStore: ObservableObject {
                 : (defaults.mongoLocalUpdatedAt ?? remoteUser?.clientUpdatedAt ?? MongoSyncMergeEngine.isoTimestamp())
             let payload = MongoSyncMergeEngine.makeUserSyncPayload(
                 from: currentSnapshot(),
-                syncUserId: mongoSyncConfig.syncUserId,
+                syncUserId: syncConfig.syncUserId,
                 deviceId: defaults.deviceId,
                 clientUpdatedAt: localStamp,
                 forceReset: pendingForceReset ? true : nil
             )
-            let serverRecord = try await mongoClient.pushUser(payload, config: mongoSyncConfig)
+            let serverRecord = try await mongoClient.pushUser(payload, config: syncConfig)
+            guard isSameSyncTarget(syncConfig) else { return false }
+            if !pendingForceReset && defaults.mongoPendingForceReset { return true }
             if pendingForceReset {
                 defaults.mongoPendingForceReset = false
             }
@@ -1095,6 +1112,7 @@ public final class SessionStore: ObservableObject {
             }
             return true
         } catch {
+            guard isSameSyncTarget(syncConfig) else { return false }
             if let urlErr = error as? URLError {
                 mongoSyncStatus = .pendingOffline(urlErr.localizedDescription)
             } else {

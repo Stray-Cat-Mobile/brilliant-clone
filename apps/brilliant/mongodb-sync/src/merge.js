@@ -229,34 +229,6 @@ export function mergeCourseProgress(existing = {}, incoming = {}) {
   return merged;
 }
 
-const ALLOWED_USER_FIELDS = [
-  "id",
-  "username",
-  "firstName",
-  "lastName",
-  "email",
-  "age",
-  "avatarColorScheme",
-  "isPremium",
-  "isProvisional",
-  "isStaff",
-  "enableSoundEffects",
-  "enableHaptics",
-  "hasUnlockedLeagues",
-  "xpNeededToJoinLeagues",
-  "welcomeToLeaguesDismissed",
-  "totalXP",
-];
-
-function isPlainObject(value) {
-  return Boolean(value && typeof value === "object" && !Array.isArray(value));
-}
-
-function finiteNum(value, fallback = 0) {
-  const n = Number(value);
-  return Number.isFinite(n) ? n : fallback;
-}
-
 const DEFAULT_USER_FIELDS = {
   id: "",
   username: "",
@@ -276,33 +248,58 @@ const DEFAULT_USER_FIELDS = {
   totalXP: 0,
 };
 
-const USER_FIELD_TYPES = {
-  id: "string",
-  username: "string",
-  firstName: "string",
-  lastName: "string",
-  email: "string",
-  age: "number",
-  avatarColorScheme: "string",
-  isPremium: "boolean",
-  isProvisional: "boolean",
-  isStaff: "boolean",
-  enableSoundEffects: "boolean",
-  enableHaptics: "boolean",
-  hasUnlockedLeagues: "boolean",
-  xpNeededToJoinLeagues: "number",
-  welcomeToLeaguesDismissed: "boolean",
-  totalXP: "number",
+const DEFAULT_NUX_CHOICES = {
+  interests: [],
+  topic: "topic-math",
+  comfortLevel: "basic-algebra",
+  dailyGoalMinutes: 10,
+  habitTime: "Morning",
+  recommendedLearningPathSlug: "toan-hoc",
+  notificationsEnabled: false,
 };
+
+const DEFAULT_STREAK_STATS = {
+  currentStreakLength: 0,
+  longestStreakDays: 0,
+  historicLongestStreakDays: 0,
+  canIncreaseStreak: true,
+  canShowStreakAnimation: false,
+  numAvailableStreakCharges: 1,
+  maxNumStreakCharges: 3,
+  streakGoalLength: 3,
+  problemsAttemptedToday: 0,
+  problemsRequiredToday: 3,
+  streakChargeEndstateDisplay: true,
+  recentDays: [],
+};
+
+const DEFAULT_NOTIFICATION_PREFERENCES = {
+  streakReminderEnabled: true,
+  streakAlertEnabled: true,
+  leaguesUpdatesEnabled: true,
+  leaguesAlertsEnabled: true,
+  weeklyUpdatesEnabled: true,
+  reminderHour: 19,
+  reminderMinute: 0,
+};
+
+function isPlainObject(value) {
+  return Boolean(value && typeof value === "object" && !Array.isArray(value));
+}
+
+function finiteNum(value, fallback = 0) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : fallback;
+}
 
 function pickAllowedUserFields(raw) {
   if (!isPlainObject(raw)) return {};
   const picked = {};
-  for (const key of ALLOWED_USER_FIELDS) {
+  for (const key of Object.keys(DEFAULT_USER_FIELDS)) {
     if (!Object.prototype.hasOwnProperty.call(raw, key) || raw[key] === undefined) {
       continue;
     }
-    const expected = USER_FIELD_TYPES[key];
+    const expected = typeof DEFAULT_USER_FIELDS[key];
     const val = raw[key];
     if (expected === "string" && typeof val === "string") {
       picked[key] = val;
@@ -362,23 +359,33 @@ export function mergeUserSyncRecord(existing, incoming, nowIso = new Date().toIS
       ...DEFAULT_USER_FIELDS,
       ...pickAllowedUserFields(incoming.user),
     };
+    const isForceReset = incoming.forceReset === true;
+    const baseNux = !isForceReset && isPlainObject(existing?.nuxChoices) ? existing.nuxChoices : {};
+    const baseNotif = !isForceReset && isPlainObject(existing?.notificationPreferences) ? existing.notificationPreferences : {};
     return {
       syncUserId: incoming.syncUserId,
       deviceId: typeof incoming.deviceId === "string" ? incoming.deviceId : existing?.deviceId || "",
       user: cleanUser,
-      nuxChoices: isPlainObject(incoming.nuxChoices) ? incoming.nuxChoices : isPlainObject(existing?.nuxChoices) ? existing.nuxChoices : {},
-      streakStats: isPlainObject(incoming.streakStats) ? incoming.streakStats : isPlainObject(existing?.streakStats) ? existing.streakStats : {},
+      nuxChoices: {
+        ...DEFAULT_NUX_CHOICES,
+        ...baseNux,
+        ...(isPlainObject(incoming.nuxChoices) ? incoming.nuxChoices : {}),
+      },
+      streakStats: {
+        ...DEFAULT_STREAK_STATS,
+        ...(isPlainObject(incoming.streakStats) ? incoming.streakStats : {}),
+      },
       completedLessonsCount: Math.max(0, finiteNum(incoming.completedLessonsCount, 0)),
       completedNodeKeys: normalizeCompletedKeys(incoming.completedNodeKeys),
       courseProgress: mergeCourseProgress({}, isPlainObject(incoming.courseProgress) ? incoming.courseProgress : {}),
       enrolledLearningPathSlug: typeof incoming.enrolledLearningPathSlug === "string" ? incoming.enrolledLearningPathSlug : "",
       subjectStats: isPlainObject(incoming.subjectStats) ? mergeSubjectStats({}, incoming.subjectStats) : {},
       bestCombo: Math.max(0, finiteNum(incoming.bestCombo, 0)),
-      notificationPreferences: isPlainObject(incoming.notificationPreferences)
-        ? incoming.notificationPreferences
-        : isPlainObject(existing?.notificationPreferences)
-          ? existing.notificationPreferences
-          : {},
+      notificationPreferences: {
+        ...DEFAULT_NOTIFICATION_PREFERENCES,
+        ...baseNotif,
+        ...(isPlainObject(incoming.notificationPreferences) ? incoming.notificationPreferences : {}),
+      },
       clientUpdatedAt: typeof incoming.clientUpdatedAt === "string" && incoming.clientUpdatedAt ? incoming.clientUpdatedAt : nowIso,
       serverUpdatedAt: nowIso,
       revision: finiteNum(existing?.revision, 0) + 1,

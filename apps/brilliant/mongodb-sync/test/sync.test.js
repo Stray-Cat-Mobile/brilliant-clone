@@ -805,3 +805,50 @@ test("MongoSyncStore.upsertUserSync does not retry or fail committed write if sy
     console.error = origErr;
   }
 });
+
+test("timing-safe auth checks wrong Bearer, valid/wrong X-API-Key, and mergeUserSyncRecord populates Swift-safe defaults and resets streakStats", async (t) => {
+  const { server, baseUrl } = await startTestServer("exact-key-12");
+  t.after(() => server.close());
+
+  const wrongSameLen = await fetch(`${baseUrl}/api/v1/lessons/sync`, {
+    headers: { Authorization: "Bearer exact-key-99" },
+  });
+  assert.equal(wrongSameLen.status, 401);
+
+  const wrongDiffLen = await fetch(`${baseUrl}/api/v1/lessons/sync`, {
+    headers: { Authorization: "Bearer short" },
+  });
+  assert.equal(wrongDiffLen.status, 401);
+
+  const wrongHeaderKey = await fetch(`${baseUrl}/api/v1/lessons/sync`, {
+    headers: { "X-API-Key": "nope" },
+  });
+  assert.equal(wrongHeaderKey.status, 401);
+
+  const validHeaderKey = await fetch(`${baseUrl}/api/v1/lessons/sync`, {
+    headers: { "X-API-Key": "exact-key-12" },
+  });
+  assert.equal(validHeaderKey.status, 200);
+
+  // Partial new record has complete Swift-decodable defaults
+  const fresh = mergeUserSyncRecord(null, { syncUserId: "u-partial", user: { totalXP: 10 } });
+  assert.equal(fresh.nuxChoices.topic, "topic-math");
+  assert.ok(Array.isArray(fresh.nuxChoices.interests));
+  assert.equal(fresh.streakStats.currentStreakLength, 0);
+  assert.equal(fresh.streakStats.maxNumStreakCharges, 3);
+  assert.ok(Array.isArray(fresh.streakStats.recentDays));
+  assert.equal(fresh.notificationPreferences.reminderHour, 19);
+
+  // forceReset without streakStats clears existing streak instead of keeping it
+  const reset = mergeUserSyncRecord(
+    {
+      syncUserId: "u-partial",
+      user: { totalXP: 100 },
+      streakStats: { currentStreakLength: 9, longestStreakDays: 9 },
+      revision: 3,
+    },
+    { syncUserId: "u-partial", forceReset: true, user: { totalXP: 0 } }
+  );
+  assert.equal(reset.streakStats.currentStreakLength, 0);
+  assert.equal(reset.streakStats.longestStreakDays, 0);
+});

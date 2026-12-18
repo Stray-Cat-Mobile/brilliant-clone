@@ -722,10 +722,13 @@ public struct MongoSyncConfigSheet: View {
     }
 
     private func hasConfigChanges() -> Bool {
+        let defaults = UserDefaultsClient.shared.plistMongoDefaults()
         let trimmedURL = serverURL.trimmingCharacters(in: .whitespacesAndNewlines)
         let trimmedKey = apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmedURL != session.mongoSyncConfig.serverURLString
-            || trimmedKey != session.mongoSyncConfig.apiKey
+        let effectiveURL = trimmedURL.isEmpty ? defaults.url : trimmedURL
+        let effectiveKey = trimmedKey.isEmpty ? defaults.apiKey : trimmedKey
+        return effectiveURL != session.mongoSyncConfig.serverURLString
+            || effectiveKey != session.mongoSyncConfig.apiKey
             || normalizedEffectiveUserId() != session.mongoSyncConfig.syncUserId
             || autoSyncEnabled != session.mongoSyncConfig.autoSyncEnabled
     }
@@ -752,6 +755,9 @@ public struct MongoSyncConfigSheet: View {
         guard let action else { return }
         switch action {
         case .dismiss:
+            if discardLocalProgress {
+                Task { _ = await session.syncAllWithMongoDB(showToastOnSuccess: true) }
+            }
             dismiss()
         case .syncAll:
             Task {
@@ -775,6 +781,9 @@ public struct MongoSyncConfigSheet: View {
             Task {
                 isBusy = true
                 _ = await session.pushSeedCoursesToMongoDB()
+                if discardLocalProgress {
+                    _ = await session.syncAllWithMongoDB(showToastOnSuccess: true)
+                }
                 isBusy = false
             }
         }
