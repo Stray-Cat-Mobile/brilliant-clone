@@ -27,6 +27,7 @@ public enum BrilliantDefaultsKey: String, CaseIterable {
     case mongoLastSyncedAt = "sakura_neko_mongo_last_synced_at"
     case mongoLocalUpdatedAt = "sakura_neko_mongo_local_updated_at"
     case mongoPendingSync = "sakura_neko_mongo_pending_sync"
+    case mongoPendingForceReset = "sakura_neko_mongo_pending_force_reset"
 }
 
 public final class UserDefaultsClient {
@@ -98,14 +99,18 @@ public final class UserDefaultsClient {
         set { defaults.set(newValue, forKey: BrilliantDefaultsKey.streakGoalLength.rawValue) }
     }
 
-    public func loadMongoSyncConfig(bundle: Bundle = .main) -> MongoSyncConfig {
-        var plistURLString = ""
-        var plistAPIKey = ""
-        if let plistURL = bundle.url(forResource: "Brilliant-URL", withExtension: "plist"),
-           let dict = NSDictionary(contentsOf: plistURL) as? [String: Any] {
-            plistURLString = (dict["mongodb_sync_url"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-            plistAPIKey = (dict["mongodb_sync_api_key"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+    public func plistMongoDefaults(bundle: Bundle = .main) -> (url: String, apiKey: String) {
+        guard let plistURL = bundle.url(forResource: "Brilliant-URL", withExtension: "plist"),
+              let dict = NSDictionary(contentsOf: plistURL) as? [String: Any] else {
+            return ("", "")
         }
+        let url = (dict["mongodb_sync_url"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        let key = (dict["mongodb_sync_api_key"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        return (url, key)
+    }
+
+    public func loadMongoSyncConfig(bundle: Bundle = .main) -> MongoSyncConfig {
+        let (plistURLString, plistAPIKey) = plistMongoDefaults(bundle: bundle)
 
         if let data = defaults.data(forKey: BrilliantDefaultsKey.mongoSyncConfig.rawValue),
            var decoded = try? JSONDecoder().decode(MongoSyncConfig.self, from: data) {
@@ -157,6 +162,11 @@ public final class UserDefaultsClient {
     public var mongoHasPendingSync: Bool {
         get { defaults.bool(forKey: BrilliantDefaultsKey.mongoPendingSync.rawValue) }
         set { defaults.set(newValue, forKey: BrilliantDefaultsKey.mongoPendingSync.rawValue) }
+    }
+
+    public var mongoPendingForceReset: Bool {
+        get { defaults.bool(forKey: BrilliantDefaultsKey.mongoPendingForceReset.rawValue) }
+        set { defaults.set(newValue, forKey: BrilliantDefaultsKey.mongoPendingForceReset.rawValue) }
     }
 
     public func data(forKey key: BrilliantDefaultsKey) -> Data? {
@@ -545,12 +555,9 @@ public final class SessionStore: ObservableObject {
         activeProductIdentifier = nil
         subjectStats = [:]
         bestCombo = 0
+        defaults.mongoPendingForceReset = true
         persist()
-        if mongoSyncConfig.isConfigured && mongoSyncConfig.autoSyncEnabled {
-            Task { [weak self] in
-                await self?.pushForceResetToMongoDB()
-            }
-        }
+        scheduleBackgroundMongoSync()
         showToast("Đã đặt lại dữ liệu luyện tập", isError: false)
     }
 
@@ -704,7 +711,8 @@ public final class SessionStore: ObservableObject {
         lessonTitle: String,
         earnedXP: Int,
         accuracyPercent: Int,
-        durationSeconds: Int
+        durationSeconds: Int,
+        problemsCount: Int = 4
     ) -> CompletedLessonResult {
         var courseTitle = courseSlug
         var completedChapter = false
@@ -768,8 +776,8 @@ public final class SessionStore: ObservableObject {
             }
         }
         streakStats.lastLessonDay = todayKey
-        streakStats.lastRolloverDay = todayKey
-        streakStats.problemsAttemptedToday += 4
+        streakStats.lastRolloverDay = max(streakStats.lastRolloverDay ?? todayKey, todayKey)
+        streakStats.problemsAttemptedToday += max(1, problemsCount)
         completedLessonsCount += 1
 
         // Update XP & league placement
@@ -826,8 +834,8 @@ public final class SessionStore: ObservableObject {
         let weekStart = calendar.date(byAdding: .day, value: -todaySlotIndex, to: todayStart) ?? todayStart
         let weekStartKey = Self.dayKey(from: weekStart, calendar: calendar)
 
-        if streakStats.lastRolloverDay == todayKey {
-            if streakStats.recentDays.indices.contains(todaySlotIndex) && !streakStats.recentDays[todaySlotIndex].isToday {
+        if let prev = streakStats.lastRolloverDay, prev >= todayKey {
+            if prev == todayKey && streakStats.recentDays.indices.contains(todaySlotIndex) && !streakStats.recentDays[todaySlotIndex].isToday {
                 streakStats.recentDays = streakStats.recentDays.enumerated().map { idx, day in
                     StreakDay(id: day.id, shortLabel: day.shortLabel, completed: day.completed, isFreezeUsed: day.isFreezeUsed, isToday: idx == todaySlotIndex)
                 }
@@ -931,16 +939,32 @@ public final class SessionStore: ObservableObject {
         serverURL: String,
         apiKey: String,
         syncUserId: String,
-        autoSyncEnabled: Bool
+        autoSyncEnabled: Bool,
+        discardLocalProgress: Bool = false
     ) {
+        let plistDefaults = defaults.plistMongoDefaults()
         let trimmedURL = serverURL.trimmingCharacters(in: .whitespacesAndNewlines)
         let trimmedKey = apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
         let trimmedId = syncUserId.trimmingCharacters(in: .whitespacesAndNewlines)
+        let effectiveURL = trimmedURL.isEmpty ? plistDefaults.url : trimmedURL
+        let effectiveKey = trimmedKey.isEmpty ? plistDefaults.apiKey : trimmedKey
         let effectiveId = trimmedId.isEmpty ? defaults.deviceId : trimmedId
 
+        let switchingAccount = effectiveId != mongoSyncConfig.syncUserId
+        if switchingAccount {
+            defaults.mongoLocalUpdatedAt = nil
+            defaults.mongoLastSyncedAt = nil
+            defaults.mongoPendingForceReset = false
+            mongoRevision = 0
+            if discardLocalProgress {
+                let fresh = OfflineFixtures.makeInitialSnapshot(defaults: defaults)
+                applySnapshot(fresh, markDirty: false)
+            }
+        }
+
         let updated = MongoSyncConfig(
-            serverURLString: trimmedURL,
-            apiKey: trimmedKey,
+            serverURLString: effectiveURL,
+            apiKey: effectiveKey,
             syncUserId: effectiveId,
             autoSyncEnabled: autoSyncEnabled
         )
@@ -1002,7 +1026,11 @@ public final class SessionStore: ObservableObject {
             // 1. Pull latest lessons/courses catalog from MongoDB (or seed if empty)
             let lessonsResp = try await mongoClient.pullLessons(config: mongoSyncConfig)
             if lessonsResp.courses.isEmpty {
-                _ = try? await mongoClient.pushLessons(courses, config: mongoSyncConfig)
+                do {
+                    _ = try await mongoClient.pushLessons(courses, config: mongoSyncConfig)
+                } catch {
+                    print("[MongoSync] Failed to seed empty courses catalog: \(error.localizedDescription)")
+                }
             } else {
                 courses = MongoSyncMergeEngine.applySyncedCourses(
                     lessonsResp.courses,
@@ -1011,29 +1039,40 @@ public final class SessionStore: ObservableObject {
                 )
             }
 
-            // 2. Pull remote user progress (if present) and merge against fresh local snapshot
-            let remoteUser = try await mongoClient.pullUser(
-                syncUserId: mongoSyncConfig.syncUserId,
-                config: mongoSyncConfig
-            )
-            if let remoteUser {
-                let mergedSnapshot = MongoSyncMergeEngine.applySyncedUserRecord(
-                    remoteUser,
-                    to: currentSnapshot(),
-                    localUpdatedAt: defaults.mongoLocalUpdatedAt
+            let pendingForceReset = defaults.mongoPendingForceReset
+            var remoteUser: MongoUserSyncPayload?
+
+            if !pendingForceReset {
+                // 2. Pull remote user progress (if present) and merge against fresh local snapshot
+                remoteUser = try await mongoClient.pullUser(
+                    syncUserId: mongoSyncConfig.syncUserId,
+                    config: mongoSyncConfig
                 )
-                applySnapshot(mergedSnapshot, markDirty: false)
+                if let remoteUser {
+                    let mergedSnapshot = MongoSyncMergeEngine.applySyncedUserRecord(
+                        remoteUser,
+                        to: currentSnapshot(),
+                        localUpdatedAt: defaults.mongoLocalUpdatedAt
+                    )
+                    applySnapshot(mergedSnapshot, markDirty: false)
+                }
             }
 
-            // 3. Push merged user state back to MongoDB
-            let localStamp = defaults.mongoLocalUpdatedAt ?? remoteUser?.clientUpdatedAt ?? MongoSyncMergeEngine.isoTimestamp()
+            // 3. Push merged user state (or pending forceReset) back to MongoDB
+            let localStamp = pendingForceReset
+                ? MongoSyncMergeEngine.isoTimestamp()
+                : (defaults.mongoLocalUpdatedAt ?? remoteUser?.clientUpdatedAt ?? MongoSyncMergeEngine.isoTimestamp())
             let payload = MongoSyncMergeEngine.makeUserSyncPayload(
                 from: currentSnapshot(),
                 syncUserId: mongoSyncConfig.syncUserId,
                 deviceId: defaults.deviceId,
-                clientUpdatedAt: localStamp
+                clientUpdatedAt: localStamp,
+                forceReset: pendingForceReset ? true : nil
             )
             let serverRecord = try await mongoClient.pushUser(payload, config: mongoSyncConfig)
+            if pendingForceReset {
+                defaults.mongoPendingForceReset = false
+            }
             let finalSnapshot = MongoSyncMergeEngine.applySyncedUserRecord(
                 serverRecord,
                 to: currentSnapshot(),
@@ -1149,24 +1188,6 @@ public final class SessionStore: ObservableObject {
             mongoSyncStatus = .error(error.localizedDescription)
             showToast("Lỗi kết nối: \(error.localizedDescription)", isError: true)
             return false
-        }
-    }
-
-    private func pushForceResetToMongoDB() async {
-        guard mongoSyncConfig.isConfigured else { return }
-        let payload = MongoSyncMergeEngine.makeUserSyncPayload(
-            from: currentSnapshot(),
-            syncUserId: mongoSyncConfig.syncUserId,
-            deviceId: defaults.deviceId,
-            clientUpdatedAt: MongoSyncMergeEngine.isoTimestamp(),
-            forceReset: true
-        )
-        if let record = try? await mongoClient.pushUser(payload, config: mongoSyncConfig) {
-            defaults.mongoLastSyncedAt = Date()
-            defaults.mongoHasPendingSync = false
-            mongoHasPendingSync = false
-            mongoRevision = record.revision ?? mongoRevision
-            mongoSyncStatus = .synced(Date())
         }
     }
 

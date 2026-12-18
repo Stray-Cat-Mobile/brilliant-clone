@@ -1,0 +1,172 @@
+[
+  {
+    "name": "missed_freeze_3_day_gap_week_boundary",
+    "local": {
+      "currentStreakLength": 0,
+      "longestStreakDays": 3,
+      "historicLongestStreakDays": 3,
+      "canIncreaseStreak": true,
+      "problemsAttemptedToday": 0,
+      "numAvailableStreakCharges": 0,
+      "lastLessonDay": "2026-12-12",
+      "lastRolloverDay": "2026-12-16",
+      "sunCompleted": false
+    },
+    "remote": {
+      "currentStreakLength": 3,
+      "longestStreakDays": 3,
+      "historicLongestStreakDays": 3,
+      "canIncreaseStreak": false,
+      "problemsAttemptedToday": 8,
+      "numAvailableStreakCharges": 1,
+      "lastLessonDay": "2026-12-13",
+      "lastRolloverDay": "2026-12-13",
+      "sunCompleted": true
+    },
+    "expected": {
+      "currentStreakLength": 0,
+      "numAvailableStreakCharges": 0,
+      "canIncreaseStreak": true,
+      "problemsAttemptedToday": 0,
+      "lastRolloverDay": "2026-12-16",
+      "lastLessonDay": "2026-12-13",
+      "sunCompleted": false
+    }
+  },
+  {
+    "name": "same_day_preserves_newer_last_lesson_day",
+    "local": {
+      "currentStreakLength": 3,
+      "longestStreakDays": 3,
+      "historicLongestStreakDays": 3,
+      "canIncreaseStreak": false,
+      "problemsAttemptedToday": 5,
+      "numAvailableStreakCharges": 1,
+      "lastLessonDay": "2026-12-17",
+      "lastRolloverDay": "2026-12-17",
+      "sunCompleted": false
+    },
+    "remote": {
+      "currentStreakLength": 2,
+      "longestStreakDays": 2,
+      "historicLongestStreakDays": 2,
+      "canIncreaseStreak": true,
+      "problemsAttemptedToday": 0,
+      "numAvailableStreakCharges": 1,
+      "lastLessonDay": "2026-12-16",
+      "lastRolloverDay": "2026-12-17",
+      "sunCompleted": false
+    },
+    "expected": {
+      "currentStreakLength": 3,
+      "numAvailableStreakCharges": 1,
+      "canIncreaseStreak": false,
+      "problemsAttemptedToday": 5,
+      "lastRolloverDay": "2026-12-17",
+      "lastLessonDay": "2026-12-17",
+      "sunCompleted": false
+    }
+  },
+  {
+    "name": "legacy_pre_rollover_record_preserved",
+    "local": {
+      "currentStreakLength": 0,
+      "longestStreakDays": 0,
+      "historicLongestStreakDays": 0,
+      "canIncreaseStreak": true,
+      "problemsAttemptedToday": 0,
+      "numAvailableStreakCharges": 1,
+      "lastLessonDay": null,
+      "lastRolloverDay": "2026-12-17",
+      "sunCompleted": false
+    },
+    "remote": {
+      "currentStreakLength": 4,
+      "longestStreakDays": 4,
+      "historicLongestStreakDays": 4,
+      "canIncreaseStreak": false,
+      "problemsAttemptedToday": 3,
+      "numAvailableStreakCharges": 2,
+      "lastLessonDay": null,
+      "lastRolloverDay": null,
+      "sunCompleted": false
+    },
+    "expected": {
+      "currentStreakLength": 4,
+      "numAvailableStreakCharges": 2,
+      "canIncreaseStreak": true,
+      "problemsAttemptedToday": 0,
+      "lastRolloverDay": "2026-12-17",
+      "lastLessonDay": null,
+      "sunCompleted": false
+    }
+  },
+  {
+    "name": "freeze_protected_2_day_gap",
+    "local": {
+      "currentStreakLength": 0,
+      "longestStreakDays": 0,
+      "historicLongestStreakDays": 0,
+      "canIncreaseStreak": true,
+      "problemsAttemptedToday": 0,
+      "numAvailableStreakCharges": 1,
+      "lastLessonDay": null,
+      "lastRolloverDay": "2026-12-17",
+      "sunCompleted": false
+    },
+    "remote": {
+      "currentStreakLength": 5,
+      "longestStreakDays": 5,
+      "historicLongestStreakDays": 5,
+      "canIncreaseStreak": false,
+      "problemsAttemptedToday": 4,
+      "numAvailableStreakCharges": 1,
+      "lastLessonDay": "2026-12-15",
+      "lastRolloverDay": "2026-12-15",
+      "sunCompleted": false
+    },
+    "expected": {
+      "currentStreakLength": 5,
+      "numAvailableStreakCharges": 0,
+      "canIncreaseStreak": true,
+      "problemsAttemptedToday": 0,
+      "lastRolloverDay": "2026-12-17",
+      "lastLessonDay": "2026-12-15",
+      "sunCompleted": false
+    }
+  },
+  {
+    "name": "same_day_does_not_refund_spent_freeze",
+    "local": {
+      "currentStreakLength": 0,
+      "longestStreakDays": 0,
+      "historicLongestStreakDays": 0,
+      "canIncreaseStreak": true,
+      "problemsAttemptedToday": 0,
+      "numAvailableStreakCharges": 1,
+      "lastLessonDay": null,
+      "lastRolloverDay": "2026-12-17",
+      "sunCompleted": false
+    },
+    "remote": {
+      "currentStreakLength": 5,
+      "longestStreakDays": 5,
+      "historicLongestStreakDays": 5,
+      "canIncreaseStreak": true,
+      "problemsAttemptedToday": 0,
+      "numAvailableStreakCharges": 0,
+      "lastLessonDay": "2026-12-15",
+      "lastRolloverDay": "2026-12-17",
+      "sunCompleted": false
+    },
+    "expected": {
+      "currentStreakLength": 5,
+      "numAvailableStreakCharges": 0,
+      "canIncreaseStreak": true,
+      "problemsAttemptedToday": 0,
+      "lastRolloverDay": "2026-12-17",
+      "lastLessonDay": "2026-12-15",
+      "sunCompleted": false
+    }
+  }
+]

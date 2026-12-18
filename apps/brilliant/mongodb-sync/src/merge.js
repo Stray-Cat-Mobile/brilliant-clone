@@ -33,12 +33,13 @@ export function mergeSubjectStats(existing = {}, incoming = {}) {
     const a = existing?.[subject] || { correctCount: 0, totalAnswered: 0 };
     const b = incoming?.[subject] || { correctCount: 0, totalAnswered: 0 };
     const totalAnswered = Math.max(
-      Number(a.totalAnswered || 0),
-      Number(b.totalAnswered || 0)
+      0,
+      finiteNum(a.totalAnswered, 0),
+      finiteNum(b.totalAnswered, 0)
     );
     const correctCount = Math.min(
       totalAnswered,
-      Math.max(Number(a.correctCount || 0), Number(b.correctCount || 0))
+      Math.max(0, finiteNum(a.correctCount, 0), finiteNum(b.correctCount, 0))
     );
     merged[subject] = { correctCount, totalAnswered };
   }
@@ -216,9 +217,9 @@ export function mergeCourseProgress(existing = {}, incoming = {}) {
       ...(Array.isArray(a.completedNodeSlugs) ? a.completedNodeSlugs : []),
       ...(Array.isArray(b.completedNodeSlugs) ? b.completedNodeSlugs : []),
     ]);
-    const percentComplete = Math.max(
-      Number(a.percentComplete || 0),
-      Number(b.percentComplete || 0)
+    const percentComplete = Math.min(
+      1,
+      Math.max(0, finiteNum(a.percentComplete, 0), finiteNum(b.percentComplete, 0))
     );
     merged[slug] = {
       percentComplete,
@@ -247,40 +248,140 @@ const ALLOWED_USER_FIELDS = [
   "totalXP",
 ];
 
+function isPlainObject(value) {
+  return Boolean(value && typeof value === "object" && !Array.isArray(value));
+}
+
+function finiteNum(value, fallback = 0) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+const DEFAULT_USER_FIELDS = {
+  id: "",
+  username: "",
+  firstName: "Mèo Con",
+  lastName: "",
+  email: "",
+  age: 18,
+  avatarColorScheme: "pink",
+  isPremium: true,
+  isProvisional: false,
+  isStaff: false,
+  enableSoundEffects: true,
+  enableHaptics: true,
+  hasUnlockedLeagues: true,
+  xpNeededToJoinLeagues: 0,
+  welcomeToLeaguesDismissed: true,
+  totalXP: 0,
+};
+
+const USER_FIELD_TYPES = {
+  id: "string",
+  username: "string",
+  firstName: "string",
+  lastName: "string",
+  email: "string",
+  age: "number",
+  avatarColorScheme: "string",
+  isPremium: "boolean",
+  isProvisional: "boolean",
+  isStaff: "boolean",
+  enableSoundEffects: "boolean",
+  enableHaptics: "boolean",
+  hasUnlockedLeagues: "boolean",
+  xpNeededToJoinLeagues: "number",
+  welcomeToLeaguesDismissed: "boolean",
+  totalXP: "number",
+};
+
 function pickAllowedUserFields(raw) {
-  if (!raw || typeof raw !== "object") return {};
+  if (!isPlainObject(raw)) return {};
   const picked = {};
   for (const key of ALLOWED_USER_FIELDS) {
-    if (Object.prototype.hasOwnProperty.call(raw, key) && raw[key] !== undefined) {
-      picked[key] = raw[key];
+    if (!Object.prototype.hasOwnProperty.call(raw, key) || raw[key] === undefined) {
+      continue;
+    }
+    const expected = USER_FIELD_TYPES[key];
+    const val = raw[key];
+    if (expected === "string" && typeof val === "string") {
+      picked[key] = val;
+    } else if (expected === "boolean" && typeof val === "boolean") {
+      picked[key] = val;
+    } else if (expected === "number") {
+      const n = Number(val);
+      if (Number.isFinite(n)) {
+        picked[key] = Math.max(0, n);
+      }
     }
   }
   return picked;
 }
 
+export function validateUserSyncPayload(payload) {
+  if (!isPlainObject(payload)) {
+    throw Object.assign(new Error("Invalid user sync payload"), { statusCode: 400 });
+  }
+  const objectFields = ["user", "nuxChoices", "streakStats", "courseProgress", "subjectStats", "notificationPreferences"];
+  for (const field of objectFields) {
+    if (payload[field] !== undefined && payload[field] !== null && !isPlainObject(payload[field])) {
+      throw Object.assign(new Error(`Field '${field}' must be an object`), { statusCode: 400 });
+    }
+  }
+  if (payload.completedNodeKeys !== undefined && !Array.isArray(payload.completedNodeKeys)) {
+    throw Object.assign(new Error("Field 'completedNodeKeys' must be an array"), { statusCode: 400 });
+  }
+  if (payload.user) {
+    for (const key of ["totalXP", "age", "xpNeededToJoinLeagues"]) {
+      if (payload.user[key] !== undefined && !Number.isFinite(Number(payload.user[key]))) {
+        throw Object.assign(new Error(`Field 'user.${key}' must be a finite number`), { statusCode: 400 });
+      }
+    }
+  }
+  for (const key of ["completedLessonsCount", "bestCombo"]) {
+    if (payload[key] !== undefined && !Number.isFinite(Number(payload[key]))) {
+      throw Object.assign(new Error(`Field '${key}' must be a finite number`), { statusCode: 400 });
+    }
+  }
+  if (payload.subjectStats) {
+    for (const [subject, stat] of Object.entries(payload.subjectStats)) {
+      if (!isPlainObject(stat)) {
+        throw Object.assign(new Error(`subjectStats['${subject}'] must be an object`), { statusCode: 400 });
+      }
+    }
+  }
+}
+
 export function mergeUserSyncRecord(existing, incoming, nowIso = new Date().toISOString()) {
-  if (!incoming || typeof incoming !== "object") {
-    throw new Error("Invalid user sync payload");
+  if (!isPlainObject(incoming)) {
+    throw Object.assign(new Error("Invalid user sync payload"), { statusCode: 400 });
   }
 
   if (incoming.forceReset === true || !existing) {
-    const cleanUser = pickAllowedUserFields(incoming.user);
+    const cleanUser = {
+      ...DEFAULT_USER_FIELDS,
+      ...pickAllowedUserFields(incoming.user),
+    };
     return {
       syncUserId: incoming.syncUserId,
       deviceId: typeof incoming.deviceId === "string" ? incoming.deviceId : existing?.deviceId || "",
       user: cleanUser,
-      nuxChoices: incoming.nuxChoices || existing?.nuxChoices || {},
-      streakStats: incoming.streakStats || existing?.streakStats || {},
-      completedLessonsCount: Number(incoming.completedLessonsCount || 0),
+      nuxChoices: isPlainObject(incoming.nuxChoices) ? incoming.nuxChoices : isPlainObject(existing?.nuxChoices) ? existing.nuxChoices : {},
+      streakStats: isPlainObject(incoming.streakStats) ? incoming.streakStats : isPlainObject(existing?.streakStats) ? existing.streakStats : {},
+      completedLessonsCount: Math.max(0, finiteNum(incoming.completedLessonsCount, 0)),
       completedNodeKeys: normalizeCompletedKeys(incoming.completedNodeKeys),
-      courseProgress: mergeCourseProgress({}, incoming.courseProgress),
-      enrolledLearningPathSlug: incoming.enrolledLearningPathSlug || "",
-      subjectStats: incoming.subjectStats || {},
-      bestCombo: Number(incoming.bestCombo || 0),
-      notificationPreferences: incoming.notificationPreferences || existing?.notificationPreferences || {},
-      clientUpdatedAt: incoming.clientUpdatedAt || nowIso,
+      courseProgress: mergeCourseProgress({}, isPlainObject(incoming.courseProgress) ? incoming.courseProgress : {}),
+      enrolledLearningPathSlug: typeof incoming.enrolledLearningPathSlug === "string" ? incoming.enrolledLearningPathSlug : "",
+      subjectStats: isPlainObject(incoming.subjectStats) ? mergeSubjectStats({}, incoming.subjectStats) : {},
+      bestCombo: Math.max(0, finiteNum(incoming.bestCombo, 0)),
+      notificationPreferences: isPlainObject(incoming.notificationPreferences)
+        ? incoming.notificationPreferences
+        : isPlainObject(existing?.notificationPreferences)
+          ? existing.notificationPreferences
+          : {},
+      clientUpdatedAt: typeof incoming.clientUpdatedAt === "string" && incoming.clientUpdatedAt ? incoming.clientUpdatedAt : nowIso,
       serverUpdatedAt: nowIso,
-      revision: Number(existing?.revision || 0) + 1,
+      revision: finiteNum(existing?.revision, 0) + 1,
     };
   }
 
@@ -291,54 +392,61 @@ export function mergeUserSyncRecord(existing, incoming, nowIso = new Date().toIS
   const secondaryProfile = pickAllowedUserFields(incomingNewer ? existing.user : incoming.user);
 
   const mergedUser = {
+    ...DEFAULT_USER_FIELDS,
     ...secondaryProfile,
     ...primaryProfile,
     totalXP: Math.max(
-      Number(existing.user?.totalXP || 0),
-      Number(incoming.user?.totalXP || 0)
+      0,
+      finiteNum(existing.user?.totalXP, 0),
+      finiteNum(incoming.user?.totalXP, 0)
     ),
     hasUnlockedLeagues: Boolean(
       existing.user?.hasUnlockedLeagues || incoming.user?.hasUnlockedLeagues
     ),
-    xpNeededToJoinLeagues: Math.min(
-      Number(existing.user?.xpNeededToJoinLeagues ?? 0),
-      Number(incoming.user?.xpNeededToJoinLeagues ?? 0)
+    xpNeededToJoinLeagues: Math.max(
+      0,
+      Math.min(
+        finiteNum(existing.user?.xpNeededToJoinLeagues, 0),
+        finiteNum(incoming.user?.xpNeededToJoinLeagues, 0)
+      )
     ),
   };
 
   return {
     syncUserId: existing.syncUserId || incoming.syncUserId,
-    deviceId: incoming.deviceId || existing.deviceId || "",
+    deviceId: typeof incoming.deviceId === "string" && incoming.deviceId ? incoming.deviceId : existing.deviceId || "",
     user: mergedUser,
     nuxChoices: incomingNewer
-      ? incoming.nuxChoices || existing.nuxChoices
-      : existing.nuxChoices || incoming.nuxChoices,
-    streakStats: mergeStreakStats(existing.streakStats, incoming.streakStats),
+      ? (isPlainObject(incoming.nuxChoices) ? incoming.nuxChoices : existing.nuxChoices)
+      : (isPlainObject(existing.nuxChoices) ? existing.nuxChoices : incoming.nuxChoices),
+    streakStats: mergeStreakStats(existing.streakStats, isPlainObject(incoming.streakStats) ? incoming.streakStats : null),
     completedLessonsCount: Math.max(
-      Number(existing.completedLessonsCount || 0),
-      Number(incoming.completedLessonsCount || 0)
+      0,
+      finiteNum(existing.completedLessonsCount, 0),
+      finiteNum(incoming.completedLessonsCount, 0)
     ),
     completedNodeKeys: normalizeCompletedKeys([
       ...(existing.completedNodeKeys || []),
-      ...(incoming.completedNodeKeys || []),
+      ...(Array.isArray(incoming.completedNodeKeys) ? incoming.completedNodeKeys : []),
     ]),
-    courseProgress: mergeCourseProgress(existing.courseProgress, incoming.courseProgress),
+    courseProgress: mergeCourseProgress(existing.courseProgress, isPlainObject(incoming.courseProgress) ? incoming.courseProgress : {}),
     enrolledLearningPathSlug: incomingNewer
-      ? incoming.enrolledLearningPathSlug || existing.enrolledLearningPathSlug || ""
-      : existing.enrolledLearningPathSlug || incoming.enrolledLearningPathSlug || "",
-    subjectStats: mergeSubjectStats(existing.subjectStats, incoming.subjectStats),
+      ? (typeof incoming.enrolledLearningPathSlug === "string" && incoming.enrolledLearningPathSlug ? incoming.enrolledLearningPathSlug : existing.enrolledLearningPathSlug || "")
+      : (existing.enrolledLearningPathSlug || (typeof incoming.enrolledLearningPathSlug === "string" ? incoming.enrolledLearningPathSlug : "")),
+    subjectStats: mergeSubjectStats(existing.subjectStats, isPlainObject(incoming.subjectStats) ? incoming.subjectStats : {}),
     bestCombo: Math.max(
-      Number(existing.bestCombo || 0),
-      Number(incoming.bestCombo || 0)
+      0,
+      finiteNum(existing.bestCombo, 0),
+      finiteNum(incoming.bestCombo, 0)
     ),
     notificationPreferences: incomingNewer
-      ? incoming.notificationPreferences || existing.notificationPreferences
-      : existing.notificationPreferences || incoming.notificationPreferences,
+      ? (isPlainObject(incoming.notificationPreferences) ? incoming.notificationPreferences : existing.notificationPreferences)
+      : (isPlainObject(existing.notificationPreferences) ? existing.notificationPreferences : incoming.notificationPreferences),
     clientUpdatedAt: incomingNewer
-      ? incoming.clientUpdatedAt || nowIso
-      : existing.clientUpdatedAt || nowIso,
+      ? (typeof incoming.clientUpdatedAt === "string" && incoming.clientUpdatedAt ? incoming.clientUpdatedAt : nowIso)
+      : (existing.clientUpdatedAt || nowIso),
     serverUpdatedAt: nowIso,
-    revision: Number(existing.revision || 0) + 1,
+    revision: finiteNum(existing.revision, 0) + 1,
   };
 }
 

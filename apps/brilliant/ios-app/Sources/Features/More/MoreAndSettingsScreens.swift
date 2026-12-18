@@ -534,6 +534,16 @@ public struct MongoSyncConfigSheet: View {
     @State private var autoSyncEnabled: Bool = true
     @State private var showAdvancedServer: Bool = false
     @State private var isBusy: Bool = false
+    @State private var showAccountSwitchAlert: Bool = false
+    @State private var pendingAction: PendingMongoAction?
+
+    private enum PendingMongoAction {
+        case dismiss
+        case syncAll
+        case testConnection
+        case pullLessons
+        case pushSeed
+    }
 
     public init() {}
 
@@ -614,12 +624,7 @@ public struct MongoSyncConfigSheet: View {
 
                         VStack(spacing: 10) {
                             Button {
-                                applyDraftToSession()
-                                Task {
-                                    isBusy = true
-                                    _ = await session.syncAllWithMongoDB(showToastOnSuccess: true)
-                                    isBusy = false
-                                }
+                                requestAction(.syncAll)
                             } label: {
                                 Label("Lưu & Đồng bộ toàn bộ ngay", systemImage: "arrow.triangle.2.circlepath")
                                     .font(.brilliant(.bold, size: 15))
@@ -633,12 +638,7 @@ public struct MongoSyncConfigSheet: View {
 
                             HStack(spacing: 10) {
                                 Button {
-                                    applyDraftToSession()
-                                    Task {
-                                        isBusy = true
-                                        _ = await session.testMongoConnection()
-                                        isBusy = false
-                                    }
+                                    requestAction(.testConnection)
                                 } label: {
                                     Label("Kiểm tra kết nối", systemImage: "checkmark.shield")
                                         .font(.brilliant(.bold, size: 13))
@@ -651,12 +651,7 @@ public struct MongoSyncConfigSheet: View {
                                 .disabled(isBusy)
 
                                 Button {
-                                    applyDraftToSession()
-                                    Task {
-                                        isBusy = true
-                                        _ = await session.pullLessonsOnlyFromMongoDB()
-                                        isBusy = false
-                                    }
+                                    requestAction(.pullLessons)
                                 } label: {
                                     Label("Tải bài học", systemImage: "arrow.down.circle")
                                         .font(.brilliant(.bold, size: 13))
@@ -670,12 +665,7 @@ public struct MongoSyncConfigSheet: View {
                             }
 
                             Button {
-                                applyDraftToSession()
-                                Task {
-                                    isBusy = true
-                                    _ = await session.pushSeedCoursesToMongoDB()
-                                    isBusy = false
-                                }
+                                requestAction(.pushSeed)
                             } label: {
                                 Label("Đẩy bộ bài học hiện tại lên MongoDB", systemImage: "tray.and.arrow.up")
                                     .font(.brilliant(.bold, size: 13))
@@ -696,12 +686,26 @@ public struct MongoSyncConfigSheet: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Xong") {
-                        applyDraftToSession()
-                        dismiss()
+                        requestAction(.dismiss)
                     }
                     .font(.brilliant(.bold, size: 15))
                     .foregroundColor(SakuraTheme.sakuraDeep)
                 }
+            }
+            .alert("Đổi mã tài khoản đồng bộ?", isPresented: $showAccountSwitchAlert) {
+                Button("Xoá tiến độ máy & tải tài khoản mới", role: .destructive) {
+                    commitAndRun(pendingAction, discardLocalProgress: true)
+                    pendingAction = nil
+                }
+                Button("Giữ & gộp dữ liệu máy") {
+                    commitAndRun(pendingAction, discardLocalProgress: false)
+                    pendingAction = nil
+                }
+                Button("Huỷ", role: .cancel) {
+                    pendingAction = nil
+                }
+            } message: {
+                Text("Bạn đang đổi sang mã đồng bộ khác. Chọn xoá dữ liệu tạm trên máy để tránh trộn tiến độ tài khoản cũ vào tài khoản mới.")
             }
             .onAppear {
                 serverURL = session.mongoSyncConfig.serverURLString
@@ -712,13 +716,68 @@ public struct MongoSyncConfigSheet: View {
         }
     }
 
-    private func applyDraftToSession() {
-        session.updateMongoSyncConfig(
-            serverURL: serverURL,
-            apiKey: apiKey,
-            syncUserId: syncUserId,
-            autoSyncEnabled: autoSyncEnabled
-        )
+    private func normalizedEffectiveUserId() -> String {
+        let trimmed = syncUserId.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? UserDefaultsClient.shared.deviceId : trimmed
+    }
+
+    private func hasConfigChanges() -> Bool {
+        let trimmedURL = serverURL.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedKey = apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmedURL != session.mongoSyncConfig.serverURLString
+            || trimmedKey != session.mongoSyncConfig.apiKey
+            || normalizedEffectiveUserId() != session.mongoSyncConfig.syncUserId
+            || autoSyncEnabled != session.mongoSyncConfig.autoSyncEnabled
+    }
+
+    private func requestAction(_ action: PendingMongoAction) {
+        if normalizedEffectiveUserId() != session.mongoSyncConfig.syncUserId {
+            pendingAction = action
+            showAccountSwitchAlert = true
+            return
+        }
+        commitAndRun(action, discardLocalProgress: false)
+    }
+
+    private func commitAndRun(_ action: PendingMongoAction?, discardLocalProgress: Bool) {
+        if hasConfigChanges() || discardLocalProgress {
+            session.updateMongoSyncConfig(
+                serverURL: serverURL,
+                apiKey: apiKey,
+                syncUserId: syncUserId,
+                autoSyncEnabled: autoSyncEnabled,
+                discardLocalProgress: discardLocalProgress
+            )
+        }
+        guard let action else { return }
+        switch action {
+        case .dismiss:
+            dismiss()
+        case .syncAll:
+            Task {
+                isBusy = true
+                _ = await session.syncAllWithMongoDB(showToastOnSuccess: true)
+                isBusy = false
+            }
+        case .testConnection:
+            Task {
+                isBusy = true
+                _ = await session.testMongoConnection()
+                isBusy = false
+            }
+        case .pullLessons:
+            Task {
+                isBusy = true
+                _ = await session.pullLessonsOnlyFromMongoDB()
+                isBusy = false
+            }
+        case .pushSeed:
+            Task {
+                isBusy = true
+                _ = await session.pushSeedCoursesToMongoDB()
+                isBusy = false
+            }
+        }
     }
 }
 

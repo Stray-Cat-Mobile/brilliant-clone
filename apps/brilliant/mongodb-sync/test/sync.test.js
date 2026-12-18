@@ -1,8 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { createSyncServer } from "../src/server.js";
 import { InMemorySyncStore, MongoSyncStore } from "../src/store.js";
-import { mergeUserSyncRecord } from "../src/merge.js";
+import { mergeStreakStats, mergeUserSyncRecord } from "../src/merge.js";
 
 async function startTestServer(apiKey = "") {
   const store = new InMemorySyncStore();
@@ -651,4 +654,154 @@ test("mergeUserSyncRecord does not refund spent freeze charge on same-day sync w
   assert.equal(merged.streakStats.currentStreakLength, 5);
   assert.equal(merged.streakStats.numAvailableStreakCharges, 0);
   assert.equal(merged.streakStats.lastLessonDay, "2026-12-15");
+});
+
+test("shared streak merge cases match expected outcomes", () => {
+  const dir = path.dirname(fileURLToPath(import.meta.url));
+  const fixturePath = path.resolve(dir, "../../shared-streak-merge-cases.json");
+  const cases = JSON.parse(fs.readFileSync(fixturePath, "utf-8"));
+  assert.ok(cases.length >= 5);
+
+  for (const tc of cases) {
+    const toStreak = (s) => ({
+      currentStreakLength: s.currentStreakLength,
+      longestStreakDays: s.longestStreakDays,
+      historicLongestStreakDays: s.historicLongestStreakDays,
+      canIncreaseStreak: s.canIncreaseStreak,
+      problemsAttemptedToday: s.problemsAttemptedToday,
+      numAvailableStreakCharges: s.numAvailableStreakCharges,
+      lastLessonDay: s.lastLessonDay ?? undefined,
+      lastRolloverDay: s.lastRolloverDay ?? undefined,
+      recentDays: [{ id: "sun", shortLabel: "CN", completed: s.sunCompleted, isFreezeUsed: false, isToday: false }],
+    });
+    const merged = mergeStreakStats(toStreak(tc.local), toStreak(tc.remote));
+    assert.equal(merged.currentStreakLength, tc.expected.currentStreakLength, tc.name);
+    assert.equal(merged.numAvailableStreakCharges, tc.expected.numAvailableStreakCharges, tc.name);
+    assert.equal(merged.canIncreaseStreak, tc.expected.canIncreaseStreak, tc.name);
+    assert.equal(merged.problemsAttemptedToday, tc.expected.problemsAttemptedToday, tc.name);
+    assert.equal(merged.lastRolloverDay, tc.expected.lastRolloverDay, tc.name);
+    assert.equal(merged.lastLessonDay ?? null, tc.expected.lastLessonDay, tc.name);
+    assert.equal(merged.recentDays.find((d) => d.id === "sun")?.completed ?? false, tc.expected.sunCompleted, tc.name);
+  }
+});
+
+test("server returns 400 for malformed URLs/payloads, 413 for oversized AI/user bodies, and handles forceReset/NaN safely", async (t) => {
+  const { server, baseUrl } = await startTestServer("k-test");
+  t.after(() => server.close());
+  const headers = { "Content-Type": "application/json", Authorization: "Bearer k-test" };
+
+  // 1. Malformed percent-encoding returns 400 instead of 500
+  const badUserUrl = await fetch(`${baseUrl}/api/v1/users/%E0%A4%A/sync`, { headers });
+  assert.equal(badUserUrl.status, 400);
+  const badCourseUrl = await fetch(`${baseUrl}/api/v1/lessons/courses/%ZZ`, { headers });
+  assert.equal(badCourseUrl.status, 400);
+
+  // 2. Wrong-type user sync fields return 400
+  const badShape = await fetch(`${baseUrl}/api/v1/users/u-bad/sync`, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify({ user: "not-an-object" }),
+  });
+  assert.equal(badShape.status, 400);
+
+  const badNum = await fetch(`${baseUrl}/api/v1/users/u-bad/sync`, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify({ user: { totalXP: "abc" }, bestCombo: "xyz" }),
+  });
+  assert.equal(badNum.status, 400);
+
+  // 3. Oversized (> 256 KB) AI and user payloads return 413
+  const bigStr = "x".repeat(260 * 1024);
+  const bigAi = await fetch(`${baseUrl}/api/v1/ai/explain`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ prompt: bigStr }),
+  });
+  assert.equal(bigAi.status, 413);
+  const bigUser = await fetch(`${baseUrl}/api/v1/users/u-big/sync`, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify({ deviceId: bigStr }),
+  });
+  assert.equal(bigUser.status, 413);
+
+  // 4. forceReset overwrites old progress and fills Swift-safe default user fields
+  await fetch(`${baseUrl}/api/v1/users/u-reset/sync`, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify({
+      user: { firstName: "Old", totalXP: 500 },
+      completedLessonsCount: 8,
+      completedNodeKeys: ["a/b/c"],
+      bestCombo: 9,
+      clientUpdatedAt: "2026-12-17T08:00:00.000Z",
+    }),
+  });
+  const resetRes = await fetch(`${baseUrl}/api/v1/users/u-reset/sync`, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify({
+      forceReset: true,
+      user: { firstName: "Fresh", totalXP: 0 },
+      completedLessonsCount: 0,
+      completedNodeKeys: [],
+      bestCombo: 0,
+      clientUpdatedAt: "2026-12-17T09:00:00.000Z",
+    }),
+  });
+  assert.equal(resetRes.status, 200);
+  const resetJson = await resetRes.json();
+  assert.equal(resetJson.record.user.firstName, "Fresh");
+  assert.equal(resetJson.record.user.totalXP, 0);
+  assert.equal(resetJson.record.completedLessonsCount, 0);
+  assert.deepEqual(resetJson.record.completedNodeKeys, []);
+  assert.equal(typeof resetJson.record.user.email, "string");
+  assert.equal(typeof resetJson.record.user.isPremium, "boolean");
+
+  // 5. Direct mergeUserSyncRecord never produces NaN/null on non-numeric strings
+  const safeMerged = mergeUserSyncRecord(
+    { syncUserId: "u-nan", user: { totalXP: 20 }, bestCombo: 4, revision: 1, clientUpdatedAt: "2026-12-17T00:00:00Z" },
+    { syncUserId: "u-nan", user: { totalXP: "abc" }, bestCombo: "xyz", clientUpdatedAt: "2026-12-17T01:00:00Z" }
+  );
+  assert.equal(safeMerged.user.totalXP, 20);
+  assert.equal(safeMerged.bestCombo, 4);
+  assert.ok(Number.isFinite(safeMerged.user.totalXP));
+});
+
+test("MongoSyncStore.upsertUserSync does not retry or fail committed write if sync_logs insert fails", async () => {
+  const store = new MongoSyncStore({ uri: "mongodb://unused", dbName: "test" });
+  let userUpdates = 0;
+  let logAttempts = 0;
+  const origErr = console.error;
+  console.error = () => {};
+  try {
+    store.db = {
+      collection(name) {
+        if (name === "users") {
+          return {
+            findOne: async () => null,
+            updateOne: async () => {
+              userUpdates += 1;
+              return { matchedCount: 0, upsertedCount: 1 };
+            },
+          };
+        }
+        return {
+          insertOne: async () => {
+            logAttempts += 1;
+            const err = new Error("log duplicate");
+            err.code = 11000;
+            throw err;
+          },
+        };
+      },
+    };
+    const saved = await store.upsertUserSync("u-log-fail", { user: { totalXP: 10 } });
+    assert.equal(saved.revision, 1);
+    assert.equal(userUpdates, 1);
+    assert.equal(logAttempts, 1);
+  } finally {
+    console.error = origErr;
+  }
 });
