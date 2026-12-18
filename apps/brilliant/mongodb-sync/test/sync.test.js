@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createSyncServer } from "../src/server.js";
-import { InMemorySyncStore } from "../src/store.js";
+import { InMemorySyncStore, MongoSyncStore } from "../src/store.js";
 import { mergeUserSyncRecord } from "../src/merge.js";
 
 async function startTestServer(apiKey = "") {
@@ -320,4 +320,161 @@ test("Server strips markdown fences, enforces AI rate limits, and whitelists use
   assert.equal(merged.user.firstName, "Mèo");
   assert.equal(merged.user.injectedAdminFlag, undefined);
   assert.equal(merged.user.$where, undefined);
+});
+
+test("Quiz normalizer fills missing non-optional fields and mergeStreakStats preserves day-2 rollover", async (t) => {
+  const store = new InMemorySyncStore();
+  const mockFetcher = async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({
+      candidates: [
+        {
+          content: {
+            parts: [
+              {
+                text: JSON.stringify([
+                  {
+                    prompt: "2 + 2 = ?",
+                    hint: null,
+                    options: [{ text: "3" }, { text: "4", isCorrect: true }],
+                  },
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    }),
+  });
+
+  const server = createSyncServer({
+    store,
+    geminiApiKey: "mock-key",
+    geminiFetcher: mockFetcher,
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  const res = await fetch(`${baseUrl}/api/v1/ai/generate-quiz`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ subject: "Toán học", count: 1 }),
+  });
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  const step = data.steps[0];
+  assert.equal(typeof step.id, "string");
+  assert.equal(typeof step.title, "string");
+  assert.equal(typeof step.hint, "string");
+  assert.equal(typeof step.explanation, "string");
+  assert.equal(step.options[0].id, "opt-1-1");
+  assert.equal(step.options[0].isCorrect, false);
+  assert.equal(step.options[1].isCorrect, true);
+
+  // Rollover merge check across week boundary
+  const merged = mergeUserSyncRecord(
+    {
+      syncUserId: "u-roll",
+      user: { totalXP: 50 },
+      streakStats: {
+        currentStreakLength: 3,
+        longestStreakDays: 3,
+        historicLongestStreakDays: 3,
+        canIncreaseStreak: false,
+        problemsAttemptedToday: 8,
+        numAvailableStreakCharges: 1,
+        lastLessonDay: "2026-12-13",
+        lastRolloverDay: "2026-12-13",
+        recentDays: [{ id: "sun", shortLabel: "CN", completed: true, isFreezeUsed: false, isToday: true }],
+      },
+      clientUpdatedAt: "2026-12-13T10:00:00.000Z",
+      revision: 1,
+    },
+    {
+      syncUserId: "u-roll",
+      user: { totalXP: 50 },
+      streakStats: {
+        currentStreakLength: 0,
+        longestStreakDays: 3,
+        historicLongestStreakDays: 3,
+        canIncreaseStreak: true,
+        problemsAttemptedToday: 0,
+        numAvailableStreakCharges: 0,
+        lastLessonDay: "2026-12-12",
+        lastRolloverDay: "2026-12-15",
+        recentDays: [{ id: "sun", shortLabel: "CN", completed: false, isFreezeUsed: false, isToday: false }],
+      },
+      clientUpdatedAt: "2026-12-15T08:00:00.000Z",
+    }
+  );
+  assert.equal(merged.streakStats.canIncreaseStreak, true);
+  assert.equal(merged.streakStats.problemsAttemptedToday, 0);
+  assert.equal(merged.streakStats.currentStreakLength, 0);
+  assert.equal(merged.streakStats.recentDays[0].completed, false);
+});
+
+test("MongoSyncStore.upsertUserSync retries stale revision conflicts and returns 409 on persistent E11000", async () => {
+  const store = new MongoSyncStore({ uri: "mongodb://unused", dbName: "test" });
+  let reads = 0;
+  let updates = 0;
+  const insertedLogs = [];
+
+  store.db = {
+    collection(name) {
+      if (name === "sync_logs") {
+        return {
+          insertOne: async (doc) => insertedLogs.push(doc),
+        };
+      }
+      return {
+        findOne: async () => {
+          reads += 1;
+          // Attempt 1 sees rev 1, attempt 2 sees rev 2
+          return {
+            syncUserId: "u-lock",
+            user: { totalXP: reads === 1 ? 10 : 50 },
+            revision: reads,
+            clientUpdatedAt: "2026-12-17T00:00:00.000Z",
+          };
+        },
+        updateOne: async (filter) => {
+          updates += 1;
+          if (filter.revision === 1) {
+            return { matchedCount: 0, upsertedCount: 0 }; // simulate concurrent bump
+          }
+          return { matchedCount: 1, upsertedCount: 0 };
+        },
+      };
+    },
+  };
+
+  const merged = await store.upsertUserSync("u-lock", {
+    user: { totalXP: 20 },
+    clientUpdatedAt: "2026-12-17T01:00:00.000Z",
+  });
+  assert.equal(updates, 2);
+  assert.equal(merged.user.totalXP, 50);
+  assert.equal(merged.revision, 3);
+  assert.equal(insertedLogs.length, 1);
+
+  // Persistent E11000 on initial insert throws statusCode 409 after 3 attempts
+  store.db = {
+    collection() {
+      return {
+        findOne: async () => null,
+        updateOne: async () => {
+          const err = new Error("duplicate key");
+          err.code = 11000;
+          throw err;
+        },
+      };
+    },
+  };
+
+  await assert.rejects(
+    () => store.upsertUserSync("u-dup", { user: { totalXP: 1 } }),
+    (err) => err?.statusCode === 409
+  );
 });

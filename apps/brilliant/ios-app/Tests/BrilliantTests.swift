@@ -677,6 +677,64 @@ final class BrilliantTests: XCTestCase {
         MockMongoURLProtocol.setHandler(nil)
         testDefaults.removePersistentDomain(forName: suiteName)
     }
+
+    func testStreakSyncPreservesDay2RolloverAndWeekBoundary() {
+        let suiteName = "BrilliantTests.StreakSyncRollover.\(UUID().uuidString)"
+        let testDefaults = UserDefaults(suiteName: suiteName)!
+        var local = OfflineFixtures.makeInitialSnapshot(defaults: UserDefaultsClient(defaults: testDefaults))
+
+        // Local device rolled over to Day 2 (2026-12-15) and reset streak to 0 (missed freeze)
+        local.streakStats.currentStreakLength = 0
+        local.streakStats.longestStreakDays = 3
+        local.streakStats.canIncreaseStreak = true
+        local.streakStats.problemsAttemptedToday = 0
+        local.streakStats.numAvailableStreakCharges = 0
+        local.streakStats.lastLessonDay = "2026-12-12"
+        local.streakStats.lastRolloverDay = "2026-12-15"
+        local.streakStats.recentDays[0].completed = false // new week reset
+
+        // Remote still has Day 1 (2026-12-13, previous Sunday) completed state
+        var remoteStreak = local.streakStats
+        remoteStreak.currentStreakLength = 3
+        remoteStreak.canIncreaseStreak = false
+        remoteStreak.problemsAttemptedToday = 8
+        remoteStreak.numAvailableStreakCharges = 1
+        remoteStreak.lastLessonDay = "2026-12-13"
+        remoteStreak.lastRolloverDay = "2026-12-13"
+        remoteStreak.recentDays[6].completed = true
+
+        let remotePayload = MongoUserSyncPayload(
+            syncUserId: "u1",
+            deviceId: "old-device",
+            user: local.user,
+            nuxChoices: local.nuxChoices,
+            streakStats: remoteStreak,
+            completedLessonsCount: 2,
+            completedNodeKeys: [],
+            courseProgress: [:],
+            enrolledLearningPathSlug: "toan-hoc",
+            subjectStats: [:],
+            bestCombo: 2,
+            notificationPreferences: local.notificationPreferences,
+            clientUpdatedAt: MongoSyncMergeEngine.isoTimestamp(from: Date())
+        )
+
+        let merged = MongoSyncMergeEngine.applySyncedUserRecord(
+            remotePayload,
+            to: local,
+            localUpdatedAt: MongoSyncMergeEngine.isoTimestamp(from: Date())
+        )
+
+        XCTAssertTrue(merged.streakStats.canIncreaseStreak)
+        XCTAssertEqual(merged.streakStats.problemsAttemptedToday, 0)
+        XCTAssertEqual(merged.streakStats.currentStreakLength, 0)
+        XCTAssertEqual(merged.streakStats.numAvailableStreakCharges, 0)
+        XCTAssertEqual(merged.streakStats.longestStreakDays, 3)
+        XCTAssertEqual(merged.streakStats.lastRolloverDay, "2026-12-15")
+        XCTAssertFalse(merged.streakStats.recentDays[6].completed) // week boundary preserved
+
+        testDefaults.removePersistentDomain(forName: suiteName)
+    }
 }
 
 private final class MockMongoURLProtocol: URLProtocol {

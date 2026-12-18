@@ -147,7 +147,7 @@ export class MongoSyncStore {
           return merged;
         }
       } catch (err) {
-        if (err?.code !== 11000 || attempt === 2) {
+        if (err?.code !== 11000) {
           throw err;
         }
       }

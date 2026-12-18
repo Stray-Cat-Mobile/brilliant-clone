@@ -108,15 +108,40 @@ function parseQuizStepsFromGemini(rawText) {
   if (!Array.isArray(parsed)) {
     throw Object.assign(new Error("Invalid quiz steps returned by Gemini"), { statusCode: 502 });
   }
-  const valid = parsed.filter(
-    (s) =>
-      s &&
-      typeof s.prompt === "string" &&
-      s.prompt.trim().length > 0 &&
-      Array.isArray(s.options) &&
-      s.options.length >= 2 &&
-      s.options.some((o) => o && o.isCorrect === true)
-  );
+  const valid = [];
+  for (let i = 0; i < parsed.length; i++) {
+    const s = parsed[i];
+    if (!s || typeof s.prompt !== "string" || s.prompt.trim().length === 0 || !Array.isArray(s.options)) {
+      continue;
+    }
+    const normalizedOptions = [];
+    for (let j = 0; j < s.options.length; j++) {
+      const o = s.options[j];
+      if (!o || typeof o.text !== "string" || o.text.trim().length === 0) {
+        continue;
+      }
+      normalizedOptions.push({
+        id: typeof o.id === "string" && o.id.trim() ? o.id.trim() : `opt-${i + 1}-${j + 1}`,
+        text: o.text.trim(),
+        isCorrect: o.isCorrect === true,
+      });
+    }
+    if (normalizedOptions.length < 2 || !normalizedOptions.some((o) => o.isCorrect)) {
+      continue;
+    }
+    valid.push({
+      id: typeof s.id === "string" && s.id.trim() ? s.id.trim() : `ai-${i + 1}`,
+      title: typeof s.title === "string" && s.title.trim() ? s.title.trim() : `[Toán] Câu hỏi #${i + 1}`,
+      prompt: s.prompt.trim(),
+      visualDiagramText: typeof s.visualDiagramText === "string" ? s.visualDiagramText : null,
+      hint: typeof s.hint === "string" && s.hint.trim() ? s.hint.trim() : "Đọc kỹ dữ kiện đề bài nhé!",
+      explanation:
+        typeof s.explanation === "string" && s.explanation.trim()
+          ? s.explanation.trim()
+          : "Xem lại đáp án đúng ở trên nhé!",
+      options: normalizedOptions,
+    });
+  }
   if (valid.length === 0) {
     throw Object.assign(new Error("No valid quiz questions returned by Gemini"), { statusCode: 502 });
   }
@@ -130,22 +155,36 @@ export function createSyncServer({
   geminiModel = "gemini-2.5-flash",
   geminiFetcher = fetch,
   aiRateLimitPerMin = 30,
+  trustProxy = process.env.TRUST_PROXY === "true",
+  maxRateBuckets = 2000,
 }) {
   const aiRateBuckets = new Map();
 
   function checkAiRateLimit(req) {
-    const ip = String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "unknown")
-      .split(",")[0]
-      .trim();
+    const rawForwarded = trustProxy ? String(req.headers["x-forwarded-for"] || "") : "";
+    const clientIp =
+      (rawForwarded ? rawForwarded.split(",").pop()?.trim() : "") ||
+      req.socket?.remoteAddress ||
+      "unknown";
     const now = Date.now();
-    if (aiRateBuckets.size > 1000) {
-      for (const [k, v] of aiRateBuckets.entries()) {
-        if (v.resetAt <= now) aiRateBuckets.delete(k);
+
+    // Prune expired entries from the front of insertion-ordered Map in O(1) amortized
+    for (const [k, v] of aiRateBuckets) {
+      if (v.resetAt <= now) {
+        aiRateBuckets.delete(k);
+      } else {
+        break;
       }
     }
-    const current = aiRateBuckets.get(ip);
+
+    const current = aiRateBuckets.get(clientIp);
     if (!current || current.resetAt <= now) {
-      aiRateBuckets.set(ip, { count: 1, resetAt: now + 60_000 });
+      if (!current && aiRateBuckets.size >= maxRateBuckets) {
+        const oldestKey = aiRateBuckets.keys().next().value;
+        if (oldestKey !== undefined) aiRateBuckets.delete(oldestKey);
+      }
+      aiRateBuckets.delete(clientIp);
+      aiRateBuckets.set(clientIp, { count: 1, resetAt: now + 60_000 });
       return true;
     }
     if (current.count >= aiRateLimitPerMin) {

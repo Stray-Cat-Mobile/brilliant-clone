@@ -1036,7 +1036,7 @@ public final class SessionStore: ObservableObject {
             let finalSnapshot = MongoSyncMergeEngine.applySyncedUserRecord(
                 serverRecord,
                 to: currentSnapshot(),
-                localUpdatedAt: localStamp
+                localUpdatedAt: defaults.mongoLocalUpdatedAt ?? localStamp
             )
             applySnapshot(finalSnapshot, markDirty: false)
 
