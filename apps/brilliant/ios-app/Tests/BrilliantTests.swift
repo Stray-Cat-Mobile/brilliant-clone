@@ -914,6 +914,55 @@ final class BrilliantTests: XCTestCase {
         MockMongoURLProtocol.setHandler(nil)
         testDefaults.removePersistentDomain(forName: suiteName)
     }
+
+    func testSameRolloverDayDoesNotRefundSpentFreezeCharge() {
+        let suiteName = "BrilliantTests.SameDaySpentFreeze.\(UUID().uuidString)"
+        let testDefaults = UserDefaults(suiteName: suiteName)!
+        var local = OfflineFixtures.makeInitialSnapshot(defaults: UserDefaultsClient(defaults: testDefaults))
+
+        // Fresh install on 2026-12-17: default 1 freeze charge, no lesson yet
+        local.streakStats.currentStreakLength = 0
+        local.streakStats.longestStreakDays = 0
+        local.streakStats.numAvailableStreakCharges = 1
+        local.streakStats.lastLessonDay = nil
+        local.streakStats.lastRolloverDay = "2026-12-17"
+
+        // Remote device already consumed its freeze today (2026-12-17) keeping 5-day streak
+        var remoteStreak = local.streakStats
+        remoteStreak.currentStreakLength = 5
+        remoteStreak.longestStreakDays = 5
+        remoteStreak.numAvailableStreakCharges = 0
+        remoteStreak.lastLessonDay = "2026-12-15"
+        remoteStreak.lastRolloverDay = "2026-12-17"
+
+        let remotePayload = MongoUserSyncPayload(
+            syncUserId: "u-same-day-freeze",
+            deviceId: "ios-a",
+            user: local.user,
+            nuxChoices: local.nuxChoices,
+            streakStats: remoteStreak,
+            completedLessonsCount: 5,
+            completedNodeKeys: [],
+            courseProgress: [:],
+            enrolledLearningPathSlug: "toan-hoc",
+            subjectStats: [:],
+            bestCombo: 4,
+            notificationPreferences: local.notificationPreferences,
+            clientUpdatedAt: "2026-12-17T08:00:00.000Z"
+        )
+
+        let merged = MongoSyncMergeEngine.applySyncedUserRecord(
+            remotePayload,
+            to: local,
+            localUpdatedAt: "2026-12-17T09:00:00.000Z"
+        )
+
+        XCTAssertEqual(merged.streakStats.currentStreakLength, 5)
+        XCTAssertEqual(merged.streakStats.numAvailableStreakCharges, 0)
+        XCTAssertEqual(merged.streakStats.lastLessonDay, "2026-12-15")
+
+        testDefaults.removePersistentDomain(forName: suiteName)
+    }
 }
 
 private final class MockMongoURLProtocol: URLProtocol {

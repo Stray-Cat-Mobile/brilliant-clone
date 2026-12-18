@@ -609,3 +609,46 @@ test("mergeUserSyncRecord preserves freeze-protected streak and consumes 1 charg
   assert.equal(merged.streakStats.lastRolloverDay, "2026-12-17");
   assert.equal(merged.streakStats.lastLessonDay, "2026-12-15");
 });
+
+test("mergeUserSyncRecord does not refund spent freeze charge on same-day sync with fresh install", () => {
+  const existingSpentFreeze = {
+    syncUserId: "u-same-day-freeze",
+    deviceId: "ios-a",
+    user: { firstName: "FreezeSpent", totalXP: 100 },
+    streakStats: {
+      currentStreakLength: 5,
+      longestStreakDays: 5,
+      historicLongestStreakDays: 5,
+      problemsAttemptedToday: 0,
+      numAvailableStreakCharges: 0,
+      canIncreaseStreak: true,
+      lastLessonDay: "2026-12-15",
+      lastRolloverDay: "2026-12-17",
+      recentDays: [{ id: "d3", shortLabel: "T4", completed: false, isFreezeUsed: false, isToday: true }],
+    },
+    clientUpdatedAt: "2026-12-17T08:00:00.000Z",
+    revision: 2,
+  };
+
+  const incomingFresh = {
+    syncUserId: "u-same-day-freeze",
+    deviceId: "ios-fresh",
+    user: { firstName: "FreezeSpent", totalXP: 0 },
+    streakStats: {
+      currentStreakLength: 0,
+      longestStreakDays: 0,
+      historicLongestStreakDays: 0,
+      problemsAttemptedToday: 0,
+      numAvailableStreakCharges: 1,
+      canIncreaseStreak: true,
+      lastRolloverDay: "2026-12-17",
+      recentDays: [{ id: "d3", shortLabel: "T4", completed: false, isFreezeUsed: false, isToday: true }],
+    },
+    clientUpdatedAt: "2026-12-17T09:00:00.000Z",
+  };
+
+  const merged = mergeUserSyncRecord(existingSpentFreeze, incomingFresh, "2026-12-17T09:01:00.000Z");
+  assert.equal(merged.streakStats.currentStreakLength, 5);
+  assert.equal(merged.streakStats.numAvailableStreakCharges, 0);
+  assert.equal(merged.streakStats.lastLessonDay, "2026-12-15");
+});

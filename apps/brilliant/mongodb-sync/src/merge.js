@@ -107,13 +107,23 @@ export function mergeStreakStats(existing, incoming) {
   const latestLessonDay = aLesson >= bLesson ? aLesson : bLesson;
 
   if (sameRolloverDay) {
+    const aCharges = Number(existing.numAvailableStreakCharges || 0);
+    const bCharges = Number(incoming.numAvailableStreakCharges || 0);
+    const aStreak = Number(existing.currentStreakLength || 0);
+    const bStreak = Number(incoming.currentStreakLength || 0);
+    let mergedCharges;
+    if (aLesson !== bLesson) {
+      mergedCharges = aLesson > bLesson ? aCharges : bCharges;
+    } else if (aStreak !== bStreak) {
+      mergedCharges = aStreak > bStreak ? aCharges : bCharges;
+    } else {
+      mergedCharges = Math.max(aCharges, bCharges);
+    }
+
     const out = {
       ...existing,
       ...incoming,
-      currentStreakLength: Math.max(
-        Number(existing.currentStreakLength || 0),
-        Number(incoming.currentStreakLength || 0)
-      ),
+      currentStreakLength: Math.max(aStreak, bStreak),
       longestStreakDays: Math.max(
         Number(existing.longestStreakDays || 0),
         Number(incoming.longestStreakDays || 0)
@@ -126,10 +136,7 @@ export function mergeStreakStats(existing, incoming) {
         Number(existing.problemsAttemptedToday || 0),
         Number(incoming.problemsAttemptedToday || 0)
       ),
-      numAvailableStreakCharges: Math.max(
-        Number(existing.numAvailableStreakCharges || 0),
-        Number(incoming.numAvailableStreakCharges || 0)
-      ),
+      numAvailableStreakCharges: mergedCharges,
       canIncreaseStreak: Boolean(existing.canIncreaseStreak && incoming.canIncreaseStreak),
       recentDays: mergedDays,
     };

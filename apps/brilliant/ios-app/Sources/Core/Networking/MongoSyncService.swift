@@ -424,23 +424,34 @@ public enum MongoSyncMergeEngine {
             }
         }
 
+        let lLesson = local.lastLessonDay ?? ""
+        let rLesson = remote.lastLessonDay ?? ""
+        let latestLesson = [lLesson, rLesson].filter { !$0.isEmpty }.max()
+
         if sameRolloverDay {
             var streak = newer
             streak.currentStreakLength = max(local.currentStreakLength, remote.currentStreakLength)
             streak.longestStreakDays = max(local.longestStreakDays, remote.longestStreakDays)
             streak.historicLongestStreakDays = max(local.historicLongestStreakDays, remote.historicLongestStreakDays)
             streak.problemsAttemptedToday = max(local.problemsAttemptedToday, remote.problemsAttemptedToday)
-            streak.numAvailableStreakCharges = max(local.numAvailableStreakCharges, remote.numAvailableStreakCharges)
+            if lLesson != rLesson {
+                streak.numAvailableStreakCharges = lLesson > rLesson
+                    ? local.numAvailableStreakCharges
+                    : remote.numAvailableStreakCharges
+            } else if local.currentStreakLength != remote.currentStreakLength {
+                streak.numAvailableStreakCharges = local.currentStreakLength > remote.currentStreakLength
+                    ? local.numAvailableStreakCharges
+                    : remote.numAvailableStreakCharges
+            } else {
+                streak.numAvailableStreakCharges = max(local.numAvailableStreakCharges, remote.numAvailableStreakCharges)
+            }
             streak.canIncreaseStreak = local.canIncreaseStreak && remote.canIncreaseStreak
-            streak.lastLessonDay = [local.lastLessonDay, remote.lastLessonDay].compactMap { $0 }.max()
+            streak.lastLessonDay = latestLesson
             streak.lastRolloverDay = newer.lastRolloverDay
             streak.recentDays = mergedDays
             return streak
         }
 
-        let lLesson = local.lastLessonDay ?? ""
-        let rLesson = remote.lastLessonDay ?? ""
-        let latestLesson = [lLesson, rLesson].filter { !$0.isEmpty }.max()
         let olderIsLegacyPreRollover = (older.lastRolloverDay ?? "").isEmpty
         let olderLessonSameAsNewerRoll = (older.lastLessonDay != nil && older.lastLessonDay == newer.lastRolloverDay)
         let olderLessonDeltaSeconds: TimeInterval? = {
