@@ -1203,6 +1203,142 @@ final class BrilliantTests: XCTestCase {
 
         testDefaults.removePersistentDomain(forName: suiteName)
     }
+
+    func testMidSyncAccountSwitchAndManualResetGuards() async throws {
+        // (a) Account switch mid-pull must not push acct-a data to acct-b
+        let suiteA = "BrilliantTests.MidSwitch.\(UUID().uuidString)"
+        let defaultsA = UserDefaults(suiteName: suiteA)!
+        let defaultsClientA = UserDefaultsClient(defaults: defaultsA)
+        let configA = URLSessionConfiguration.ephemeral
+        configA.protocolClasses = [MockMongoURLProtocol.self]
+        let sessionA = SessionStore(defaults: defaultsClientA, mongoClient: MongoSyncAPIClient(session: URLSession(configuration: configA)))
+        sessionA.updateMongoSyncConfig(serverURL: "https://mongo-sync.test", apiKey: "secret", syncUserId: "acct-a", autoSyncEnabled: false)
+        sessionA.user.totalXP = 500
+        sessionA.persist()
+
+        let encoder = JSONEncoder()
+        let lock = NSLock()
+        var pushedPaths: [String] = []
+        var switchedOnce = false
+        let localSeed = OfflineFixtures.makeInitialSnapshot(defaults: defaultsClientA)
+        let remoteA = MongoUserSyncPayload(
+            syncUserId: "acct-a",
+            deviceId: "other",
+            user: localSeed.user,
+            nuxChoices: localSeed.nuxChoices,
+            streakStats: localSeed.streakStats,
+            completedLessonsCount: 2,
+            completedNodeKeys: [],
+            courseProgress: [:],
+            enrolledLearningPathSlug: "toan-hoc",
+            subjectStats: [:],
+            bestCombo: 2,
+            notificationPreferences: localSeed.notificationPreferences,
+            clientUpdatedAt: "2026-12-17T08:00:00.000Z",
+            revision: 2
+        )
+
+        MockMongoURLProtocol.setHandler { request in
+            let path = request.url?.path ?? ""
+            if request.httpMethod == "GET" && path == "/api/v1/lessons/sync" {
+                let payload = MongoLessonsSyncResponse(ok: true, courses: [], total: 0, updatedAt: "2026-12-17T08:00:00.000Z")
+                return (200, try encoder.encode(payload))
+            }
+            if request.httpMethod == "POST" && path == "/api/v1/lessons/sync" {
+                return (200, Data("{\"ok\":true,\"totalCourses\":8}".utf8))
+            }
+            if request.httpMethod == "GET" && path == "/api/v1/users/acct-a/sync" {
+                lock.lock()
+                let doSwitch = !switchedOnce
+                switchedOnce = true
+                lock.unlock()
+                if doSwitch {
+                    let sem = DispatchSemaphore(value: 0)
+                    Task { @MainActor in
+                        sessionA.updateMongoSyncConfig(
+                            serverURL: "https://mongo-sync.test",
+                            apiKey: "secret",
+                            syncUserId: "acct-b",
+                            autoSyncEnabled: false,
+                            discardLocalProgress: true
+                        )
+                        sem.signal()
+                    }
+                    _ = sem.wait(timeout: .now() + 2)
+                }
+                let resp = MongoUserSyncResponse(ok: true, found: true, merged: false, record: remoteA)
+                return (200, try encoder.encode(resp))
+            }
+            if request.httpMethod == "PUT" {
+                lock.lock(); pushedPaths.append(path); lock.unlock()
+                return (200, Data("{}".utf8))
+            }
+            return (404, Data())
+        }
+
+        let switchSyncResult = await sessionA.syncAllWithMongoDB(showToastOnSuccess: false)
+        XCTAssertFalse(switchSyncResult)
+        XCTAssertTrue(pushedPaths.isEmpty)
+        XCTAssertEqual(sessionA.mongoSyncConfig.syncUserId, "acct-b")
+        XCTAssertEqual(sessionA.user.totalXP, 0)
+        XCTAssertEqual(sessionA.mongoSyncStatus, .idle)
+        defaultsA.removePersistentDomain(forName: suiteA)
+
+        // (b) Reset during a manual sync (autoSyncEnabled = false) returns false and clears .syncing
+        let suiteB = "BrilliantTests.MidReset.\(UUID().uuidString)"
+        let defaultsB = UserDefaults(suiteName: suiteB)!
+        let defaultsClientB = UserDefaultsClient(defaults: defaultsB)
+        let configB = URLSessionConfiguration.ephemeral
+        configB.protocolClasses = [MockMongoURLProtocol.self]
+        let sessionB = SessionStore(defaults: defaultsClientB, mongoClient: MongoSyncAPIClient(session: URLSession(configuration: configB)))
+        sessionB.updateMongoSyncConfig(serverURL: "https://mongo-sync.test", apiKey: "secret", syncUserId: "acct-r", autoSyncEnabled: false)
+        sessionB.user.totalXP = 300
+        sessionB.persist()
+
+        var resetOnce = false
+        var resetPushCount = 0
+        MockMongoURLProtocol.setHandler { request in
+            let path = request.url?.path ?? ""
+            if request.httpMethod == "GET" && path == "/api/v1/lessons/sync" {
+                let payload = MongoLessonsSyncResponse(ok: true, courses: [], total: 0, updatedAt: "2026-12-17T08:00:00.000Z")
+                return (200, try encoder.encode(payload))
+            }
+            if request.httpMethod == "POST" && path == "/api/v1/lessons/sync" {
+                return (200, Data("{\"ok\":true,\"totalCourses\":8}".utf8))
+            }
+            if request.httpMethod == "GET" && path == "/api/v1/users/acct-r/sync" {
+                lock.lock()
+                let doReset = !resetOnce
+                resetOnce = true
+                lock.unlock()
+                if doReset {
+                    let sem = DispatchSemaphore(value: 0)
+                    Task { @MainActor in
+                        sessionB.resetAllProgress()
+                        sem.signal()
+                    }
+                    _ = sem.wait(timeout: .now() + 2)
+                }
+                let resp = MongoUserSyncResponse(ok: true, found: true, merged: false, record: remoteA)
+                return (200, try encoder.encode(resp))
+            }
+            if request.httpMethod == "PUT" {
+                lock.lock(); resetPushCount += 1; lock.unlock()
+                return (200, Data("{}".utf8))
+            }
+            return (404, Data())
+        }
+
+        let resetSyncResult = await sessionB.syncAllWithMongoDB(showToastOnSuccess: false)
+        XCTAssertFalse(resetSyncResult)
+        XCTAssertEqual(resetPushCount, 0)
+        XCTAssertTrue(defaultsClientB.mongoPendingForceReset)
+        XCTAssertEqual(sessionB.user.totalXP, 0)
+        XCTAssertEqual(sessionB.mongoSyncStatus, .idle)
+
+        MockMongoURLProtocol.setHandler(nil)
+        defaultsB.removePersistentDomain(forName: suiteB)
+    }
 }
 
 private final class MockMongoURLProtocol: URLProtocol {

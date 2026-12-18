@@ -359,16 +359,12 @@ export function mergeUserSyncRecord(existing, incoming, nowIso = new Date().toIS
       ...DEFAULT_USER_FIELDS,
       ...pickAllowedUserFields(incoming.user),
     };
-    const isForceReset = incoming.forceReset === true;
-    const baseNux = !isForceReset && isPlainObject(existing?.nuxChoices) ? existing.nuxChoices : {};
-    const baseNotif = !isForceReset && isPlainObject(existing?.notificationPreferences) ? existing.notificationPreferences : {};
     return {
       syncUserId: incoming.syncUserId,
       deviceId: typeof incoming.deviceId === "string" ? incoming.deviceId : existing?.deviceId || "",
       user: cleanUser,
       nuxChoices: {
         ...DEFAULT_NUX_CHOICES,
-        ...baseNux,
         ...(isPlainObject(incoming.nuxChoices) ? incoming.nuxChoices : {}),
       },
       streakStats: {
@@ -383,7 +379,6 @@ export function mergeUserSyncRecord(existing, incoming, nowIso = new Date().toIS
       bestCombo: Math.max(0, finiteNum(incoming.bestCombo, 0)),
       notificationPreferences: {
         ...DEFAULT_NOTIFICATION_PREFERENCES,
-        ...baseNotif,
         ...(isPlainObject(incoming.notificationPreferences) ? incoming.notificationPreferences : {}),
       },
       clientUpdatedAt: typeof incoming.clientUpdatedAt === "string" && incoming.clientUpdatedAt ? incoming.clientUpdatedAt : nowIso,
@@ -419,14 +414,26 @@ export function mergeUserSyncRecord(existing, incoming, nowIso = new Date().toIS
     ),
   };
 
+  const chosenNux = incomingNewer
+    ? (isPlainObject(incoming.nuxChoices) ? incoming.nuxChoices : existing.nuxChoices)
+    : (isPlainObject(existing.nuxChoices) ? existing.nuxChoices : incoming.nuxChoices);
+  const chosenNotif = incomingNewer
+    ? (isPlainObject(incoming.notificationPreferences) ? incoming.notificationPreferences : existing.notificationPreferences)
+    : (isPlainObject(existing.notificationPreferences) ? existing.notificationPreferences : incoming.notificationPreferences);
+  const mergedStreak = mergeStreakStats(existing.streakStats, isPlainObject(incoming.streakStats) ? incoming.streakStats : null);
+
   return {
     syncUserId: existing.syncUserId || incoming.syncUserId,
     deviceId: typeof incoming.deviceId === "string" && incoming.deviceId ? incoming.deviceId : existing.deviceId || "",
     user: mergedUser,
-    nuxChoices: incomingNewer
-      ? (isPlainObject(incoming.nuxChoices) ? incoming.nuxChoices : existing.nuxChoices)
-      : (isPlainObject(existing.nuxChoices) ? existing.nuxChoices : incoming.nuxChoices),
-    streakStats: mergeStreakStats(existing.streakStats, isPlainObject(incoming.streakStats) ? incoming.streakStats : null),
+    nuxChoices: {
+      ...DEFAULT_NUX_CHOICES,
+      ...(isPlainObject(chosenNux) ? chosenNux : {}),
+    },
+    streakStats: {
+      ...DEFAULT_STREAK_STATS,
+      ...(isPlainObject(mergedStreak) ? mergedStreak : {}),
+    },
     completedLessonsCount: Math.max(
       0,
       finiteNum(existing.completedLessonsCount, 0),
@@ -446,9 +453,10 @@ export function mergeUserSyncRecord(existing, incoming, nowIso = new Date().toIS
       finiteNum(existing.bestCombo, 0),
       finiteNum(incoming.bestCombo, 0)
     ),
-    notificationPreferences: incomingNewer
-      ? (isPlainObject(incoming.notificationPreferences) ? incoming.notificationPreferences : existing.notificationPreferences)
-      : (isPlainObject(existing.notificationPreferences) ? existing.notificationPreferences : incoming.notificationPreferences),
+    notificationPreferences: {
+      ...DEFAULT_NOTIFICATION_PREFERENCES,
+      ...(isPlainObject(chosenNotif) ? chosenNotif : {}),
+    },
     clientUpdatedAt: incomingNewer
       ? (typeof incoming.clientUpdatedAt === "string" && incoming.clientUpdatedAt ? incoming.clientUpdatedAt : nowIso)
       : (existing.clientUpdatedAt || nowIso),

@@ -1062,7 +1062,13 @@ public final class SessionStore: ObservableObject {
                     config: syncConfig
                 )
                 guard isSameSyncTarget(syncConfig) else { return false }
-                if defaults.mongoPendingForceReset { return true }
+                if defaults.mongoPendingForceReset {
+                    if !needsFollowUpSync {
+                        mongoSyncStatus = .idle
+                        return false
+                    }
+                    return true
+                }
                 if let remoteUser {
                     let mergedSnapshot = MongoSyncMergeEngine.applySyncedUserRecord(
                         remoteUser,
@@ -1086,7 +1092,13 @@ public final class SessionStore: ObservableObject {
             )
             let serverRecord = try await mongoClient.pushUser(payload, config: syncConfig)
             guard isSameSyncTarget(syncConfig) else { return false }
-            if !pendingForceReset && defaults.mongoPendingForceReset { return true }
+            if !pendingForceReset && defaults.mongoPendingForceReset {
+                if !needsFollowUpSync {
+                    mongoSyncStatus = .idle
+                    return false
+                }
+                return true
+            }
             if pendingForceReset {
                 defaults.mongoPendingForceReset = false
             }

@@ -769,12 +769,18 @@ public struct MongoSyncConfigSheet: View {
             Task {
                 isBusy = true
                 _ = await session.testMongoConnection()
+                if discardLocalProgress {
+                    _ = await session.syncAllWithMongoDB(showToastOnSuccess: true)
+                }
                 isBusy = false
             }
         case .pullLessons:
             Task {
                 isBusy = true
                 _ = await session.pullLessonsOnlyFromMongoDB()
+                if discardLocalProgress {
+                    _ = await session.syncAllWithMongoDB(showToastOnSuccess: true)
+                }
                 isBusy = false
             }
         case .pushSeed:

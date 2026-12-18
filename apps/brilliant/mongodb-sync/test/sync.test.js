@@ -851,4 +851,31 @@ test("timing-safe auth checks wrong Bearer, valid/wrong X-API-Key, and mergeUser
   );
   assert.equal(reset.streakStats.currentStreakLength, 0);
   assert.equal(reset.streakStats.longestStreakDays, 0);
+
+  // Partial update on existing record fills Swift-safe defaults without leaking cleared optional persona
+  const updated = mergeUserSyncRecord(
+    {
+      syncUserId: "u-partial",
+      user: { totalXP: 10 },
+      nuxChoices: { persona: "student-persona", topic: "topic-math" },
+      notificationPreferences: {},
+      streakStats: {},
+      clientUpdatedAt: "2026-12-17T08:00:00.000Z",
+      revision: 1,
+    },
+    {
+      syncUserId: "u-partial",
+      user: { totalXP: 20 },
+      nuxChoices: { topic: "topic-science" },
+      notificationPreferences: { reminderHour: 8 },
+      clientUpdatedAt: "2026-12-17T09:00:00.000Z",
+    }
+  );
+  assert.equal(updated.nuxChoices.topic, "topic-science");
+  assert.equal(updated.nuxChoices.persona, undefined);
+  assert.ok(Array.isArray(updated.nuxChoices.interests));
+  assert.equal(updated.notificationPreferences.reminderHour, 8);
+  assert.equal(updated.notificationPreferences.reminderMinute, 0);
+  assert.equal(updated.streakStats.maxNumStreakCharges, 3);
+  assert.ok(Array.isArray(updated.streakStats.recentDays));
 });
